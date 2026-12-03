@@ -1,9 +1,64 @@
-import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
-const PORT = process.env.PORT || 8080; const PUB = path.join(import.meta.dirname, 'public');
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { triage, review, fetchIssue } from './lib/triage.mjs';
+import { q } from './lib/db.mjs';
+const PORT = process.env.PORT || 8080;
+const PUB = path.join(import.meta.dirname, 'public');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.mp4': 'video/mp4', '.webp': 'image/webp' };
+const examples = JSON.parse(fs.readFileSync(path.join(PUB, 'examples.json'), 'utf8'));
+const send = (res, code, obj) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(obj)); };
+const body = req => new Promise((ok, bad) => { let s = ''; req.on('data', c => { s += c; if (s.length > 100000) req.destroy(); }); req.on('end', () => { try { ok(s ? JSON.parse(s) : {}); } catch { bad(Object.assign(new Error('Body must be JSON.'), { user: true })); } }); });
+const inflight = new Map();
+const hits = new Map();
+function limited(ip) { const now = Date.now(); const a = (hits.get(ip) || []).filter(t => now - t < 3600e3); a.push(now); hits.set(ip, a); return a.length > 30; }
+
 http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');
-  if (u.pathname === '/api/egress') { try { const r = await fetch('https://api64.ipify.org?format=json'); const r4 = await fetch('https://api.ipify.org?format=json'); res.end(JSON.stringify({any: await r.json(), v4: await r4.json()})); } catch (e) { res.end(String(e)); } return; }
-  let p = path.join(PUB, u.pathname === '/' ? 'index.html' : u.pathname);
-  if (!p.startsWith(PUB) || !fs.existsSync(p)) p = path.join(PUB, 'index.html');
-  res.end(fs.readFileSync(p));
+  try {
+    if (u.pathname === '/api/triage' && req.method === 'POST') {
+      const b = await body(req);
+      let input;
+      const ex = b.example && examples.find(e => e.id === b.example);
+      if (ex) {
+        // recorded run of a real historical issue, replayed exactly as the desk answered it
+        return send(res, 200, { ...ex.result, ticket: ex.ticket ?? null, cached: true, example: true });
+      }
+      const ref = String(b.ref || '').trim();
+      const num = ref.match(/^#?(\d{1,6})$/) || ref.match(/github\.com\/yugabyte\/yugabyte-db\/issues\/(\d+)/);
+      if (num) input = { ...(await fetchIssue(+num[1])), source: 'github' };
+      else if (ref) return send(res, 400, { error: 'That is not a yugabyte-db issue number or link. Paste the title and description below instead.' });
+      else {
+        const title = String(b.title || '').trim(), text = String(b.body || '').trim();
+        if (title.length < 8) return send(res, 400, { error: 'Give the issue a title of at least a few words.' });
+        input = { title, body: text, source: 'paste' };
+      }
+      const ip = req.headers['fly-client-ip'] || req.socket.remoteAddress;
+      const key = JSON.stringify(input);
+      if (!inflight.has(key)) {
+        if (limited(ip)) return send(res, 429, { error: 'Thirty triages an hour per visitor. Try again later.' });
+        inflight.set(key, triage(input).finally(() => setTimeout(() => inflight.delete(key), 1000)));
+      }
+      return send(res, 200, await inflight.get(key));
+    }
+    if (u.pathname === '/api/review' && req.method === 'POST') {
+      const b = await body(req);
+      if (!['confirm', 'reject'].includes(b.action)) return send(res, 400, { error: 'action must be confirm or reject' });
+      return send(res, 200, await review(+b.ticket, b.action));
+    }
+    if (u.pathname === '/api/activity') {
+      const t = await q("select id, created_at, title, issue_number, verdict, match_number, review, reviewed_at from tickets where source not like 'example%' order by id desc limit 12");
+      const c = await q("select count(*) filter (where review='confirmed')::int confirmed, count(*)::int tickets from tickets where source not like 'example%'");
+      return send(res, 200, { recent: t.rows, ...c.rows[0] });
+    }
+    if (u.pathname === '/healthz') return send(res, 200, { ok: true });
+    let p = path.normalize(path.join(PUB, u.pathname === '/' ? 'index.html' : u.pathname));
+    if (!p.startsWith(PUB) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) p = path.join(PUB, 'index.html');
+    res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', 'cache-control': p.endsWith('.html') || p.endsWith('.json') ? 'no-cache' : 'public, max-age=86400' });
+    fs.createReadStream(p).pipe(res);
+  } catch (e) {
+    if (e.user) return send(res, e.quota ? 503 : 400, { error: e.message });
+    console.error(e);
+    send(res, 502, { error: 'Something upstream failed (' + String(e.message).slice(0, 120) + '). Try again in a minute.' });
+  }
 }).listen(PORT, () => console.log('listening', PORT));

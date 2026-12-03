@@ -1,1 +1,81 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Already Solved</title></head><body><h1>Already Solved</h1><p>Loading…</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Already Solved: has the YugabyteDB team seen this issue before?</title>
+<meta name="description" content="Paste a new yugabyte-db GitHub issue. An agent desk with team memory in Meko tells you if it is a repeat of something already fixed or known, and why.">
+<link rel="preload" href="/fonts/Archivo-100_900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6h17l7 10-7 10H4z' fill='%232E7A4E'/%3E%3Ccircle cx='21' cy='16' r='2.5' fill='%23F7F4EC'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="/"><svg width="26" height="20" viewBox="0 0 32 24" aria-hidden="true"><path d="M2 2h20l8 10-8 10H2z" fill="#2E7A4E"/><circle cx="22" cy="12" r="2.6" fill="#FFFDF8"/></svg>Already Solved</a>
+  <span class="scope">for <a href="https://github.com/yugabyte/yugabyte-db/issues">yugabyte/yugabyte-db</a> issues</span>
+  <nav class="tabs" aria-label="Sections"><a href="#desk">Triage</a><a href="#replay">Does it work?</a><a href="#how">How it works</a><a id="repoLink" href="#how">Code</a></nav>
+</div></header>
+<main>
+<section id="desk"><div class="wrap">
+  <h1>Has the team already seen this issue?</h1>
+  <p class="lede">Paste a new GitHub issue. Agents search everything the YugabyteDB team triaged before it, in Meko memory, and say whether it is a repeat of something already fixed, a known open problem, or new.</p>
+  <div class="desk">
+    <div>
+      <form class="intake" id="byRef" novalidate>
+        <div>
+          <label for="ref">Issue number or link <span class="hint">from github.com/yugabyte/yugabyte-db</span></label>
+          <div class="row"><input id="ref" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 25412 or https://github.com/yugabyte/yugabyte-db/issues/25412"><button type="submit">Check</button></div>
+        </div>
+      </form>
+      <div class="or" style="margin:16px 0">or paste a report</div>
+      <form class="intake" id="byText" novalidate>
+        <div><label for="title">Title</label><input id="title" type="text" autocomplete="off" placeholder="[YSQL] ALTER TABLE ... hangs after upgrade to 2.20"></div>
+        <div><label for="body">Description <span class="hint">error lines help most</span></label><textarea id="body" placeholder="What happened, the error message, version, steps to reproduce"></textarea></div>
+        <div><button type="submit">Check this report</button></div>
+      </form>
+      <p class="err" id="err" role="alert"></p>
+      <div>
+        <label>Or replay a real issue <span class="hint">recorded run, shown as the desk answered it on the day it was filed</span></label>
+        <div class="examples" id="examples"></div>
+      </div>
+    </div>
+    <div aria-live="polite" id="out">
+      <article class="tag" id="tag">
+        <div class="band idle"><span>Waiting for a report</span></div>
+        <div class="tag-body"><p class="idle-copy">The verdict appears here as a triage tag: <b style="color:var(--fixed)">green</b> already fixed before you filed, <b style="color:var(--known)">amber</b> a known problem still open, <b style="color:var(--new)">red</b> new, send it to a maintainer. An agent's link is only a proposal until a maintainer confirms it.</p></div>
+      </article>
+    </div>
+  </div>
+</div></section>
+
+<section id="replay"><div class="wrap">
+  <h2>Does it work? We replayed the tracker.</h2>
+  <p class="result-sentence" id="headline">Loading the replay results…</p>
+  <div class="grid2">
+    <figure id="chart"></figure>
+    <div>
+      <table class="t" id="table"></table>
+      <p class="hint" id="method" style="margin-top:12px"></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="lede">Four agents share one Meko datapack. Agents only propose; a maintainer's confirmation is what turns a link into team knowledge.</p>
+  <div class="how">
+    <div><h3>Archivist</h3><p>Writes every issue into Meko memory as it was on the day it was filed, and loads the YugabyteDB troubleshooting docs into the Meko knowledge base.</p><p class="tool">memory_add · knowledgebase_upload_document</p></div>
+    <div><h3>Intake</h3><p>Opens a Meko conversation per ticket, runs one context search over memory, docs and past tickets, and drops anything filed after the report.</p><p class="tool">conversation_create · context_search</p></div>
+    <div><h3>Recall</h3><p>Reads the top candidates and their status as of that day from the AMP Postgres ledger, and proposes a link only when the symptom and cause match.</p><p class="tool">Meko AMP Postgres · LLM</p></div>
+    <div><h3>Curator</h3><p>When a maintainer confirms, stores the link as a confirmed memory that the next intake search finds first. Reasoning and token use are logged per ticket.</p><p class="tool">memory_add · conversation_add_message · track_token_usage</p></div>
+  </div>
+  <div class="grid2">
+    <div class="prose" id="truth"></div>
+    <div><h3>Live desk activity</h3><ul class="activity" id="activity"><li class="hint">Loading…</li></ul></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap" id="foot">Built by Touko Ursin with AI agents (Claude).</div></footer>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

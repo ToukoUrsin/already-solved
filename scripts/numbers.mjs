@@ -1,0 +1,33 @@
+// Every number on the site comes from here: node scripts/numbers.mjs <eval.json> <results-dir> <threshold> > public/numbers.json
+import fs from 'node:fs';
+import { execSync } from 'node:child_process';
+const [evalPath, dir, thr] = process.argv.slice(2);
+const T = +thr;
+const ev = JSON.parse(fs.readFileSync(evalPath, 'utf8'));
+const load = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
+const wilson = (k, n) => { if (!n) return [0, 0]; const z = 1.96, p = k / n, d = 1 + z * z / n, c = p + z * z / (2 * n), h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)); return [(c - h) / d, (c + h) / d]; };
+const systems = {};
+let nRep = 0, nNew = 0;
+for (const s of ['meko', 'bm25', 'github']) {
+  const rows = load(dir + '/' + s + '-all.jsonl').filter(r => r.split === 'test');
+  const pos = rows.filter(r => r.kind === 'repeat'), neg = rows.filter(r => r.kind === 'new');
+  const linked = r => r.verdict && r.verdict.match != null && r.verdict.confidence >= T;
+  const caught = pos.filter(r => linked(r) && r.verdict.correct).length;
+  const wrong = pos.filter(r => linked(r) && !r.verdict.correct).length;
+  const fa = neg.filter(linked).length;
+  nRep = Math.max(nRep, pos.length); nNew = Math.max(nNew, neg.length);
+  systems[s] = { n_repeats: pos.length, n_new: neg.length, caught: caught / pos.length, caught_n: caught, caught_ci95: wilson(caught, pos.length),
+    wrong_link: wrong / pos.length, wrong_link_n: wrong, false_alarm: fa / neg.length, false_alarm_n: fa, false_alarm_ci95: wilson(fa, neg.length),
+    hit1: pos.filter(r => r.rank === 0).length / pos.length, recall5: pos.filter(r => r.rank >= 0 && r.rank < 5).length / pos.length,
+    avg_tokens: Math.round(rows.reduce((a, r) => a + (r.tokens || 0), 0) / rows.length), median_retrieve_ms: rows.map(r => r.retrieve_ms).sort((a, b) => a - b)[Math.floor(rows.length / 2)] };
+}
+let commit = 'uncommitted'; try { commit = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim(); } catch {}
+const out = {
+  measured_at: new Date().toISOString(), commit, threshold: T, repo: process.env.REPO_URL || null,
+  snapshot: ev.snapshot, corpus_start: ev.corpus_start, query_start: ev.query_start, corpus_size: ev.corpus_size, total_issues: ev.total_issues,
+  total_pairs: ev.total_pairs, excluded_original_before_corpus: ev.excluded_original_before_corpus,
+  n_repeats: nRep, n_new: nNew, systems,
+  method: 'Test split of ' + nRep + ' maintainer-confirmed repeats and ' + nNew + ' randomly sampled issues nobody marked as a repeat, all filed between ' + ev.query_start.slice(0, 10) + ' and ' + ev.snapshot.slice(0, 10) + '. Each report is searched only against the ' + ev.corpus_size + ' issues in memory that were filed before it (corpus from ' + ev.corpus_start + '). A link counts as right if it points to the original or to an earlier report of the same problem. The recall agent and its threshold (' + T + ', chosen on a separate dev split) are identical for all three systems; only the search differs.',
+};
+out.truth_html = '<h3>What is real, what is not</h3><p><b>Real:</b> every issue, title, date, status and fix PR comes from the public GitHub tracker of yugabyte/yugabyte-db (' + ev.total_issues.toLocaleString('en') + ' issues, snapshot ' + ev.snapshot.slice(0, 10) + '). Ground truth is the ' + ev.total_pairs + ' "Duplicate of #N" links maintainers wrote. Meko memory holds the ' + ev.corpus_size.toLocaleString('en') + ' issues filed since ' + ev.corpus_start + '; repeats of older issues (' + ev.excluded_original_before_corpus + ') are left out of the test.</p><p><b>Not real:</b> nobody at Yugabyte uses this desk. "Confirm link as maintainer" is you playing the maintainer; confirmed links do go into the live Meko memory.</p><p><b>Limits:</b> issue text is as it reads today (authors can edit it later). Maintainers do not mark every repeat, so some "wrong links" on new issues may be real repeats. Live checks run on the Meko free tier, so they are capped; recorded examples replay saved runs.</p>';
+console.log(JSON.stringify(out, null, 1));

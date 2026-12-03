@@ -1,0 +1,1 @@
+import { chat } from '../lib/llm.mjs'; const r = await chat([{role:'user',content:'Reply with JSON {"ok":true}'}], {json:true}); console.log(JSON.stringify(r));
