@@ -29,5 +29,14 @@ const out = {
   n_repeats: nRep, n_new: nNew, systems,
   method: 'Test split of ' + nRep + ' maintainer-confirmed repeats and ' + nNew + ' randomly sampled issues nobody marked as a repeat, all filed between ' + ev.query_start.slice(0, 10) + ' and ' + ev.snapshot.slice(0, 10) + '. Each report is searched only against the ' + ev.corpus_size + ' issues in memory that were filed before it (corpus from ' + ev.corpus_start + '). A link counts as right if it points to the original or to an earlier report of the same problem. The recall agent and its threshold (' + T + ', chosen on a separate dev split) are identical for all three systems; only the search differs.',
 };
+const lf = dir + '/learning.json';
+if (fs.existsSync(lf)) {
+  const L = JSON.parse(fs.readFileSync(lf, 'utf8'));
+  const runs = L.runs.filter(r => r.before && r.after);
+  out.learning = { at: L.at, n: runs.length, to_high: runs.filter(r => r.after.band === 'high').length, improved: runs.filter(r => r.after.best_score > r.before.best_score + 0.005).length,
+    top_is_confirmed_link: runs.filter(r => r.top_is_confirmed_link).length,
+    avg_before: +(runs.reduce((a, r) => a + r.before.best_score, 0) / runs.length).toFixed(3), avg_after: +(runs.reduce((a, r) => a + r.after.best_score, 0) / runs.length).toFixed(3),
+    runs: runs.map(r => ({ report: r.report, original: r.original, title: r.title, before: r.before.band, before_score: r.before.best_score, after: r.after.band, after_score: r.after.best_score })) };
+}
 out.truth_html = '<h3>What is real, what is not</h3><p><b>Real:</b> every issue, title, date, status and fix PR comes from the public GitHub tracker of yugabyte/yugabyte-db (' + ev.total_issues.toLocaleString('en') + ' issues, snapshot ' + ev.snapshot.slice(0, 10) + '). Ground truth is the ' + ev.total_pairs + ' "Duplicate of #N" links maintainers wrote. Meko memory holds the ' + ev.corpus_size.toLocaleString('en') + ' issues filed since ' + ev.corpus_start + '; repeats of older issues (' + ev.excluded_original_before_corpus + ') are left out of the test.</p><p><b>Not real:</b> nobody at Yugabyte uses this desk. "Confirm link as maintainer" is you playing the maintainer; confirmed links do go into the live Meko memory.</p><p><b>Limits:</b> issue text is as it reads today (authors can edit it later). Maintainers do not mark every repeat, so some "wrong links" on new issues may be real repeats. Live checks run on the Meko free tier, so they are capped; recorded examples replay saved runs.</p>';
 console.log(JSON.stringify(out, null, 1));

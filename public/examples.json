@@ -1,0 +1,928 @@
+[
+ {
+  "id": "ex36746",
+  "result": {
+   "verdict": "fixed",
+   "answer": "Already solved: same problem as #32743.",
+   "match": 32743,
+   "proposed": 32743,
+   "confidence": 1,
+   "why": "Both reports identify the same test, XClusterDDLReplicationTest.SingleDDLQueueHandler, failing on master; the different timeout and earlier failure message do not change the test-level match.",
+   "threshold": 0.9,
+   "asOf": "2026-11-03T09:34:07Z",
+   "query": {
+    "n": 36746,
+    "title": "[DocDB] `XClusterDDLReplicationTest.SingleDDLQueueHandler` fails on master: Operation...",
+    "url": "https://github.com/yugabyte/yugabyte-db/issues/36746",
+    "filed": "2026-11-03T09:34:07Z"
+   },
+   "band": "high",
+   "hint": "Strong match: use these results to answer.",
+   "kb": [],
+   "candidates": [
+    {
+     "n": 32743,
+     "filed": "2026-07-18T04:41:58.000Z",
+     "text": "[DocDB] Flaky test: XClusterDDLReplicationTest.SingleDDLQueueHandler is flaky — ## Summary `XClusterDDLReplicationTest.SingleDDLQueueHandler` is **flaky** on `master`. - Failing build types: alma9-clang21-asan - Stability: https://csiweb.dev.yugabyte.com/stability/test?branch=master&uid=tests-integration-tests%2Fxcluster_ddl_replication-test%3A%3A%3AXClusterDDLReplicationTest.SingleDDLQueueHandler",
+     "score": 0.8369914144866984,
+     "memory_id": "c8a62d71-6287-418f-bd96-c6e785774132",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] Flaky test: XClusterDDLReplicationTest.SingleDDLQueueHandler is flaky",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/32743",
+     "closed": "2026-07-28T20:08:54.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "kind/failing-test",
+      "area/docdb",
+      "priority/medium",
+      "test_stability"
+     ]
+    },
+    {
+     "n": 34322,
+     "filed": "2026-09-28T16:00:38.000Z",
+     "text": "[DocDB] `XClusterDDLReplicationTest.BasicTestWithMultipleDatabases` fails on master: Network error Failed to verify... — `tests-integration-tests/xcluster_ddl_replication-test:::XClusterDDLReplicationTest.BasicTestWithMultipleDatabases` ([source](https://github.com/yugabyte/yugabyte-db/blob/dcb0819ecce20dec14f3b9736b6a7a80a291c9be/src/yb/integration-tests/xcluster/xcluster_ddl_replication-test.cc#",
+     "score": 0.8321726803194124,
+     "memory_id": "92905005-4373-4317-b4b9-58ce549c6d60",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] `XClusterDDLReplicationTest.BasicTestWithMultipleDatabases` fails on master: Network error Failed to verify...",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/34322",
+     "closed": "2026-10-12T17:54:50.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "kind/failing-test",
+      "area/docdb",
+      "priority/low",
+      "grissom_filed",
+      "grissom_quiet",
+      "os/macos"
+     ]
+    },
+    {
+     "n": 36710,
+     "filed": "2026-11-03T03:02:52.000Z",
+     "text": "[DocDB] `XClusterPersistenceGateReadCommittedTest.AbortsTransactionWaitingForLock` fails on master: Network error... — `tests-integration-tests/xcluster_persistence_gate-test:::XClusterPersistenceGateReadCommittedTest.AbortsTransactionWaitingForLock` ([source](https://github.com/yugabyte/yugabyte-db/blob/a138218b5e5d0d979492778d010458625ab11871/src/yb/integration-tests/xcluster/xcluster_persistenc",
+     "score": 0.7916805025239677,
+     "memory_id": "d9846a6c-346e-4a8a-9421-0634e3323c97",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] `XClusterPersistenceGateReadCommittedTest.AbortsTransactionWaitingForLock` fails on master: Network error...",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/36710",
+     "closed": null,
+     "status": "open",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "kind/failing-test",
+      "area/docdb",
+      "priority/high",
+      "grissom_filed",
+      "sanitizer/asan"
+     ]
+    },
+    {
+     "n": 36063,
+     "filed": "2026-10-28T10:48:00.000Z",
+     "text": "[DocDB] `XClusterGuardedLeaseConnMgrTest.ConnMgrWaitsForXClusterLease` fails on master: Network error Connect... — `tests-integration-tests/xcluster_guarded_lease-test:::XClusterGuardedLeaseConnMgrTest.ConnMgrWaitsForXClusterLease` ([source](https://github.com/yugabyte/yugabyte-db/blob/8455d5d9b7e505d5b27e288cadb5f05c574a326d/src/yb/integration-tests/xcluster/xcluster_guarded_lease-test.cc#L503)) ",
+     "score": 0.7907956834024196,
+     "memory_id": "5a9f92ef-8cd0-40b5-9bc6-26f11233281b",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] `XClusterGuardedLeaseConnMgrTest.ConnMgrWaitsForXClusterLease` fails on master: Network error Connect...",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/36063",
+     "closed": null,
+     "status": "open",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "kind/failing-test",
+      "area/docdb",
+      "priority/low",
+      "grissom_filed",
+      "os/macos",
+      "failing-on/master"
+     ]
+    },
+    {
+     "n": 32379,
+     "filed": "2026-06-28T15:02:35.000Z",
+     "text": "[DocDB] Flaky test: XClusterDDLReplicationTest.CreateColocatedIndexes is consistently failing — ## Summary `tests-integration-tests/xcluster_ddl_replication-test:::XClusterDDLReplicationTest.CreateColocatedIndexes` is **consistently failing** on `master`. - Failing build types: alma8-clang21-release, alma8-gcc15-fastdebug, arm-alma8-clang21-release - Stability: https://csiweb.dev.yugabyte.com/stab",
+     "score": 0.7864805264215455,
+     "memory_id": "9534f58e-acaf-4d03-b711-26add201fc6c",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] Flaky test: XClusterDDLReplicationTest.CreateColocatedIndexes is consistently failing",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/32379",
+     "closed": "2026-10-19T07:16:21.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "kind/failing-test",
+      "area/docdb",
+      "priority/high",
+      "test_stability",
+      "grissom_reopened",
+      "failing-on/master"
+     ]
+    }
+   ],
+   "trace": [
+    {
+     "agent": "Intake agent",
+     "action": "opened a ticket conversation in Meko",
+     "ms": 1443,
+     "tool": "conversation_create"
+    },
+    {
+     "agent": "Meko",
+     "action": "context_search over team memory + docs",
+     "ms": 3645,
+     "tool": "context_search",
+     "band": "high",
+     "hint": "Strong match: use these results to answer.",
+     "returned": 50,
+     "kept": 35,
+     "dropped_future": 15,
+     "kb": 0,
+     "confirmed": 0,
+     "tokens_saved": 126000
+    },
+    {
+     "agent": "Status ledger",
+     "action": "read issue status as of 2026-11-03 from Meko AMP Postgres",
+     "ms": 119,
+     "tool": "AMP Postgres"
+    },
+    {
+     "agent": "Recall agent",
+     "action": "proposed a link to #32743",
+     "ms": 1542,
+     "tool": "LLM (relay)",
+     "confidence": 1,
+     "tokens": 1466
+    },
+    {
+     "agent": "Intake agent",
+     "action": "wrote the verdict and its reasoning to the Meko conversation",
+     "ms": 2297,
+     "tool": "conversation_add_message"
+    }
+   ],
+   "conversation": "ec5a2238f2944d828a319d30e41564d4",
+   "ticket": "1",
+   "cached": false,
+   "groundTruth": {
+    "orig": 32743,
+    "accept": [
+     32743
+    ],
+    "closed": "2026-11-03T20:07:43Z",
+    "split": "dev"
+   }
+  }
+ },
+ {
+  "id": "ex34071",
+  "result": {
+   "verdict": "known",
+   "answer": "Known problem: same as #28048 (open).",
+   "match": 28048,
+   "proposed": 28048,
+   "confidence": 0.9,
+   "why": "Both reports describe a failed CREATE UNIQUE INDEX caused by duplicate values leaving behind an invalid index catalog entry.",
+   "threshold": 0.9,
+   "asOf": "2026-09-21T16:26:00Z",
+   "query": {
+    "n": 34071,
+    "title": "[YSQL] Failed CREATE UNIQUE INDEX leaves pg_index entry with indisvalid = false and indislive = true",
+    "url": "https://github.com/yugabyte/yugabyte-db/issues/34071",
+    "filed": "2026-09-21T16:26:00Z"
+   },
+   "band": "high",
+   "hint": "Strong match: use these results to answer.",
+   "kb": [
+    {
+     "text": "",
+     "source": null
+    }
+   ],
+   "candidates": [
+    {
+     "n": 28048,
+     "filed": "2025-07-21T22:19:22.000Z",
+     "text": "[YSQL] Concurrent CREATE UNIQUE INDEX hitting duplicate key violation leaves INVALID index — `CREATE UNIQUE INDEX CONCURRENTLY` (or `CREATE UNIQUE INDEX` with implicit concurrency) that hits an error during the backfill stage, such as \"duplicate key violation\", will leave behind an INVALID index. Users may not be aware of this and hit further problems such as further duplicate key constraint error",
+     "score": 0.7742457130819239,
+     "memory_id": "f05e619c-2513-412f-b449-7c126fdd52e2",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[YSQL] Concurrent CREATE UNIQUE INDEX hitting duplicate key violation leaves INVALID index",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/28048",
+     "closed": null,
+     "status": "open",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "area/ysql",
+      "priority/medium"
+     ]
+    },
+    {
+     "n": 32220,
+     "filed": "2026-06-16T16:48:47.000Z",
+     "text": "[YSQL] Index inconsistency on NULL values in unique index — Consider the following schema: ```sql CREATE TABLE t_null_error (k INT PRIMARY KEY, v INT); CREATE UNIQUE INDEX ON t_null_error (v); -- Seed data INSERT INTO t_null_error VALUES (1, NULL); yugabyte=# \\d t_null_error Table \"public.t_null_error\" Column | Type | Collation | Nullable | Default --------+---------+-----------+----------+-------",
+     "score": 0.6764048204884804,
+     "memory_id": "36043adc-4e71-4598-a8ff-5df6ec22d32a",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[YSQL] Index inconsistency on NULL values in unique index",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/32220",
+     "closed": "2026-07-03T17:21:32.000Z",
+     "status": "fixed",
+     "fix": {
+      "pr": 32126,
+      "title": "[#32220] YSQL: Fixes unique index consistency bug when rows have NULL key columns"
+     },
+     "labels": [
+      "kind/bug",
+      "area/ysql",
+      "priority/medium",
+      "oss_commit"
+     ]
+    },
+    {
+     "n": 30260,
+     "filed": "2026-02-10T06:51:12.000Z",
+     "text": "[YSQL] Observed Index inconsistency with concurrent index creations on the different tables — We hit an index inconsistency while running concurrent CREATE INDEX operations on different tables and DMLs running in parallel . The test continuously creates indexes across multiple threads and validates each one using yb_index_check. The failure occurred within a minute of starting the loop, during the",
+     "score": 0.6721532174412098,
+     "memory_id": "049ce8d5-b9f1-4041-94e4-63793aa2e0ff",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[YSQL] Observed Index inconsistency with concurrent index creations on the different tables",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/30260",
+     "closed": "2026-05-15T18:05:20.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/bug",
+      "area/ysql",
+      "priority/high"
+     ]
+    },
+    {
+     "n": 29735,
+     "filed": "2025-12-18T05:10:17.000Z",
+     "text": "[YSQL] [Concurrent DDL] Create index creation throws \"DUPLICATE TABLE : ERROR relation already exists \" and index is invalid — We are hitting an index creation failure in the table-locks tests when Concurrent DDL is enabled. Although there was no pre-existing index with the same name, CREATE INDEX fails with: `ERROR: relation \"idx_nontxn_db_1_tab_nontxn_db_1_776959af_age\" already exists` The table",
+     "score": 0.664933408547075,
+     "memory_id": "395a4c5a-6d92-4292-b34e-81d7ba73a76d",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[YSQL] [Concurrent DDL] Create index creation throws \"DUPLICATE TABLE : ERROR relation already exists \" and index is invalid",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/29735",
+     "closed": "2026-01-21T03:34:53.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/bug",
+      "area/ysql",
+      "priority/high"
+     ]
+    },
+    {
+     "n": 29395,
+     "filed": "2025-11-18T10:47:29.000Z",
+     "text": "[YSQL] [Transactional DDL] Update pg_index query failed with \"ERROR:  Transaction for catalog table write operation 'pg_index' not found\" under explicit Trasnaction — Version : 2.27.0.0-b172 Scenario : ``` CREATE TABLE _26_s_1 (id INT PRIMARY KEY, val INT); INSERT INTO _26_s_1 (id, val) SELECT i, i*10 FROM generate_series(1, 1000) i; CREATE INDEX _26_idx_val ON _26_s_1 (val); BEGIN ISOLATION LEVEL",
+     "score": 0.6646762619667129,
+     "memory_id": "b53f0633-8dba-4645-b05c-ff5f63c7d7a1",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[YSQL] [Transactional DDL] Update pg_index query failed with \"ERROR:  Transaction for catalog table write operation 'pg_index' not found\" under explicit Trasnaction",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/29395",
+     "closed": "2025-11-18T10:57:41.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/bug",
+      "area/ysql",
+      "priority/medium",
+      "status/awaiting-triage",
+      "2025.2.1_blocker"
+     ]
+    }
+   ],
+   "trace": [
+    {
+     "agent": "Intake agent",
+     "action": "opened a ticket conversation in Meko",
+     "ms": 559,
+     "tool": "conversation_create"
+    },
+    {
+     "agent": "Meko",
+     "action": "context_search over team memory + docs",
+     "ms": 3636,
+     "tool": "context_search",
+     "band": "high",
+     "hint": "Strong match: use these results to answer.",
+     "returned": 50,
+     "kept": 29,
+     "dropped_future": 21,
+     "kb": 1,
+     "confirmed": 0,
+     "tokens_saved": 125000
+    },
+    {
+     "agent": "Status ledger",
+     "action": "read issue status as of 2026-09-21 from Meko AMP Postgres",
+     "ms": 116,
+     "tool": "AMP Postgres"
+    },
+    {
+     "agent": "Recall agent",
+     "action": "proposed a link to #28048",
+     "ms": 1184,
+     "tool": "LLM (relay)",
+     "confidence": 0.9,
+     "tokens": 1383
+    },
+    {
+     "agent": "Intake agent",
+     "action": "wrote the verdict and its reasoning to the Meko conversation",
+     "ms": 1591,
+     "tool": "conversation_add_message"
+    }
+   ],
+   "conversation": "564ec41f314b404384d919c838f407b7",
+   "ticket": "2",
+   "cached": false,
+   "groundTruth": {
+    "orig": 28048,
+    "accept": [
+     28048
+    ],
+    "closed": "2026-10-11T12:52:37Z",
+    "split": "test"
+   }
+  }
+ },
+ {
+  "id": "ex35783",
+  "result": {
+   "verdict": "known",
+   "answer": "Known problem: same as #33068 (open).",
+   "match": 33068,
+   "proposed": 33068,
+   "confidence": 1,
+   "why": "The issue reports the same ThreadSafeObjectPool mismatch between per-CPU pool count and sched_getcpu() host CPU ID, causing an out-of-bounds access and SIGSEGV.",
+   "threshold": 0.9,
+   "asOf": "2026-10-24T14:07:20Z",
+   "query": {
+    "n": 35783,
+    "title": "SIGSEGV (PC=0) on the first RPC when the container's CPU count is smaller than the host CPU ids: `ThreadSafeObjectPool` sizes per-CPU pools from `/proc/cpuinfo` but indexes them by `sched_getcpu()`",
+    "url": "https://github.com/yugabyte/yugabyte-db/issues/35783",
+    "filed": "2026-10-24T14:07:20Z"
+   },
+   "band": "mid",
+   "hint": "Partial match: use these results, and tell the user what is missing.",
+   "kb": [
+    {
+     "text": "",
+     "source": null
+    },
+    {
+     "text": "",
+     "source": null
+    },
+    {
+     "text": "",
+     "source": null
+    }
+   ],
+   "candidates": [
+    {
+     "n": 29844,
+     "filed": "2026-01-03T02:51:22.000Z",
+     "text": "[DocDB] NumCPUs() and MaxCPUIndex() may be incorrect for cgroup based deployments of yugabytedb services. — **Description** CPU detection in sysinfo.cc is host-oriented and does not respect cgroup based CPU limits. When running in containers (e.g. Kubernetes), this can significantly overestimate available CPUs, leading to oversubscription and performance issues. **Why this may be a problem** This ",
+     "score": 0.6851051587471993,
+     "memory_id": "9dc46503-ef0f-4aad-8cb1-d045958d5492",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] NumCPUs() and MaxCPUIndex() may be incorrect for cgroup based deployments of yugabytedb services.",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/29844",
+     "closed": "2026-04-29T17:22:54.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/bug",
+      "area/docdb",
+      "priority/high"
+     ]
+    },
+    {
+     "n": 33068,
+     "filed": "2026-08-03T11:53:39.000Z",
+     "text": "[DocDB] ThreadSafeObjectPool sizes pools_ by CPU count but indexes it by sched_getcpu(), causing an out-of-bounds read — `ThreadSafeObjectPool` allocates one pool per CPU using `base::RawNumCPUs()`, then indexes that array with the raw return value of `sched_getcpu()`. These two numbers come from different spaces: the first is a count of online CPUs, the second is an absolute CPU id. Whenever the ",
+     "score": 0.6394681911629592,
+     "memory_id": "942954c2-3ef7-48bf-977e-0c0dbf327e3f",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] ThreadSafeObjectPool sizes pools_ by CPU count but indexes it by sched_getcpu(), causing an out-of-bounds read",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/33068",
+     "closed": null,
+     "status": "open",
+     "fix": null,
+     "labels": [
+      "kind/bug",
+      "area/docdb",
+      "priority/medium",
+      "status/awaiting-triage"
+     ]
+    },
+    {
+     "n": 34896,
+     "filed": "2026-10-09T15:49:03.000Z",
+     "text": "[YSQL] 2025.2.6.0 tserver aborts with Bad narrow cast during transactional row-lock lifecycle — # YugabyteDB YSQL tserver crash — reproducible report ## Summary YugabyteDB `2025.2.6.0-b111` aborts a local single-node YSQL tserver during a normal transactional credit lifecycle. The client sees `unexpected EOF` or `conn closed`; the tserver records `F... casts.cc:21 Bad narrow cast: <negative> < 0`.",
+     "score": 0.6047623310975621,
+     "memory_id": "6c7f3550-e4b0-48fa-a032-229a6509efd1",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[YSQL] 2025.2.6.0 tserver aborts with Bad narrow cast during transactional row-lock lifecycle",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/34896",
+     "closed": "2026-10-11T11:03:59.000Z",
+     "status": "closed",
+     "fix": null,
+     "labels": []
+    },
+    {
+     "n": 34513,
+     "filed": "2026-10-01T08:06:30.000Z",
+     "text": "[DocDB] Google TCMalloc per-CPU caches are inactive on hosts where glibc registers rseq (EL9, Ubuntu 22.04+) — The vendored Google TCMalloc registers its own rseq area (`__rseq_abi`) to enable per-CPU caches. glibc 2.35+ (and backports, such as RHEL 9's glibc 2.34) already registers rseq for every thread, so TCMalloc's `rseq()` call fails with `EBUSY`. TCMalloc then silently falls back to per-thre",
+     "score": 0.5952872356388101,
+     "memory_id": "3af40d7d-1f9f-4d4d-9d9a-fb4658f1e39e",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] Google TCMalloc per-CPU caches are inactive on hosts where glibc registers rseq (EL9, Ubuntu 22.04+)",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/34513",
+     "closed": null,
+     "status": "open",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "area/docdb",
+      "priority/medium",
+      "status/awaiting-triage"
+     ]
+    },
+    {
+     "n": 26820,
+     "filed": "2025-04-13T16:42:15.000Z",
+     "text": "[yugabyted] home/yugabytedb/bin/yb-server in aarch64 is failing (in raspberry pi) — Hi there, running the docker image aarch64 in a kubernetes cluster, fails when entering the yb-server command. <s>can it be that the yb-server bin that is in the docker image is actually for x86_64?</s> can it be that the command does not run in the `Linux raspb5 5.15.0-1074-raspi #77-Ubuntu SMP PREEMPT Thu Feb 20 ",
+     "score": 0.5919745073082875,
+     "memory_id": "70116bff-9b51-4bc2-9f06-73b8be406f7c",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[yugabyted] home/yugabytedb/bin/yb-server in aarch64 is failing (in raspberry pi)",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/26820",
+     "closed": "2025-04-26T19:26:30.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "priority/medium",
+      "area/ecosystem"
+     ]
+    }
+   ],
+   "trace": [
+    {
+     "agent": "Intake agent",
+     "action": "opened a ticket conversation in Meko",
+     "ms": 552,
+     "tool": "conversation_create"
+    },
+    {
+     "agent": "Meko",
+     "action": "context_search over team memory + docs",
+     "ms": 4486,
+     "tool": "context_search",
+     "band": "mid",
+     "hint": "Partial match: use these results, and tell the user what is missing.",
+     "returned": 50,
+     "kept": 38,
+     "dropped_future": 12,
+     "kb": 3,
+     "confirmed": 0,
+     "tokens_saved": 117000
+    },
+    {
+     "agent": "Status ledger",
+     "action": "read issue status as of 2026-10-24 from Meko AMP Postgres",
+     "ms": 117,
+     "tool": "AMP Postgres"
+    },
+    {
+     "agent": "Recall agent",
+     "action": "proposed a link to #33068",
+     "ms": 1419,
+     "tool": "LLM (relay)",
+     "confidence": 1,
+     "tokens": 1525
+    },
+    {
+     "agent": "Intake agent",
+     "action": "wrote the verdict and its reasoning to the Meko conversation",
+     "ms": 1392,
+     "tool": "conversation_add_message"
+    }
+   ],
+   "conversation": "f2b6485f08484e3ea54a85d009b71c79",
+   "ticket": "3",
+   "cached": false,
+   "groundTruth": {
+    "orig": 33068,
+    "accept": [
+     33068
+    ],
+    "closed": "2026-10-24T15:47:16Z",
+    "split": "test"
+   }
+  }
+ },
+ {
+  "id": "ex36590",
+  "result": {
+   "verdict": "known",
+   "answer": "Known problem: same as #35942 (open).",
+   "match": 35942,
+   "proposed": 35942,
+   "confidence": 1,
+   "why": "Both reports identify the exact same failing test, `TestPgReplicationSlot#testDropReplicationSlotWaitRetriesAcrossRpcTimeout`.",
+   "threshold": 0.9,
+   "asOf": "2026-11-02T03:09:50Z",
+   "query": {
+    "n": 36590,
+    "title": "[YSQL] Flaky test: org.yb.pgsql.TestPgReplicationSlot#testDropReplicationSlotWaitRetriesAcrossRpcTimeout is flaky",
+    "url": "https://github.com/yugabyte/yugabyte-db/issues/36590",
+    "filed": "2026-11-02T03:09:50Z"
+   },
+   "band": "high",
+   "hint": "Strong match: use these results to answer.",
+   "kb": [
+    {
+     "text": "",
+     "source": null
+    },
+    {
+     "text": "",
+     "source": null
+    },
+    {
+     "text": "",
+     "source": null
+    }
+   ],
+   "candidates": [
+    {
+     "n": 35942,
+     "filed": "2026-10-27T18:02:49.000Z",
+     "text": "[YSQL] `TestPgReplicationSlot#testDropReplicationSlotWaitRetriesAcrossRpcTimeout` fails on master — `org.yb.pgsql.TestPgReplicationSlot#testDropReplicationSlotWaitRetriesAcrossRpcTimeout` ([source](https://github.com/yugabyte/yugabyte-db/blob/c84f161d6efa3a58bf9a01dea630cfe6a05f64d2/java/yb-pgsql/src/test/java/org/yb/pgsql/TestPgReplicationSlot.java#L7059)) fails and has no healthy history on this",
+     "score": 0.8365376018116855,
+     "memory_id": "9f11049b-857e-4fb7-b6f6-6736a1ccc126",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[YSQL] `TestPgReplicationSlot#testDropReplicationSlotWaitRetriesAcrossRpcTimeout` fails on master",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/35942",
+     "closed": null,
+     "status": "open",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "area/ysql",
+      "kind/failing-test",
+      "priority/high",
+      "test_stability",
+      "grissom_filed",
+      "sanitizer/tsan",
+      "sanitizer/asan"
+     ]
+    },
+    {
+     "n": 34369,
+     "filed": "2026-09-29T09:44:31.000Z",
+     "text": "[YSQL] Flaky test: org.yb.ysqlconnmgr.TestReplicationConn#testReplicationConnAuthPassthrough is flaky — ## Summary `org.yb.ysqlconnmgr.TestReplicationConn#testReplicationConnAuthPassthrough` is **flaky** on `master`. - Failing build types: tsan ## Failure reason ``` java.lang.AssertionError: tserver process on bind IP 127.212.171.26, rpc port 24420, web port 19825, pid 4039088 crashed with exit co",
+     "score": 0.8023917568756614,
+     "memory_id": "a3b0d724-756d-4390-a450-2b8934e38a0e",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[YSQL] Flaky test: org.yb.ysqlconnmgr.TestReplicationConn#testReplicationConnAuthPassthrough is flaky",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/34369",
+     "closed": "2026-10-12T18:01:12.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "area/ysql",
+      "kind/failing-test",
+      "priority/medium"
+     ]
+    },
+    {
+     "n": 32878,
+     "filed": "2026-07-26T18:55:41.000Z",
+     "text": "[YSQL] Flaky test: org.yb.pgsql.TestDropTableWithConcurrentTxn#testDmlTxnDropWithReadCommitted is flaky — ## Summary `org.yb.pgsql.TestDropTableWithConcurrentTxn#testDmlTxnDropWithReadCommitted` is **flaky** on `master`. - Failing build types: asan, tsan ## Failure reason ``` 05:53:22.254 (main) [ERROR - org.yb.BaseYBTest$1$2.logEventDetails(BaseYBTest.java:248)] YB Java test failed: class=\"org.yb",
+     "score": 0.8013981954496454,
+     "memory_id": "1931112a-68af-4939-9a30-3a515f32e7a0",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[YSQL] Flaky test: org.yb.pgsql.TestDropTableWithConcurrentTxn#testDmlTxnDropWithReadCommitted is flaky",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/32878",
+     "closed": "2026-07-28T20:08:39.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "area/ysql",
+      "kind/failing-test",
+      "priority/medium",
+      "status/awaiting-triage"
+     ]
+    },
+    {
+     "n": 33038,
+     "filed": "2026-08-01T02:01:50.000Z",
+     "text": "[CDCSDK] Flaky test: org.yb.pgsql.TestPgReplicationSlot#testCdcStreamOnYbSystemBlocked is flaky — ## Summary `org.yb.pgsql.TestPgReplicationSlot#testCdcStreamOnYbSystemBlocked` is **flaky** on `master`. - Failing build types: alma8-clang21-tsan - Stability: https://csiweb.dev.yugabyte.com/stability/test?branch=master&uid=org.yb.pgsql.TestPgReplicationSlot%23testCdcStreamOnYbSystemBlocked ## Failur",
+     "score": 0.8002809571396021,
+     "memory_id": "d69124dd-74ad-4fd3-ac8b-e02757241e4b",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[CDCSDK] Flaky test: org.yb.pgsql.TestPgReplicationSlot#testCdcStreamOnYbSystemBlocked is flaky",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/33038",
+     "closed": "2026-08-07T17:51:39.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "kind/failing-test",
+      "priority/medium",
+      "area/cdcsdk",
+      "status/awaiting-triage",
+      "test_stability"
+     ]
+    },
+    {
+     "n": 33776,
+     "filed": "2026-09-05T18:44:52.000Z",
+     "text": "[YSQL] Flaky test: org.yb.pgsql.TestPgReplicationSlot#testHybridTimeKeepAliveAutoFlushCausesDataLoss is flaky — ## Summary `org.yb.pgsql.TestPgReplicationSlot#testHybridTimeKeepAliveAutoFlushCausesDataLoss` is **flaky** on `master`. - Failing build types: release ## Failure reason ``` 09:41:24.612 (main) [ERROR - org.yb.BaseYBTest$1$2.logEventDetails(BaseYBTest.java:248)] YB Java test failed: clas",
+     "score": 0.7958926457836452,
+     "memory_id": "108406eb-cf70-4b87-b65f-4f671c0bd41b",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[YSQL] Flaky test: org.yb.pgsql.TestPgReplicationSlot#testHybridTimeKeepAliveAutoFlushCausesDataLoss is flaky",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/33776",
+     "closed": "2026-09-27T05:54:13.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "area/ysql",
+      "kind/failing-test",
+      "priority/medium"
+     ]
+    }
+   ],
+   "trace": [
+    {
+     "agent": "Intake agent",
+     "action": "opened a ticket conversation in Meko",
+     "ms": 522,
+     "tool": "conversation_create"
+    },
+    {
+     "agent": "Meko",
+     "action": "context_search over team memory + docs",
+     "ms": 3517,
+     "tool": "context_search",
+     "band": "high",
+     "hint": "Strong match: use these results to answer.",
+     "returned": 50,
+     "kept": 44,
+     "dropped_future": 6,
+     "kb": 3,
+     "confirmed": 0,
+     "tokens_saved": 120000
+    },
+    {
+     "agent": "Status ledger",
+     "action": "read issue status as of 2026-11-02 from Meko AMP Postgres",
+     "ms": 116,
+     "tool": "AMP Postgres"
+    },
+    {
+     "agent": "Recall agent",
+     "action": "proposed a link to #35942",
+     "ms": 1389,
+     "tool": "LLM (relay)",
+     "confidence": 1,
+     "tokens": 1536
+    },
+    {
+     "agent": "Intake agent",
+     "action": "wrote the verdict and its reasoning to the Meko conversation",
+     "ms": 1401,
+     "tool": "conversation_add_message"
+    }
+   ],
+   "conversation": "d2f8294f042e4eb492872022a13e4a85",
+   "ticket": "4",
+   "cached": false,
+   "groundTruth": {
+    "orig": 35942,
+    "accept": [
+     35942
+    ],
+    "closed": "2026-11-06T01:52:46Z",
+    "split": "test"
+   }
+  }
+ },
+ {
+  "id": "ex28092",
+  "result": {
+   "verdict": "new",
+   "answer": "New problem: escalate to a maintainer.",
+   "match": null,
+   "proposed": null,
+   "confidence": 0,
+   "why": "No earlier issue describes handling multiple bound addresses for dual-NIC or dual-stack configurations; the logging/debuggability issue concerns table locks, a different code path.",
+   "threshold": 0.9,
+   "asOf": "2025-07-27T20:14:49Z",
+   "query": {
+    "n": 28092,
+    "title": "[DocDB] Handle dual nics or dual stack",
+    "url": "https://github.com/yugabyte/yugabyte-db/issues/28092",
+    "filed": "2025-07-27T20:14:49Z"
+   },
+   "band": "high",
+   "hint": "Strong match: use these results to answer.",
+   "kb": [],
+   "candidates": [
+    {
+     "n": 27944,
+     "filed": "2025-07-10T16:20:35.000Z",
+     "text": "[DocDB] xCluster: advance OID counters properly — This is the second part of [#27669: DocDB Fix OID counter(s) after importing system catalog snapshot](https://github.com/yugabyte/yugabyte-db/issues/27669). We are currently advancing only the normal space OID counter beyond the OIDs we need to preserve. This suffices for backup/restore and clone because they don't use the reserved space and they c",
+     "score": 0.47724292080099207,
+     "memory_id": "9644720e-5779-41a0-bf27-79d6f31cfe58",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] xCluster: advance OID counters properly",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/27944",
+     "closed": "2025-07-21T17:33:39.000Z",
+     "status": "fixed",
+     "fix": {
+      "commit": "[#27944] xCluster: xCluster: advance OID counters properly"
+     },
+     "labels": [
+      "kind/bug",
+      "area/docdb",
+      "priority/high",
+      "2025.1.1_blocker"
+     ]
+    },
+    {
+     "n": 26680,
+     "filed": "2025-04-04T00:51:39.000Z",
+     "text": "[DocDB] TableLocks : Improve logging/debuggability — Improve logging/debuggability kind/enhancement [DB-16059]: https://yugabyte.atlassian.net/browse/DB-16059?atlOrigin=eyJpIjoiNWRkNTljNzYxNjVmNDY3MDlhMDU5Y2ZhYzA5YTRkZjUiLCJwIjoiZ2l0aHViLWNvbS1KU1cifQ",
+     "score": 0.4636463591766886,
+     "memory_id": "f938918e-5d70-40e4-9e60-0ce382b50d9b",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] TableLocks : Improve logging/debuggability",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/26680",
+     "closed": "2025-04-09T15:02:59.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "area/docdb",
+      "priority/medium"
+     ]
+    },
+    {
+     "n": 27813,
+     "filed": "2025-06-27T17:56:48.000Z",
+     "text": "[DocDB] Handle conflicting exclusive locks with the shared memory fast path for table locks — Context: #25515 #25518 and #25987 add a fastpath for PG backend processes to acquire table level locks optimistically/directly via shared memory. This issue tracks handling the case of conflicting exclusive locks. kind/enhancement [DB-17406]: https://yugabyte.atlassian.net/browse/DB-17406?atlOrigin=eyJpIj",
+     "score": 0.45981454404687483,
+     "memory_id": "70619609-71b6-4ce6-9354-08b512786ecb",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] Handle conflicting exclusive locks with the shared memory fast path for table locks",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/27813",
+     "closed": null,
+     "status": "open",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "area/docdb",
+      "priority/medium",
+      "2025.1 Backport Required"
+     ]
+    },
+    {
+     "n": 27705,
+     "filed": "2025-06-19T08:36:33.000Z",
+     "text": "[DocDB] Table Locks: Handle out of order lock requests — If there are any network events or failovers, it is possible that we retry some of the rpc's trying to acquire a table lock. If for some reason this situation ends up in a duplicate acquire message that gets processed out of order; after the release of the corresponding transaction, we could in theory leak locks. We should detect such a poss",
+     "score": 0.45250775608777294,
+     "memory_id": "7df21a06-60ad-4d89-9757-3a59149b612f",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] Table Locks: Handle out of order lock requests",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/27705",
+     "closed": "2025-07-25T09:30:18.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "area/docdb",
+      "priority/medium"
+     ]
+    },
+    {
+     "n": 27440,
+     "filed": "2025-05-30T18:51:17.000Z",
+     "text": "[DocDB] Add instrumentation to detect slow networking — We have had CEs where it was very hard to figure out which resource was causing problems because of being slow or stuck. In part, this was because the problematic period was substantially shorter than our Prometheus metrics creep interval. This task is to add instrumentation so we can detect when the network is being slow. We want to effectiv",
+     "score": 0.4519057189896323,
+     "memory_id": "28f70fc0-5f46-42aa-8e17-aab7de3f6b35",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] Add instrumentation to detect slow networking",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/27440",
+     "closed": null,
+     "status": "open",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "area/docdb",
+      "priority/medium"
+     ]
+    }
+   ],
+   "trace": [
+    {
+     "agent": "Intake agent",
+     "action": "opened a ticket conversation in Meko",
+     "ms": 639,
+     "tool": "conversation_create"
+    },
+    {
+     "agent": "Meko",
+     "action": "context_search over team memory + docs",
+     "ms": 3343,
+     "tool": "context_search",
+     "band": "high",
+     "hint": "Strong match: use these results to answer.",
+     "returned": 50,
+     "kept": 10,
+     "dropped_future": 40,
+     "kb": 0,
+     "confirmed": 0,
+     "tokens_saved": 126000
+    },
+    {
+     "agent": "Status ledger",
+     "action": "read issue status as of 2025-07-27 from Meko AMP Postgres",
+     "ms": 116,
+     "tool": "AMP Postgres"
+    },
+    {
+     "agent": "Recall agent",
+     "action": "found no earlier issue with the same symptom",
+     "ms": 1163,
+     "tool": "LLM (relay)",
+     "confidence": 0,
+     "tokens": 1153
+    },
+    {
+     "agent": "Intake agent",
+     "action": "wrote the verdict and its reasoning to the Meko conversation",
+     "ms": 1399,
+     "tool": "conversation_add_message"
+    }
+   ],
+   "conversation": "f6954684b82c4bd586bab953cd3f9513",
+   "ticket": "5",
+   "cached": false,
+   "groundTruth": {
+    "orig": null,
+    "accept": [],
+    "closed": null,
+    "split": "test"
+   }
+  }
+ }
+]

@@ -112,3 +112,9 @@ footer{padding:28px 0 48px;color:var(--ink-3);font-size:13px}
 @media (max-width:860px){.desk,.grid2{grid-template-columns:1fr}.how{grid-template-columns:1fr 1fr} nav.tabs{display:none}}
 @media (max-width:520px){.wrap{padding:0 16px}.how{grid-template-columns:1fr}.trace li{grid-template-columns:96px 1fr}.trace .ms{display:none}.cand{grid-template-columns:64px 1fr}.cand .chip{grid-column:2}.scope{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.learn{margin:32px 0 40px;max-width:72ch}
+.learn h3{margin:0 0 8px}
+.learn p{margin:0 0 14px}
+.learn .t td:first-child{max-width:44ch}
+@media (max-width:520px){.learn .t{font-size:13px}.learn .t td:first-child{max-width:none}}
