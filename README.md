@@ -7,7 +7,7 @@ Paste a new yugabyte-db GitHub issue; a desk built on Meko memory tells you if t
 
 ## The numbers
 
-**Never solve it twice.** On 34 real repeat reports, the desk checked a reworded copy of each report before and after the curator stored the maintainer's real decision in Meko. First time: 15 of 34 linked to the right issue and 16 sent to a maintainer. Repeat: **28 of 34 linked, 3 sent to a maintainer**, with 1 candidate read instead of 5 and 716 LLM tokens instead of 1407 (medians). Wrong links stayed at 3. Time per check did not drop (7.9 s vs 8.9 s median): the saving is the maintainer's time (they took a median of 34.8 hours to make these calls, n=54) and the tokens.
+**Never solve it twice.** On 34 real repeat reports, the desk checked a reworded copy of each report before and after the curator stored the maintainer's real decision in Meko. First time: 15 of 34 linked to the right issue and 16 sent to a maintainer. Repeat: **28 of 34 linked, 3 sent to a maintainer**, with 1 candidate read instead of 5 and 716 LLM tokens instead of 1407 (medians). Wrong links stayed at 3. Time per check did not drop (7.9 s vs 8.9 s median): the saving is the escalations and the tokens. For scale: on the tracker, a median of 34.8 hours passed between a report being filed and someone marking it a duplicate (n=54; elapsed time, not effort).
 
 **Retrieval, replayed without looking ahead.** On a held-out split of 56 reports that a human maintainer closed as duplicates, plus 64 issues nobody marked, each searched only against issues filed before it:
 
@@ -20,6 +20,8 @@ Paste a new yugabyte-db GitHub issue; a desk built on Meko memory tells you if t
 | New issues linked to something | 17% | 11% | 2% |
 
 On the 34 human-written repeats alone, Meko ranked the original first for 18 vs BM25 12.
+
+**Against Yugabyte's own duplicate bot.** The tracker already has a bot (`yb-agentk-dev`) that comments with possible duplicates. On the test split it commented on 19 of the 56 human-decided repeats and named the right original somewhere in its comment 7 times (as its first suggestion 2 times). On the same 19, Meko ranked the original first 11 times and the desk linked it 11 times (`scripts/bot_compare.py`). Small sample, and the bot sees threads later than the desk does.
 
 Plainly: Meko's retrieval is clearly better at putting the original on top. The end-to-end decision of a first-time check is only slightly better than BM25 (the intervals overlap) and links more new issues to something. Where Meko clearly pays off is the second time: a stored maintainer decision.
 
@@ -89,9 +91,13 @@ browser ──> server.mjs (Fly.io)
              ├─ Meko conversation_add_message + track_token_usage (reasoning, plan, tokens per report)
              └─ Maintainer: confirm · not the same · enter the right original · undo
                   └─ Curator ── Meko memory_add / memory_delete_by_id, dated; every review logged in AMP Postgres
+                       a rejection is a hard stop for that report and blocks auto-linking that issue for similar
+                       reports (they go to a maintainer, with the rejection shown), until it is undone
 ```
 
 Code: `lib/triage.mjs` (the desk and the curator), `lib/verify.mjs` (recall agent), `lib/meko.mjs` (MCP client), `scripts/` (data, replay, repeat test, numbers, deck).
+
+**Meko Self-learning:** the page reads `selflearning_status` live (context quality of the datapack's recent searches and Meko's to-do list). Maintainer decisions stay curator memories rather than `memory_promote`d learnings on purpose: Meko cannot yet delete or edit a promoted memory over MCP, and every decision here must be undoable.
 
 **Self-learning check:** Meko's Self-learning log flagged 11 weak searches that were maintainer-confirmed repeats; after the curator stored each decision, `selflearning_verify` moved 6 of 11 to the high band. That only shows memory sticking for the same report; the repeat test above is the stronger evidence.
 
@@ -105,8 +111,8 @@ Code: `lib/triage.mjs` (the desk and the curator), `lib/verify.mjs` (recall agen
 
 - Ground truth is incomplete: maintainers don't mark every repeat, so some "new issues linked to something" may be real repeats.
 - Issue text is as it reads today; authors can edit after filing.
-- Repeats whose original predates the 2025-04-01 corpus are left out.
-- Most repeats point at issues still open, so most verdicts are "known" rather than "already fixed".
+- Repeats whose original predates the 2025-04-01 corpus are left out; checking an issue filed before then says so instead of guessing.
+- Most repeats point at issues still open, so most verdicts are "known" rather than "already fixed": in the test split no human-decided repeat pointed at an issue fixed before it was filed. One recorded example (#36459) is a miss the desk escalated.
 - The regression flag is a rule (the report names master, a CI or sanitizer lane, or says it happens again), not a model.
 - The Meko firewall rejects some SQL-looking text; those calls are retried with SQL punctuation softened (`lib/defang.mjs`).
 - Live checks run on the Meko free tier and are capped; the recorded examples always work.

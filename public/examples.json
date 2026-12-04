@@ -1020,5 +1020,207 @@
     "split": "dev"
    }
   }
+ },
+ {
+  "id": "ex36459",
+  "result": {
+   "verdict": "new",
+   "answer": "New problem: escalate to a maintainer.",
+   "match": null,
+   "via": null,
+   "proposed": null,
+   "disputed": null,
+   "confidence": 0,
+   "why": "No earlier build-broken report matches the same branch and failing lanes; the prior 2026.1 report has a different build and its lanes are not shown as matching.",
+   "threshold": 0.9,
+   "asOf": "2026-10-30T21:18:14Z",
+   "fast": false,
+   "tokens": 1445,
+   "query": {
+    "n": 36459,
+    "title": "[DocDB] Build acb80bfd on 2026.1 is broken: 4 of 4 lanes broken",
+    "url": "https://github.com/yugabyte/yugabyte-db/issues/36459",
+    "filed": "2026-10-30T21:18:14Z"
+   },
+   "band": "high",
+   "kb": [],
+   "hit": null,
+   "candidates": [
+    {
+     "n": 36413,
+     "filed": "2026-10-30T13:16:16.000Z",
+     "text": "[DocDB] Build 66f450cb on 2026.1 is broken: 4 of 4 lanes broken — _Filed automatically by [Grissom](https://github.com/yugabyte/agent-k/blob/main/bots/grissom/README.md) (internal docs), which watches YugabyteDB's scheduled builds on `master` and the supported release branches for builds where a lane breaks or many tests fail the same way. Everything below is measured from those builds; how it dec",
+     "score": 0.9480500092374337,
+     "memory_id": "fba17b79-8d6c-4259-a0b0-6d3757a70c87",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] Build 66f450cb on 2026.1 is broken: 4 of 4 lanes broken",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/36413",
+     "closed": "2026-10-30T20:57:07.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "kind/failing-test",
+      "area/docdb",
+      "priority/highest",
+      "grissom_filed",
+      "grissom_build"
+     ],
+     "dup_of": null
+    },
+    {
+     "n": 36015,
+     "filed": "2026-10-28T00:48:15.000Z",
+     "text": "[DocDB] Build e17f6216 on 2026.1 is broken: 5 of 5 lanes broken — _Filed automatically by [Grissom](https://github.com/yugabyte/agent-k/blob/main/bots/grissom/README.md) (internal docs), which watches YugabyteDB's scheduled builds on `master` and the supported release branches for builds where a lane breaks or many tests fail the same way. Everything below is measured from those builds; how it dec",
+     "score": 0.9189548009994833,
+     "memory_id": "9510ad0f-ce47-4e22-99d1-62423686c9c8",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] Build e17f6216 on 2026.1 is broken: 5 of 5 lanes broken",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/36015",
+     "closed": "2026-10-28T02:45:24.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "kind/failing-test",
+      "area/docdb",
+      "priority/highest",
+      "grissom_filed",
+      "grissom_build"
+     ],
+     "dup_of": null
+    },
+    {
+     "n": 36053,
+     "filed": "2026-10-28T08:47:24.000Z",
+     "text": "[DocDB] Build 38e05404 on 2025.2 is broken: 8 of 8 lanes broken — _Filed automatically by [Grissom](https://github.com/yugabyte/agent-k/blob/main/bots/grissom/README.md) (internal docs), which watches YugabyteDB's scheduled builds on `master` and the supported release branches for builds where a lane breaks or many tests fail the same way. Everything below is measured from those builds; how it dec",
+     "score": 0.9125713868809964,
+     "memory_id": "1eedd034-a7f6-4911-9e0c-5fa2b566737a",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[DocDB] Build 38e05404 on 2025.2 is broken: 8 of 8 lanes broken",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/36053",
+     "closed": null,
+     "status": "open",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "kind/failing-test",
+      "area/docdb",
+      "priority/highest",
+      "grissom_filed",
+      "grissom_build"
+     ],
+     "dup_of": null
+    },
+    {
+     "n": 35413,
+     "filed": "2026-10-19T20:16:37.000Z",
+     "text": "[YSQL] Build ad25088f on 2026.1: arm-alma8-clang21-release broken — _Filed automatically by [Grissom](https://github.com/yugabyte/agent-k/blob/main/bots/grissom/README.md) (internal docs), which watches YugabyteDB's scheduled builds on `master` and the supported release branches for builds where a lane breaks or many tests fail the same way. Everything below is measured from those builds; how it d",
+     "score": 0.823340298493696,
+     "memory_id": "b081438e-7a60-4cfd-8568-eea93c66d8a4",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[YSQL] Build ad25088f on 2026.1: arm-alma8-clang21-release broken",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/35413",
+     "closed": "2026-10-20T17:24:41.000Z",
+     "status": "closed",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "area/ysql",
+      "kind/failing-test",
+      "priority/high",
+      "grissom_filed",
+      "grissom_build"
+     ],
+     "dup_of": null
+    },
+    {
+     "n": 34633,
+     "filed": "2026-10-05T05:15:30.000Z",
+     "text": "[YSQL] Build 771f263d on master: alma8-clang21-release broken — _Filed automatically by [Grissom](https://github.com/yugabyte/agent-k/blob/main/bots/grissom/README.md) (internal docs), which watches YugabyteDB's scheduled builds on `master` and the supported release branches for builds where a lane breaks or many tests fail the same way. Everything below is measured from those builds; how it decid",
+     "score": 0.8176595741082938,
+     "memory_id": "207f1f5f-a089-4e61-b714-8832eb2515db",
+     "agent": "archivist",
+     "confirmed": false,
+     "title": "[YSQL] Build 771f263d on master: alma8-clang21-release broken",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/34633",
+     "closed": null,
+     "status": "open",
+     "fix": null,
+     "labels": [
+      "kind/enhancement",
+      "area/ysql",
+      "kind/failing-test",
+      "priority/high",
+      "grissom_filed",
+      "grissom_build"
+     ],
+     "dup_of": null
+    }
+   ],
+   "trace": [
+    {
+     "agent": "Intake",
+     "action": "opened a ticket conversation in Meko",
+     "ms": 2357,
+     "tool": "conversation_create",
+     "id": "085937a8"
+    },
+    {
+     "agent": "Meko",
+     "action": "context_search over team memory, docs and past tickets",
+     "ms": 4722,
+     "tool": "context_search",
+     "band": "high",
+     "returned": 50,
+     "kept": 25,
+     "dropped_future": 25,
+     "kb": 0,
+     "confirmed": 0,
+     "rejected": 0,
+     "tokens_saved": 127000
+    },
+    {
+     "agent": "Status ledger",
+     "action": "read status as of 2026-10-30 from Meko AMP Postgres",
+     "ms": 133,
+     "tool": "AMP Postgres"
+    },
+    {
+     "agent": "Recall agent",
+     "action": "read the top 5 candidates, no match",
+     "ms": 1458,
+     "tool": "LLM",
+     "confidence": 0,
+     "tokens": 1445,
+     "read": 5
+    },
+    {
+     "agent": "Intake",
+     "action": "wrote verdict, reasoning and 1445 tokens to the Meko conversation",
+     "ms": 1594,
+     "tool": "conversation_add_message · track_token_usage"
+    }
+   ],
+   "conversation": "085937a839cc47a497e70d68bcea6653",
+   "key": "1d1afe59c586e98148fd0ea1",
+   "ticket": "196",
+   "saved_at": "2026-12-04T03:58:59.660Z",
+   "reviews": [],
+   "cached": false,
+   "groundTruth": {
+    "orig": 36413,
+    "accept": [
+     36413
+    ],
+    "closed": "2026-10-30T21:24:37Z",
+    "evidence": "Duplicate of #36413",
+    "split": "test"
+   }
+  }
  }
 ]
