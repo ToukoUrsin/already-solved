@@ -3,7 +3,7 @@
 Paste a new yugabyte-db GitHub issue; agents with team memory in Meko tell you if the team already fixed it, already knows about it, or has never seen it.
 
 **Live:** https://hk-contextcon-remember-ev.fly.dev  
-**Video:** VIDEO_URL
+**Video:** https://youtu.be/HHgS1AI2wj8
 
 ## The number
 
