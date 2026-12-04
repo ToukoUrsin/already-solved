@@ -25,6 +25,7 @@ function verdictLine(r) {
     case 'closed': return ['Same problem as ' + link(r.match) + ', closed without a fix on ' + day(h.closed) + '.' + via, 'Maintainers decided not to fix it then. Check that thread before reopening.'];
     case 'offtopic': return ['This does not read like a YugabyteDB report, so nothing was linked.', ''];
     default:
+      if (r.proposed && r.disputed) return ['No auto-link. A maintainer rejected ' + link(r.proposed.n) + ' for this or a similar report, although the recall agent rated it ' + (r.confidence ?? 0).toFixed(2) + '.', 'A maintainer should decide: confirm it, reject it again, or enter the right issue.'];
       if (r.proposed) return ['No confident match. Closest: ' + link(r.proposed.n) + ' at confidence ' + (r.confidence ?? 0).toFixed(2) + '; the desk links at ' + r.threshold + '.', 'A maintainer should decide: confirm it, reject it, or enter the right issue.'];
       return [r.candidates.length ? 'No earlier issue has the same symptom.' : 'Nothing like it in team memory.', 'Send it to a maintainer. If they know the original, saving it here teaches the desk.'];
   }
@@ -32,8 +33,9 @@ function verdictLine(r) {
 function renderTag(r) {
   current = r;
   const v = r.review === 'rejected' && r.verdict !== 'new' ? 'rejected' : r.verdict;
-  const [line, next] = verdictLine(r);
   const shown = r.match || r.proposed?.n;
+  let [line, next] = verdictLine(r);
+  if (r.review === 'rejected' && shown) { line = 'A maintainer said this is not the same problem as ' + link(shown) + '.'; next = 'Escalated to a maintainer. Rechecking this report will not link it to ' + link(shown) + ' again, and similar reports will not be auto-linked there.'; }
   const m = shown ? (r.hit && r.match ? r.hit : r.candidates.find(c => c.n === shown) || r.proposed) : null;
   const asOf = r.example ? 'as filed ' + day(r.asOf) : 'checked ' + day(r.asOf);
   const q = r.query || {};
@@ -66,9 +68,9 @@ function renderTag(r) {
   const trace = '<div class="trace"><h3>What the desk did</h3><ol>' + r.trace.map(t =>
     '<li><span class="who">' + esc(t.agent) + '</span><span>' + esc(t.action) + (t.tool ? ' <span class="tool mono">' + esc(t.tool) + '</span>' : '') + (t.band ? ' · band <b>' + esc(t.band) + '</b>, kept ' + t.kept + ' of ' + t.returned + (t.dropped_future > 0 ? ' (' + t.dropped_future + ' filed later, dropped)' : '') + (t.kb ? ', ' + t.kb + ' doc' + (t.kb > 1 ? 's' : '') : '') + (t.rejected ? ', ' + t.rejected + ' maintainer rejection' + (t.rejected > 1 ? 's' : '') : '') : '') + (t.tokens ? ' · ' + t.tokens + ' tokens' : '') + '</span><span class="ms num">' + t.ms + ' ms</span></li>').join('') + '</ol></div>';
   const historyHtml = r.reviews?.length ? '<div class="history"><h3>Review log</h3><ul>' + r.reviews.map(x => '<li><span class="num">' + esc(String(x.at).slice(0, 16).replace('T', ' ')) + '</span> ' + esc(x.reviewer || 'visitor') + ': ' + esc(x.action) + (x.issue ? ' #' + x.issue : '') + '</li>').join('') + '</ul></div>' : '';
-  $('#out').innerHTML = '<article class="tag' + (r.match && !r.review ? ' proposal' : '') + (r.review === 'confirmed' ? ' torn' : '') + '" id="tag">' +
+  $('#out').innerHTML = '<article class="tag' + (r.match && !r.review ? ' proposal' : '') + (r.review === 'confirmed' ? ' torn' : '') + (r.review === 'rejected' ? ' rejected' : '') + '" id="tag">' +
     '<div class="band ' + BANDCLASS[v] + '"><span>' + BAND[v] + '</span><span class="num">' + esc(asOf) + '</span></div>' +
-    '<div class="tag-body">' + saved + '<p class="verdict-line">' + line + '</p>' + (m?.title ? '<p class="orig-title">' + esc(m.title) + '</p>' : '') +
+    '<div class="tag-body">' + saved + '<p class="verdict-line">' + line + '</p>' + (m?.title && r.review !== 'rejected' ? '<p class="orig-title">' + esc(m.title) + '</p>' : '') +
     (next ? '<p class="next">' + next + '</p>' : '') +
     (r.why ? '<p class="why"><span class="hint">Recall agent:</span> ' + esc(r.why) + '</p>' : '') + '<div class="facts">' + facts + '</div>' + truth + actions +
     (r.example ? '<p class="hint" style="margin-top:14px">Recorded run of a real issue as of the day it was filed. Paste a new report to use the live desk and review links yourself.</p>' : '') +
@@ -105,7 +107,9 @@ function loading(label) {
   $('#out').innerHTML = '<article class="tag loading"><div class="band"><span>' + esc(label) + '</span><span class="pulse"></span></div><div class="tag-body"><p class="idle-copy">Searching team memory in Meko, then the recall agent reads the candidates. Usually 6 to 15 seconds.</p></div></article>';
 }
 async function run(payload, label) {
-  if (busy) return; busy = true; $('#err').textContent = '';
+  if (busy) { $('#err').textContent = 'Still checking the previous report. Wait for its verdict, then send this one.'; return; }
+  busy = true; $('#err').textContent = '';
+  if (history.replaceState) history.replaceState(null, '', payload.example ? '?example=' + payload.example : location.pathname);
   document.querySelectorAll('button').forEach(b => b.disabled = true);
   loading(label);
   try { const res = await post('/api/triage', payload); res._body = payload.body; renderTag(res); if (matchMedia('(max-width:860px)').matches) $('#out').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -120,7 +124,7 @@ fetch('/examples.json').then(r => r.json()).then(list => {
   $('#examples').querySelectorAll('button').forEach(b => b.onclick = () => run({ example: b.dataset.id }, 'Replaying #' + b.querySelector('.num').textContent.slice(1)));
   const want = new URLSearchParams(location.search).get('example');
   const tk = new URLSearchParams(location.search).get('t');
-  if (tk && /^\d+$/.test(tk)) fetch('/api/ticket/' + tk).then(r => r.ok ? r.json() : Promise.reject()).then(t => renderTag({ ...t, cached: false })).catch(() => { $('#err').textContent = 'That saved check was not found.'; });
+  if (tk && /^\d+$/.test(tk)) fetch('/api/ticket/' + tk).then(r => r.ok ? r.json() : Promise.reject()).then(t => { if (t.query?.n) $('#ref').value = t.query.n; else { $('#title').value = t.query?.title || ''; $('#body').value = t.body || ''; } renderTag({ ...t, cached: false }); }).catch(() => { $('#err').textContent = 'That saved check was not found.'; });
   if (want) { const bs = [...$('#examples').querySelectorAll('button')]; const b = bs.find(x => x.dataset.id === want || x.dataset.id === 'ex' + want) || bs[+want]; b && b.click(); }
 }).catch(() => {});
 
@@ -170,7 +174,16 @@ function loadActivity() {
   fetch('/api/activity').then(r => r.json()).then(a => {
     if (!a.recent?.length) { $('#activity').innerHTML = '<li class="hint">No live reports yet. Paste one above.</li>'; return; }
     $('#activity').innerHTML = '<li class="hint">' + a.tickets + (a.tickets == 1 ? ' live report' : ' live reports') + ' checked, ' + a.confirmed + (a.confirmed == 1 ? ' link' : ' links') + ' confirmed by a maintainer.</li>' + a.recent.map(t =>
-      '<li><span class="num">' + day(t.created_at) + '</span> ' + (t.issue_number ? link(t.issue_number) + ' ' + esc(String(t.title || '').slice(0, 60)) : '<span class="hint">a pasted report</span>') + ': <b>' + (t.verdict === 'new' ? 'new' : '#' + t.match_number) + '</b>' + (t.review ? ' · ' + esc(t.review) : '') + '</li>').join('');
+      '<li><span class="num">' + day(t.created_at) + '</span> ' + (t.issue_number ? link(t.issue_number) + ' ' + esc(String(t.title || '').slice(0, 60)) : '<span class="hint">a pasted report</span>') + ': <b>' + (t.match_number ? '#' + t.match_number : t.verdict === 'offtopic' ? 'not YugabyteDB' : 'new') + '</b>' + (t.review ? ' · ' + esc(t.review) : '') + '</li>').join('');
   }).catch(() => { $('#activity').innerHTML = '<li class="hint">Activity is unavailable right now.</li>'; });
 }
 loadActivity();
+
+function loadLearning() {
+  fetch('/api/learning').then(r => r.ok ? r.json() : Promise.reject()).then(L => {
+    const q = L.quality || {}; if (!q.searches) return;
+    const todo = (L.todo || []).find(t => t.id === 'add_context');
+    $('#mekolive').innerHTML = '<h3>Meko Self-learning, read live</h3><p>Of the last <span class="num">' + q.searches + '</span> searches on this datapack (' + day(L.window?.from) + ' to today), <span class="num">' + q.high + '</span> found a strong match: context quality <span class="num">' + q.pct + '%</span>.' + (todo ? ' Meko\'s to-do list: ' + esc(todo.title.toLowerCase()) + '. A maintainer link from this desk is the context that fixes them.' : '') + ' <span class="hint">From selflearning_status, refreshed every 10 minutes.</span></p>';
+  }).catch(() => {});
+}
+loadLearning();

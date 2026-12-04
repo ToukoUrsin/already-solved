@@ -10,6 +10,16 @@ const examples = JSON.parse(fs.readFileSync(path.join(PUB, 'examples.json'), 'ut
 const send = (res, code, obj) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(obj)); };
 const body = req => new Promise((ok, bad) => { let s = ''; req.on('data', c => { s += c; if (s.length > 100000) req.destroy(); }); req.on('end', () => { try { ok(s ? JSON.parse(s) : {}); } catch { bad(Object.assign(new Error('Body must be JSON.'), { user: true })); } }); });
 const inflight = new Map();
+// Meko's Self-learning tab, read live (selflearning_status does not run a search); cached for 10 minutes
+let learnCache = null;
+async function learning() {
+  if (learnCache && Date.now() - learnCache.at < 600e3) return learnCache.v;
+  const { call, DATAPACK } = await import('./lib/meko.mjs');
+  const r = await call('selflearning_status', { datapack_id: DATAPACK });
+  const todo = (r.todos || []).filter(t => t.state === 'todo').map(t => ({ id: t.id, title: t.title, searches: t.searches }));
+  learnCache = { at: Date.now(), v: { quality: r.quality, window: r.window, todo, read_at: new Date().toISOString() } };
+  return learnCache.v;
+}
 const hits = new Map();
 function limited(ip) { const now = Date.now(); const a = (hits.get(ip) || []).filter(t => now - t < 3600e3); a.push(now); hits.set(ip, a); return a.length > 30; }
 
@@ -27,7 +37,7 @@ http.createServer(async (req, res) => {
       }
       const ref = String(b.ref || '').trim();
       const num = ref.match(/^#?(\d{1,6})$/) || ref.match(/github\.com\/yugabyte\/yugabyte-db\/issues\/(\d+)/);
-      if (num) input = { ...(await fetchIssue(+num[1])), source: 'github' };
+      if (num) { input = { ...(await fetchIssue(+num[1])), source: 'github' }; if (input.filed < '2025-04-01') return send(res, 400, { error: '#' + input.n + ' was filed on ' + input.filed.slice(0, 10) + ', before team memory starts (issues filed since 2025-04-01), so there is nothing earlier to compare it with. Try a newer issue.' }); }
       else if (ref) return send(res, 400, { error: 'That is not a yugabyte-db issue number or link. Paste the title and description below instead.' });
       else {
         const title = String(b.title || '').trim(), text = String(b.body || '').trim();
@@ -56,6 +66,7 @@ http.createServer(async (req, res) => {
       const c = await q("select count(*) filter (where review='confirmed')::int confirmed, count(*)::int tickets from tickets where source not like 'example%' and source not like 'experiment%'");
       return send(res, 200, { recent: t.rows, ...c.rows[0] });
     }
+    if (u.pathname === '/api/learning') return send(res, 200, await learning());
     if (u.pathname === '/healthz') return send(res, 200, { ok: true });
     if (u.pathname === '/video' || u.pathname === '/video.mp4') {
       const f = path.join(PUB, 'film.mp4'), size = fs.statSync(f).size;
@@ -72,7 +83,7 @@ http.createServer(async (req, res) => {
     }
     let p = path.normalize(path.join(PUB, u.pathname === '/' ? 'index.html' : u.pathname));
     if (!p.startsWith(PUB) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) p = path.join(PUB, 'index.html');
-    res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', 'cache-control': p.endsWith('.html') || p.endsWith('.json') ? 'no-cache' : 'public, max-age=86400' });
+    res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', 'cache-control': /\.(html|json|js|css)$/.test(p) ? 'no-cache' : 'public, max-age=86400' });
     fs.createReadStream(p).pipe(res);
   } catch (e) {
     if (e.user) return send(res, e.quota ? 503 : 400, { error: e.message });

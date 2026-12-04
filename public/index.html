@@ -18,7 +18,7 @@
 <main>
 <section id="desk"><div class="wrap">
   <h1>Has the team already seen this issue?</h1>
-  <p class="lede">Paste a new GitHub issue. Agents search everything the YugabyteDB team triaged before it, in Meko memory, and say whether it is a repeat of something already fixed, a known open problem, or new.</p>
+  <p class="lede">Paste a new GitHub issue. The desk searches everything the YugabyteDB team triaged before it, in Meko memory, and a recall agent says whether it is a repeat of something already fixed, a known open problem, or new.</p>
   <div class="desk">
     <div>
       <form class="intake" id="byRef" novalidate>
@@ -71,6 +71,7 @@
     <div><h3>Recall agent (LLM)</h3><p>Reads the top five candidates, or only the maintainer-confirmed one when Meko puts it on top. Links only above 0.9 confidence; a fixed issue that shows up again on a newer build is flagged as a regression.</p><p class="tool">LLM · AMP Postgres ledger</p></div>
     <div><h3>Curator (human-gated)</h3><p>Stores a maintainer's confirm, correction or rejection in Meko memory, dated when it was made, and can undo it. Reasoning and token use are logged on the ticket's Meko conversation.</p><p class="tool">memory_add · memory_delete_by_id · conversation_add_message · track_token_usage</p></div>
   </div>
+  <div class="learn" id="mekolive"></div>
   <div class="learn" id="learn"></div>
   <div class="grid2">
     <div class="prose" id="truth"></div>
