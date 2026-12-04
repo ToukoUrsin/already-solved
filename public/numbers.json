@@ -1,8 +1,8 @@
 {
- "measured_at": "2026-12-04T02:55:44.216Z",
- "commit": "ecde3fd",
+ "measured_at": "2026-12-04T03:50:48.572Z",
+ "commit": "15babc6",
  "threshold": 0.9,
- "repo": "https://github.com/ToukoUrsin/already-solved",
+ "repo": null,
  "snapshot": "2026-12-03T21:36:49Z",
  "corpus_start": "2025-04-01",
  "query_start": "2025-06-30T00:00:00.000Z",
@@ -327,13 +327,6 @@
  },
  "total_pairs_strict": 382,
  "method": "Test split of 56 repeats that a human maintainer closed as duplicates (bot suggestions, questions and hedged guesses do not count) and 64 randomly sampled issues nobody marked as a repeat, all filed between 2025-06-30 and 2026-12-03. Each report is searched only against the 8957 issues in memory that were filed before it (corpus from 2025-04-01). A link counts as right if it points to the original or to an earlier report of the same problem. The recall agent and its threshold (0.9, chosen on a separate dev split) are identical for all three systems; only the search differs.",
- "maintainer_hours": {
-  "n": 54,
-  "median": 34.8,
-  "p25": 0.6,
-  "p75": 200.1,
-  "what": "hours from filing to the maintainer marking the report as a duplicate (comment, duplicate event or close as duplicate)"
- },
  "desk_seconds": {
   "n": 5,
   "median": 7.6,
