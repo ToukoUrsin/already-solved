@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-04T03:59:58.161Z",
- "commit": "2f0a605",
+ "measured_at": "2026-12-04T06:20:08.010Z",
+ "commit": "c72c849",
  "threshold": 0.9,
  "repo": null,
  "snapshot": "2026-12-03T21:36:49Z",
