@@ -1,0 +1,195 @@
+{
+ "measured_at": "2026-12-04T00:50:59.686Z",
+ "commit": "31cb8b3",
+ "threshold": 0.9,
+ "repo": "https://github.com/ToukoUrsin/already-solved",
+ "snapshot": "2026-12-03T21:36:49Z",
+ "corpus_start": "2025-04-01",
+ "query_start": "2025-06-30T00:00:00.000Z",
+ "corpus_size": 8957,
+ "total_issues": 30674,
+ "total_pairs": 461,
+ "excluded_original_before_corpus": 12,
+ "n_repeats": 65,
+ "n_new": 64,
+ "systems": {
+  "meko": {
+   "n_repeats": 65,
+   "n_new": 64,
+   "caught": 0.4461538461538462,
+   "caught_n": 29,
+   "caught_ci95": [
+    0.3316933396913929,
+    0.5666239568269913
+   ],
+   "wrong_link": 0.07692307692307693,
+   "wrong_link_n": 5,
+   "false_alarm": 0.171875,
+   "false_alarm_n": 11,
+   "false_alarm_ci95": [
+    0.09877641267316228,
+    0.2821344149016591
+   ],
+   "hit1": 0.5076923076923077,
+   "recall5": 0.7076923076923077,
+   "avg_tokens": 1377,
+   "median_retrieve_ms": 2238
+  },
+  "bm25": {
+   "n_repeats": 65,
+   "n_new": 64,
+   "caught": 0.4,
+   "caught_n": 26,
+   "caught_ci95": [
+    0.28971847853161004,
+    0.5214422150025321
+   ],
+   "wrong_link": 0.07692307692307693,
+   "wrong_link_n": 5,
+   "false_alarm": 0.109375,
+   "false_alarm_n": 7,
+   "false_alarm_ci95": [
+    0.054000447526830544,
+    0.20898863291938535
+   ],
+   "hit1": 0.27692307692307694,
+   "recall5": 0.6,
+   "avg_tokens": 1397,
+   "median_retrieve_ms": 19
+  },
+  "github": {
+   "n_repeats": 65,
+   "n_new": 64,
+   "caught": 0.26153846153846155,
+   "caught_n": 17,
+   "caught_ci95": [
+    0.17018055060319134,
+    0.3795103339782245
+   ],
+   "wrong_link": 0.09230769230769231,
+   "wrong_link_n": 6,
+   "false_alarm": 0.015625,
+   "false_alarm_n": 1,
+   "false_alarm_ci95": [
+    0.002763470750401405,
+    0.08334298900290629
+   ],
+   "hit1": 0.23076923076923078,
+   "recall5": 0.2923076923076923,
+   "avg_tokens": 710,
+   "median_retrieve_ms": 3609
+  }
+ },
+ "method": "Test split of 65 maintainer-confirmed repeats and 64 randomly sampled issues nobody marked as a repeat, all filed between 2025-06-30 and 2026-12-03. Each report is searched only against the 8957 issues in memory that were filed before it (corpus from 2025-04-01). A link counts as right if it points to the original or to an earlier report of the same problem. The recall agent and its threshold (0.9, chosen on a separate dev split) are identical for all three systems; only the search differs.",
+ "learning": {
+  "at": "2026-12-04T00:40:00.706Z",
+  "n": 11,
+  "to_high": 6,
+  "improved": 8,
+  "top_is_confirmed_link": 8,
+  "avg_before": 0.716,
+  "avg_after": 0.761,
+  "runs": [
+   {
+    "report": 40123,
+    "original": 38029,
+    "title": "[YSQL] array_agg(DISTINCT ... ORDER BY ... USING ...) over a record crashes the backend (fixed upstream in PostgreSQL 15",
+    "before": "mid",
+    "before_score": 0.6691,
+    "after": "high",
+    "after_score": 0.7909
+   },
+   {
+    "report": 38659,
+    "original": 37987,
+    "title": "[YSQL] UniqueViolation despite ON CONFLICT DO NOTHING and \"Multiple used_read_time are not expected\" right after automat",
+    "before": "mid",
+    "before_score": 0.7131,
+    "after": "high",
+    "after_score": 0.7972
+   },
+   {
+    "report": 38217,
+    "original": 37381,
+    "title": "[CDCSDK] gRPC before image stream gets stuck on a DELETE inside a transactional DDL block with \"Failed to get the before",
+    "before": "mid",
+    "before_score": 0.6953,
+    "after": "mid",
+    "after_score": 0.7145
+   },
+   {
+    "report": 36853,
+    "original": 34091,
+    "title": "[YSQL][Parallel Query] Complex Query with multiple UNIONS slower with Parallel Query (2seconds -> 10seconds)",
+    "before": "mid",
+    "before_score": 0.7404,
+    "after": "mid",
+    "after_score": 0.7405
+   },
+   {
+    "report": 36188,
+    "original": 35620,
+    "title": "[DocDB] An idle vector index makes tablet bootstrap replay all retained WAL",
+    "before": "mid",
+    "before_score": 0.7366,
+    "after": "high",
+    "after_score": 0.7579
+   },
+   {
+    "report": 33468,
+    "original": 33458,
+    "title": "[DocDB] tserver: heap corruption — values read back differ from values written, across 7 unrelated subsystems (2025.2.5.",
+    "before": "mid",
+    "before_score": 0.7458,
+    "after": "high",
+    "after_score": 0.8065
+   },
+   {
+    "report": 33127,
+    "original": 31027,
+    "title": "[DocDB] Consistent Unexpected end of key when decoding document key error while creating vector indexes in CDC tests",
+    "before": "mid",
+    "before_score": 0.7021,
+    "after": "high",
+    "after_score": 0.7569
+   },
+   {
+    "report": 30168,
+    "original": 30077,
+    "title": "[YSQL] Fix PgCboDependentFlagsTest - TestCboDependentFlags on 2025.2.1",
+    "before": "mid",
+    "before_score": 0.685,
+    "after": "high",
+    "after_score": 0.8027
+   },
+   {
+    "report": 30036,
+    "original": 29960,
+    "title": "[DocDB] Fix missing values restore code removed in older commit",
+    "before": "mid",
+    "before_score": 0.7216,
+    "after": "mid",
+    "after_score": 0.7216
+   },
+   {
+    "report": 29953,
+    "original": 29869,
+    "title": "[YSQL] DDL failed with ERROR: Predecessor request for <> was not applied",
+    "before": "mid",
+    "before_score": 0.7395,
+    "after": "mid",
+    "after_score": 0.7394
+   },
+   {
+    "report": 28930,
+    "original": 28877,
+    "title": "[YSQL] Pg-anonymizer queries failing with error - \"Operation failed. conflict with concurrently committed data\"",
+    "before": "mid",
+    "before_score": 0.7298,
+    "after": "mid",
+    "after_score": 0.7452
+   }
+  ]
+ },
+ "truth_html": "<h3>What is real, what is not</h3><p><b>Real:</b> every issue, title, date, status and fix PR comes from the public GitHub tracker of yugabyte/yugabyte-db (30,674 issues, snapshot 2026-12-03). Ground truth is the 461 \"Duplicate of #N\" links maintainers wrote. Meko memory holds the 8,957 issues filed since 2025-04-01; repeats of older issues (12) are left out of the test.</p><p><b>Not real:</b> nobody at Yugabyte uses this desk. \"Confirm link as maintainer\" is you playing the maintainer; confirmed links do go into the live Meko memory.</p><p><b>Limits:</b> issue text is as it reads today (authors can edit it later). Maintainers do not mark every repeat, so some \"wrong links\" on new issues may be real repeats. Live checks run on the Meko free tier, so they are capped; recorded examples replay saved runs.</p>"
+}
