@@ -9,7 +9,7 @@ const wilson = (k, n) => { if (!n) return [0, 0]; const z = 1.96, p = k / n, d =
 const systems = {};
 let nRep = 0, nNew = 0;
 for (const s of ['meko', 'bm25', 'github']) {
-  const rows = load(dir + '/' + s + '-all.jsonl').filter(r => r.split === 'test');
+  const rows = load(dir + '/final-' + s + '-all.jsonl').filter(r => r.split === 'test');
   const pos = rows.filter(r => r.kind === 'repeat'), neg = rows.filter(r => r.kind === 'new');
   const linked = r => r.verdict && r.verdict.match != null && r.verdict.confidence >= T;
   const caught = pos.filter(r => linked(r) && r.verdict.correct).length;
