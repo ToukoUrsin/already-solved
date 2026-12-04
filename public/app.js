@@ -25,7 +25,7 @@ function verdictLine(r) {
     case 'closed': return ['Same problem as ' + link(r.match) + ', closed without a fix on ' + day(h.closed) + '.' + via, 'Maintainers decided not to fix it then. Check that thread before reopening.'];
     case 'offtopic': return ['This does not read like a YugabyteDB report, so nothing was linked.', ''];
     default:
-      if (r.proposed && r.disputed) return ['No auto-link. A maintainer rejected ' + link(r.proposed.n) + ' for this or a similar report, although the recall agent rated it ' + (r.confidence ?? 0).toFixed(2) + '.', 'A maintainer should decide: confirm it, reject it again, or enter the right issue.'];
+      if (r.proposed && r.disputed) return ['No auto-link. A maintainer rejected ' + link(r.disputed) + ' for this or a similar report' + (r.disputed !== r.proposed.n ? ' (the recall agent picked ' + link(r.proposed.n) + ', which maintainers had closed as a duplicate of it)' : ', although the recall agent rated it ' + (r.confidence ?? 0).toFixed(2)) + '.', 'A maintainer should decide: confirm it, reject it again, or enter the right issue.'];
       if (r.proposed) return ['No confident match. Closest: ' + link(r.proposed.n) + ' at confidence ' + (r.confidence ?? 0).toFixed(2) + '; the desk links at ' + r.threshold + '.', 'A maintainer should decide: confirm it, reject it, or enter the right issue.'];
       return [r.candidates.length ? 'No earlier issue has the same symptom.' : 'Nothing like it in team memory.', 'Send it to a maintainer. If they know the original, saving it here teaches the desk.'];
   }
