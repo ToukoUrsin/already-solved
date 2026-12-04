@@ -29,6 +29,19 @@ const out = {
   n_repeats: nRep, n_new: nNew, systems,
   method: 'Test split of ' + nRep + ' maintainer-confirmed repeats and ' + nNew + ' randomly sampled issues nobody marked as a repeat, all filed between ' + ev.query_start.slice(0, 10) + ' and ' + ev.snapshot.slice(0, 10) + '. Each report is searched only against the ' + ev.corpus_size + ' issues in memory that were filed before it (corpus from ' + ev.corpus_start + '). A link counts as right if it points to the original or to an earlier report of the same problem. The recall agent and its threshold (' + T + ', chosen on a separate dev split) are identical for all three systems; only the search differs.',
 };
+// first-time vs repeat: how long maintainers took to mark each test repeat, vs how long the desk takes to answer
+if (process.env.ISSUES) {
+  const want = new Set(ev.queries.filter(q => q.split === 'test' && q.orig).map(q => q.n)); const hrs = [];
+  for (const l of fs.readFileSync(process.env.ISSUES, 'utf8').split('\n')) { if (!l) continue; const d = JSON.parse(l); if (!want.has(d.number)) continue;
+    const c = (d.comments?.nodes || []).find(c => /duplicate of/i.test(c.body || '')); const e = (d.timelineItems?.nodes || []).find(x => x.__typename === 'MarkedAsDuplicateEvent');
+    const t = [c?.createdAt, e?.createdAt, d.stateReason === 'DUPLICATE' ? d.closedAt : null].filter(Boolean).sort()[0]; if (t) hrs.push((new Date(t) - new Date(d.createdAt)) / 3600e3); }
+  hrs.sort((a, b) => a - b); const q = f => +hrs[Math.floor(hrs.length * f)].toFixed(1);
+  out.maintainer_hours = { n: hrs.length, median: q(0.5), p25: q(0.25), p75: q(0.75), what: 'hours from filing to the maintainer marking the report as a duplicate (comment, duplicate event or close as duplicate)' };
+}
+const exf = 'public/examples.json';
+if (fs.existsSync(exf)) { const secs = JSON.parse(fs.readFileSync(exf, 'utf8')).map(e => e.result.trace.reduce((a, s) => a + s.ms, 0) / 1000).sort((a, b) => a - b);
+  out.desk_seconds = { n: secs.length, median: +secs[Math.floor(secs.length / 2)].toFixed(1), max: +secs[secs.length - 1].toFixed(1), what: 'seconds for one full desk run (Meko search, ledger, recall agent, Meko log), recorded examples' };
+  out.desk_steps = 5; }
 const lf = dir + '/learning.json';
 if (fs.existsSync(lf)) {
   const L = JSON.parse(fs.readFileSync(lf, 'utf8'));

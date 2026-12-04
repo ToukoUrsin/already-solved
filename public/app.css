@@ -122,3 +122,5 @@ footer{padding:28px 0 48px;color:var(--ink-3);font-size:13px}
 .ex span{min-width:0;overflow-wrap:anywhere}
 table.t td{overflow-wrap:anywhere}
 @media (max-width:520px){.band{flex-wrap:wrap;row-gap:2px}.band>span{white-space:nowrap}}
+.speed{max-width:72ch;margin:14px 0 0;color:var(--ink-2)}
+.cand .conf{font-size:12px;font-weight:600;color:var(--fixed);border:1px solid currentColor;border-radius:999px;padding:1px 8px;white-space:nowrap;margin-left:6px}

@@ -17,6 +17,8 @@ On a held-out replay of 65 maintainer-confirmed repeat reports (each searched on
 | Repeats linked to a wrong issue | 8% | 8% | 9% |
 | New issues linked to something | 17% | 11% | 2% |
 
+First time vs repeat: maintainers took a median of 24.6 hours to mark these test repeats as duplicates (n=63, from the GitHub timeline); the desk answers in a median of 7.1 s in 5 agent steps.
+
 Plainly: Meko's retrieval is much better at putting the original on top. The end-to-end decision with the same agent is only slightly better than BM25 (the confidence intervals overlap) and links more new issues to something; some of those may be real repeats nobody marked (see Limits).
 
 All numbers come from [`public/numbers.json`](public/numbers.json) (measured 2026-12-04 on commit `31cb8b3`).
@@ -33,7 +35,7 @@ node scripts/ingest.mjs data/yb-issues.jsonl data/eval.corpus.json data/memory_i
 # 3. replay the three systems (LLM_API_KEY for the agent)
 for s in meko bm25 github; do ISSUES=data/yb-issues.jsonl node scripts/replay.mjs data/eval.json data/eval.corpus.json $s all results/final-$s-all.jsonl; done
 node scripts/learn.mjs data/yb-issues.jsonl <log:report:original,...> > results/learning.json   # Self-learning loop
-node scripts/numbers.mjs data/eval.json results 0.9 > public/numbers.json
+ISSUES=data/yb-issues.jsonl node scripts/numbers.mjs data/eval.json results 0.9 > public/numbers.json
 ```
 
 The recall agent prompt and the 0.9 threshold were frozen on a separate dev split before the test split ran.
