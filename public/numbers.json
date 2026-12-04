@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-04T01:59:45.121Z",
- "commit": "970fc39",
+ "measured_at": "2026-12-04T02:22:24.927Z",
+ "commit": "a6de9f6",
  "threshold": 0.9,
  "repo": "https://github.com/ToukoUrsin/already-solved",
  "snapshot": "2026-12-03T21:36:49Z",
@@ -336,11 +336,56 @@
  },
  "desk_seconds": {
   "n": 5,
-  "median": 7.1,
-  "max": 9,
+  "median": 7.6,
+  "max": 10,
   "what": "seconds for one full desk run (Meko search, ledger, recall agent, Meko log), recorded examples"
  },
  "desk_steps": 5,
+ "repeat": {
+  "n": 34,
+  "cold": {
+   "correct": 15,
+   "wrong": 3,
+   "escalated": 16,
+   "median_tokens": 1407,
+   "median_read": 5,
+   "median_seconds": 7.9,
+   "fast": 2
+  },
+  "warm": {
+   "correct": 28,
+   "wrong": 3,
+   "escalated": 3,
+   "median_tokens": 716,
+   "median_read": 1,
+   "median_seconds": 8.9,
+   "fast": 25
+  },
+  "what": "Each case is a human-written test-split report a maintainer closed as a duplicate. The desk checks a paraphrase of it (synthetic: same problem, other words; the real report is hidden) before and after the curator stores that real maintainer decision in Meko.",
+  "examples": [
+   {
+    "n": 28563,
+    "orig": 28532,
+    "title": "[YSQL] Concurrent DROP TABLE and materialized view refresh fails",
+    "cold_ticket": "75",
+    "warm_ticket": "76"
+   },
+   {
+    "n": 28930,
+    "orig": 28877,
+    "title": "[YSQL] Pg-anonymizer SECURITY LABEL statements fail with transaction conflict",
+    "cold_ticket": "81",
+    "warm_ticket": "82"
+   },
+   {
+    "n": 30036,
+    "orig": 29960,
+    "title": "[DocDB] Restore missing values when restoring backups",
+    "cold_ticket": "87",
+    "warm_ticket": "88"
+   }
+  ]
+ },
  "learning": {
   "at": "2026-12-04T00:40:00.706Z",
   "n": 11,

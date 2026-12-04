@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import { triage } from '../lib/triage.mjs';
 import { clean } from '../lib/card.mjs';
-import { call, DATAPACK } from '../lib/meko.mjs';
+import { call, callSafe, DATAPACK } from '../lib/meko.mjs';
 import { chat } from '../lib/llm.mjs';
 import { pool } from '../lib/db.mjs';
 const [src, evalPath, dupatPath, out] = process.argv.slice(2);
@@ -32,7 +32,7 @@ for (const q of cases) {
   const input = { title: String(para.title).slice(0, 200), body: String(para.body).slice(0, 1500), filed: asOf, source: 'experiment' };
   const cold = await triage(input, { force: true, exclude: [q.n], }); // the decision is not stored yet
   const fact = 'Maintainer-confirmed repeat: report #' + q.n + ' "' + d.title + '" (' + clean(d.body).slice(0, 300) + ') is the same problem as #' + q.orig + ' "' + o.title + '".';
-  const m = await call('memory_add', { text: fact, agent_id: 'curator', datapack_id: DATAPACK, conversation_id: cold.conversation, metadata: JSON.stringify({ issue: q.orig, filed: o.createdAt, confirmed_link: true, confirmed_at: dupat.get(q.n), how: 'maintainer decision on #' + q.n + ' (from the GitHub thread)' }) });
+  const m = await callSafe('memory_add', { text: fact, agent_id: 'curator', datapack_id: DATAPACK, conversation_id: cold.conversation, metadata: JSON.stringify({ issue: q.orig, filed: o.createdAt, confirmed_link: true, confirmed_at: dupat.get(q.n), how: 'maintainer decision on #' + q.n + ' (from the GitHub thread)' }) }, 'text');
   await new Promise(s => setTimeout(s, 4000)); // let the memory index
   const warm = await triage(input, { force: true, exclude: [q.n] });
   const row = { n: q.n, orig: q.orig, accept: q.accept, asOf, paraphrase: input, memory_id: m.results?.[0]?.id || null, cold: pick(cold, q), warm: pick(warm, q) };
