@@ -1,7 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { triage, review, fetchIssue } from './lib/triage.mjs';
+import { triage, review, fetchIssue, getTicket } from './lib/triage.mjs';
 import { q } from './lib/db.mjs';
 const PORT = process.env.PORT || 8080;
 const PUB = path.join(import.meta.dirname, 'public');
@@ -37,18 +37,22 @@ http.createServer(async (req, res) => {
       const key = JSON.stringify(input);
       if (!inflight.has(key)) {
         if (limited(ip)) return send(res, 429, { error: 'Thirty triages an hour per visitor. Try again later.' });
-        inflight.set(key, triage(input).finally(() => setTimeout(() => inflight.delete(key), 1000)));
+        inflight.set(key, triage(input, { force: !!b.force }).finally(() => setTimeout(() => inflight.delete(key), 1000)));
       }
       return send(res, 200, await inflight.get(key));
     }
     if (u.pathname === '/api/review' && req.method === 'POST') {
       const b = await body(req);
-      if (!['confirm', 'reject'].includes(b.action)) return send(res, 400, { error: 'action must be confirm or reject' });
-      return send(res, 200, await review(+b.ticket, b.action));
+      if (!['confirm', 'reject', 'link', 'undo'].includes(b.action)) return send(res, 400, { error: 'action must be confirm, reject, link or undo' });
+      const ip = req.headers['fly-client-ip'] || req.socket.remoteAddress;
+      if (limited('r' + ip)) return send(res, 429, { error: 'Too many reviews from you this hour.' });
+      return send(res, 200, await review(+b.ticket, b.action, { issue: b.issue }));
     }
+    const tm = u.pathname.match(/^\/api\/ticket\/(\d+)$/);
+    if (tm) return send(res, 200, await getTicket(+tm[1]));
     if (u.pathname === '/api/activity') {
-      const t = await q("select id, created_at, title, issue_number, verdict, match_number, review, reviewed_at from tickets where source not like 'example%' order by id desc limit 12");
-      const c = await q("select count(*) filter (where review='confirmed')::int confirmed, count(*)::int tickets from tickets where source not like 'example%'");
+      const t = await q("select id, created_at, case when issue_number is not null then title end as title, issue_number, verdict, match_number, review, reviewed_at from tickets where source not like 'example%' and source not like 'experiment%' order by id desc limit 12");
+      const c = await q("select count(*) filter (where review='confirmed')::int confirmed, count(*)::int tickets from tickets where source not like 'example%' and source not like 'experiment%'");
       return send(res, 200, { recent: t.rows, ...c.rows[0] });
     }
     if (u.pathname === '/healthz') return send(res, 200, { ok: true });

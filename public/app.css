@@ -124,3 +124,29 @@ table.t td{overflow-wrap:anywhere}
 @media (max-width:520px){.band{flex-wrap:wrap;row-gap:2px}.band>span{white-space:nowrap}}
 .speed{max-width:72ch;margin:14px 0 0;color:var(--ink-2)}
 .cand .conf{font-size:12px;font-weight:600;color:var(--fixed);border:1px solid currentColor;border-radius:999px;padding:1px 8px;white-space:nowrap;margin-left:6px}
+
+.saved{margin:0 0 12px;font-size:13px;color:var(--ink-3);padding:6px 10px;background:var(--stock);border-radius:6px}
+button.link{background:none;border:0;padding:0;color:var(--focus);font-weight:600;font-size:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+button.link:hover{background:none;color:#123E80}
+.next{margin:10px 0 0;font-size:15px;color:var(--ink);font-weight:500}
+.why .hint{font-size:13px}
+.actions{flex-direction:column;align-items:stretch;gap:12px}
+.actions>button{align-self:flex-start}
+.actions{display:grid;grid-template-columns:auto auto 1fr;align-items:center}
+.actions .linkform,.actions .demo{grid-column:1/-1;margin:0}
+.linkform label{margin-bottom:4px}
+.linkform .row{max-width:340px}
+.demo{font-size:12px}
+.docs{margin-top:22px}
+.docs h3{font-size:15px;font-stretch:90%}
+.docs p{margin:0;padding:8px 0;border-top:1px solid var(--rule);font-size:14px}
+.history{margin-top:22px;font-size:13px}
+.history h3{font-size:15px;font-stretch:90%}
+.history ul{margin:0;padding:0;list-style:none}
+.history li{padding:4px 0;border-top:1px solid var(--rule)}
+.cand .chips{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.cand .conf{margin-left:0}
+.repeat{margin:28px 0 0;max-width:820px}
+.repeat h3{margin:0 0 6px}
+.repeat p{margin:0 0 12px;max-width:72ch}
+@media (max-width:520px){.actions{grid-template-columns:1fr}.actions>button{width:100%}.cand .chips{grid-column:2;justify-content:flex-start}}

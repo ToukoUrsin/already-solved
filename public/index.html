@@ -24,7 +24,7 @@
       <form class="intake" id="byRef" novalidate>
         <div>
           <label for="ref">Issue number or link <span class="hint">from github.com/yugabyte/yugabyte-db</span></label>
-          <div class="row"><input id="ref" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 25412 or https://github.com/yugabyte/yugabyte-db/issues/25412"><button type="submit">Check</button></div>
+          <div class="row"><input id="ref" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 35783 or https://github.com/yugabyte/yugabyte-db/issues/35783"><button type="submit">Check</button></div>
         </div>
       </form>
       <div class="or" style="margin:16px 0">or paste a report</div>
@@ -42,7 +42,7 @@
     <div aria-live="polite" id="out">
       <article class="tag" id="tag">
         <div class="band idle"><span>Waiting for a report</span></div>
-        <div class="tag-body"><p class="idle-copy">The verdict appears here as a triage tag: <b style="color:var(--fixed)">green</b> already fixed before you filed, <b style="color:#8A5A12">amber</b> a known problem still open, <b style="color:var(--new)">red</b> new, send it to a maintainer. An agent's link is only a proposal until a maintainer confirms it.</p></div>
+        <div class="tag-body"><p class="idle-copy">The verdict appears here as a triage tag: <b style="color:var(--fixed)">green</b> already fixed before you filed, <b style="color:#8A5A12">amber</b> a known problem, <b style="color:var(--new)">red</b> new or a regression: send it to a maintainer. An agent's link is only a proposal until a maintainer confirms it, and a maintainer's confirm, reject or correction is what Meko remembers.</p></div>
       </article>
     </div>
   </div>
@@ -52,6 +52,7 @@
   <h2>Does it work? We replayed the tracker.</h2>
   <p class="result-sentence" id="headline">Loading the replay results…</p>
   <p class="speed" id="speed"></p>
+  <div class="repeat" id="repeat"></div>
   <div class="grid2">
     <figure id="chart"></figure>
     <div>
@@ -63,12 +64,12 @@
 
 <section id="how"><div class="wrap">
   <h2>How it works</h2>
-  <p class="lede">Four agents share one Meko datapack. Agents only propose; a maintainer's confirmation is what turns a link into team knowledge.</p>
+  <p class="lede">One LLM agent decides; the steps around it are plain code on Meko. The agent only proposes. A maintainer's decision (confirm, reject, or the right link on an escalation) is what becomes team memory.</p>
   <div class="how">
-    <div><h3>Archivist</h3><p>Writes every issue into Meko memory as it was on the day it was filed, and loads the YugabyteDB troubleshooting docs into the Meko knowledge base.</p><p class="tool">memory_add · knowledgebase_upload_document</p></div>
-    <div><h3>Intake</h3><p>Opens a Meko conversation per ticket, runs one context search over memory, docs and past tickets, and drops anything filed after the report.</p><p class="tool">conversation_create · context_search</p></div>
-    <div><h3>Recall</h3><p>Reads the top candidates and their status as of that day from the AMP Postgres ledger, and proposes a link only when the symptom and cause match.</p><p class="tool">Meko AMP Postgres · LLM</p></div>
-    <div><h3>Curator</h3><p>When a maintainer confirms, stores the link as a confirmed memory that the next intake search finds first. Reasoning and token use are logged per ticket.</p><p class="tool">memory_add · conversation_add_message · track_token_usage</p></div>
+    <div><h3>Archive (offline job)</h3><p>Wrote every issue filed since 2025-04-01 into Meko memory as it read when filed, the YugabyteDB troubleshooting docs into the Meko knowledge base, and status and duplicate decisions into the AMP Postgres ledger.</p><p class="tool">memory_add · knowledgebase_upload_document · AMP Postgres</p></div>
+    <div><h3>Intake (code)</h3><p>Opens a Meko conversation per report, runs one context search over memory, docs and past maintainer decisions, and drops anything filed or decided after the report.</p><p class="tool">conversation_create · context_search</p></div>
+    <div><h3>Recall agent (LLM)</h3><p>Reads the top five candidates, or only the maintainer-confirmed one when Meko puts it on top. Links only above 0.9 confidence; a fixed issue that shows up again on a newer build is flagged as a regression.</p><p class="tool">LLM · AMP Postgres ledger</p></div>
+    <div><h3>Curator (human-gated)</h3><p>Stores a maintainer's confirm, correction or rejection in Meko memory, dated when it was made, and can undo it. Reasoning and token use are logged on the ticket's Meko conversation.</p><p class="tool">memory_add · memory_delete_by_id · conversation_add_message · track_token_usage</p></div>
   </div>
   <div class="learn" id="learn"></div>
   <div class="grid2">

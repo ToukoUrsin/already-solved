@@ -1,0 +1,20 @@
+{
+ "FAQs about YugabyteDB API compatibility": "https://docs.yugabyte.com/stable/faq/compatibility/",
+ "YugabyteDB FAQS": "https://docs.yugabyte.com/stable/faq/general/",
+ "FAQs about operating YugabyteDB clusters": "https://docs.yugabyte.com/stable/faq/operations-faq/",
+ "FAQs about YugabyteDB Anywhere": "https://docs.yugabyte.com/stable/faq/yugabyte-platform/",
+ "YCQL API connection issues": "https://docs.yugabyte.com/stable/troubleshoot/cluster/connect-ycql/",
+ "Recover YB-TServer from crash loop": "https://docs.yugabyte.com/stable/troubleshoot/cluster/failed_tablets/",
+ "Troubleshoot performance issues": "https://docs.yugabyte.com/stable/troubleshoot/cluster/performance-troubleshooting/",
+ "Recover failed YB-TServer and YB-Master": "https://docs.yugabyte.com/stable/troubleshoot/cluster/recover_server/",
+ "Manual remote bootstrap of failed peer": "https://docs.yugabyte.com/stable/troubleshoot/cluster/replace_failed_peers/",
+ "Replace a failed YB-Master": "https://docs.yugabyte.com/stable/troubleshoot/cluster/replace_master/",
+ "Replace a failed YB-TServer": "https://docs.yugabyte.com/stable/troubleshoot/cluster/replace_tserver/",
+ "Check servers": "https://docs.yugabyte.com/stable/troubleshoot/nodes/check-processes/",
+ "System statistics": "https://docs.yugabyte.com/stable/troubleshoot/nodes/check-stats/",
+ "Disk full": "https://docs.yugabyte.com/stable/troubleshoot/nodes/disk-full/",
+ "Disk failure": "https://docs.yugabyte.com/stable/troubleshoot/nodes/recover-disk/",
+ "Common error messages": "https://docs.yugabyte.com/stable/troubleshoot/nodes/trouble-common/",
+ "Troubleshoot miscellaneous issues": "https://docs.yugabyte.com/stable/troubleshoot/other-issues/",
+ "YSQL issues": "https://docs.yugabyte.com/stable/troubleshoot/ysql-issues/"
+}
