@@ -84,7 +84,7 @@ function renderTag(r) {
   if (live && history.replaceState) history.replaceState(null, '', '?t=' + r.ticket);
 }
 function stampText(r) {
-  if (r.review === 'confirmed') return '<b>Saved to team memory.</b> The curator stored this maintainer decision in Meko' + (r.memory_id ? ' as <span class="mono">' + esc(String(r.memory_id).slice(0, 8)) + '</span>' : '') + '. The next report like this one finds it first and the recall agent only has to check that link. <button class="link" id="undo" type="button">Undo</button>';
+  if (r.review === 'confirmed') return '<b>Saved to team memory.</b> The curator stored this maintainer decision in Meko' + (r.memory_id ? ' as <span class="mono">' + esc(String(r.memory_id).slice(0, 8)) + '</span>' : '') + '. The next report like this one finds it first; when Meko rates that match high, the recall agent only has to check that one link. <button class="link" id="undo" type="button">Undo</button>';
   if (r.review === 'rejected') return '<b>Rejection saved.</b> ' + (r.memory_id ? 'The curator stored “not the same problem” in Meko as <span class="mono">' + esc(String(r.memory_id).slice(0, 8)) + '</span>. Rechecking this report will not link it there, and similar reports carry the rejection as evidence. <button class="link" id="undo" type="button">Undo</button>' : 'Nothing was proposed, so nothing was stored.');
   return '';
 }

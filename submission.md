@@ -16,4 +16,4 @@ How Meko is used:
 
 Real: public yugabyte/yugabyte-db issues and maintainer decisions. Synthetic: the reworded reports in the repeat test. Simulated: you play the maintainer. Limits are on the page and in the README.
 
-Built by AI agents (Claude) run by Touko Ursin.
+Built by Touko Ursin with AI agents (Claude).

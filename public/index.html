@@ -68,7 +68,7 @@
   <div class="how">
     <div><h3>Archive (offline job)</h3><p>Wrote every issue filed since 2025-04-01 into Meko memory as it read when filed, the YugabyteDB troubleshooting docs into the Meko knowledge base, and status and duplicate decisions into the AMP Postgres ledger.</p><p class="tool">memory_add · knowledgebase_upload_document · AMP Postgres</p></div>
     <div><h3>Intake (code)</h3><p>Opens a Meko conversation per report, runs one context search over memory, docs and past maintainer decisions, and drops anything filed or decided after the report.</p><p class="tool">conversation_create · context_search</p></div>
-    <div><h3>Recall agent (LLM)</h3><p>Reads the top five candidates, or only the maintainer-confirmed one when Meko puts it on top. Links only above 0.9 confidence; a fixed issue that shows up again on a newer build is flagged as a regression.</p><p class="tool">LLM · AMP Postgres ledger</p></div>
+    <div><h3>Recall agent (LLM)</h3><p>Reads the top five candidates, or only the maintainer-confirmed one when Meko puts it on top with a high match quality. Links only above 0.9 confidence; a fixed issue that shows up again on a newer build is flagged as a regression.</p><p class="tool">LLM · AMP Postgres ledger</p></div>
     <div><h3>Curator (human-gated)</h3><p>Stores a maintainer's confirm, correction or rejection in Meko memory, dated when it was made, and can undo it. Reasoning and token use are logged on the ticket's Meko conversation.</p><p class="tool">memory_add · memory_delete_by_id · conversation_add_message · track_token_usage</p></div>
   </div>
   <div class="learn" id="botcmp"></div>
