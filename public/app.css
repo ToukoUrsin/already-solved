@@ -121,3 +121,4 @@ footer{padding:28px 0 48px;color:var(--ink-3);font-size:13px}
 .desk>*,.grid2>*{min-width:0}
 .ex span{min-width:0;overflow-wrap:anywhere}
 table.t td{overflow-wrap:anywhere}
+@media (max-width:520px){.band{flex-wrap:wrap;row-gap:2px}.band>span{white-space:nowrap}}
