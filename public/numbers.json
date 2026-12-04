@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-04T03:52:55.924Z",
- "commit": "a30e39a",
+ "measured_at": "2026-12-04T03:59:58.161Z",
+ "commit": "2f0a605",
  "threshold": 0.9,
  "repo": null,
  "snapshot": "2026-12-03T21:36:49Z",
@@ -328,9 +328,9 @@
  "total_pairs_strict": 382,
  "method": "Test split of 56 repeats that a human maintainer closed as duplicates (bot suggestions, questions and hedged guesses do not count) and 64 randomly sampled issues nobody marked as a repeat, all filed between 2025-06-30 and 2026-12-03. Each report is searched only against the 8957 issues in memory that were filed before it (corpus from 2025-04-01). A link counts as right if it points to the original or to an earlier report of the same problem. The recall agent and its threshold (0.9, chosen on a separate dev split) are identical for all three systems; only the search differs.",
  "desk_seconds": {
-  "n": 5,
+  "n": 6,
   "median": 7.6,
-  "max": 10,
+  "max": 10.3,
   "what": "seconds for one full desk run (Meko search, ledger, recall agent, Meko log), recorded examples"
  },
  "desk_steps": 5,
@@ -488,6 +488,25 @@
     "after_score": 0.7452
    }
   ]
+ },
+ "bot": {
+  "repeat": {
+   "n": 56,
+   "commented": 19,
+   "named_right": 7,
+   "first_right": 2
+  },
+  "new": {
+   "n": 64,
+   "commented": 1,
+   "named_any": 1
+  },
+  "desk_on_bot_subset": {
+   "n": 19,
+   "first_right": 11,
+   "top5_right": 14,
+   "linked_right": 11
+  }
  },
  "truth_html": "<h3>What is real, what is not</h3><p><b>Real:</b> every issue, title, date, status and fix PR comes from the public GitHub tracker of yugabyte/yugabyte-db (30,674 issues, snapshot 2026-12-03). Ground truth is the 382 duplicate decisions human maintainers made (a human closed the report and stated \"duplicate of #N\"; bot suggestions, questions and hedges are left out, which removed 12 looser pairs). Meko memory holds the 8,957 issues filed since 2025-04-01; repeats of older issues (12) are left out of the test.</p><p><b>Not real:</b> nobody at Yugabyte uses this desk. \"Confirm link as maintainer\" is you playing the maintainer; confirmed links do go into the live Meko memory.</p><p><b>Limits:</b> issue text is as it reads today (authors can edit it later). Maintainers do not mark every repeat, so some \"wrong links\" on new issues may be real repeats. Live checks run on the Meko free tier, so they are capped; recorded examples replay saved runs.</p>"
 }
