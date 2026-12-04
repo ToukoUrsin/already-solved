@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-04T01:11:09.166Z",
- "commit": "0ca9d09",
+ "measured_at": "2026-12-04T01:34:19.844Z",
+ "commit": "e01f2ee",
  "threshold": 0.9,
  "repo": "https://github.com/ToukoUrsin/already-solved",
  "snapshot": "2026-12-03T21:36:49Z",
@@ -96,6 +96,20 @@
   }
  },
  "method": "Test split of 65 maintainer-confirmed repeats and 64 randomly sampled issues nobody marked as a repeat, all filed between 2025-06-30 and 2026-12-03. Each report is searched only against the 8957 issues in memory that were filed before it (corpus from 2025-04-01). A link counts as right if it points to the original or to an earlier report of the same problem. The recall agent and its threshold (0.9, chosen on a separate dev split) are identical for all three systems; only the search differs.",
+ "maintainer_hours": {
+  "n": 63,
+  "median": 24.6,
+  "p25": 0.6,
+  "p75": 206.6,
+  "what": "hours from filing to the maintainer marking the report as a duplicate (comment, duplicate event or close as duplicate)"
+ },
+ "desk_seconds": {
+  "n": 5,
+  "median": 7.1,
+  "max": 9,
+  "what": "seconds for one full desk run (Meko search, ledger, recall agent, Meko log), recorded examples"
+ },
+ "desk_steps": 5,
  "learning": {
   "at": "2026-12-04T00:40:00.706Z",
   "n": 11,
