@@ -11,11 +11,13 @@ const send = (res, code, obj) => { res.writeHead(code, { 'content-type': 'applic
 const body = req => new Promise((ok, bad) => { let s = ''; req.on('data', c => { s += c; if (s.length > 100000) req.destroy(); }); req.on('end', () => { try { ok(s ? JSON.parse(s) : {}); } catch { bad(Object.assign(new Error('Body must be JSON.'), { user: true })); } }); });
 const inflight = new Map();
 // Meko's Self-learning tab, read live (selflearning_status does not run a search); cached for 10 minutes
-let learnCache = null;
+let learnCache = null, learnConv = null;
 async function learning() {
   if (learnCache && Date.now() - learnCache.at < 600e3) return learnCache.v;
   const { call, DATAPACK } = await import('./lib/meko.mjs');
-  const r = await call('selflearning_status', { datapack_id: DATAPACK });
+  learnConv ||= (await call('conversation_create', { agent_id: 'monitor', datapack_id: DATAPACK, title: 'desk: read Self-learning status' })).id;
+  const r = await call('selflearning_status', { datapack_id: DATAPACK, conversation_id: learnConv });
+  if (!r.quality) throw new Error('selflearning_status: ' + JSON.stringify(r).slice(0, 200));
   const todo = (r.todos || []).filter(t => t.state === 'todo').map(t => ({ id: t.id, title: t.title, searches: t.searches }));
   learnCache = { at: Date.now(), v: { quality: r.quality, window: r.window, todo, read_at: new Date().toISOString() } };
   return learnCache.v;
