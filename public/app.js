@@ -86,11 +86,11 @@ fetch('/examples.json').then(r => r.json()).then(list => {
   $('#examples').innerHTML = list.map(e => '<button class="ex" type="button" data-id="' + esc(e.id) + '"><span class="num">#' + e.result.query.n + '</span><span>' + esc(e.result.query.title) + '</span></button>').join('');
   $('#examples').querySelectorAll('button').forEach(b => b.onclick = () => run({ example: b.dataset.id }, 'Replaying #' + b.querySelector('.num').textContent.slice(1)));
   const want = new URLSearchParams(location.search).get('example');
-  if (want) { const b = [...$('#examples').querySelectorAll('button')][+want] ; b && b.click(); }
+  if (want) { const bs = [...$('#examples').querySelectorAll('button')]; const b = bs.find(x => x.dataset.id === want || x.dataset.id === 'ex' + want) || bs[+want]; b && b.click(); }
 }).catch(() => {});
 
 function bars(N) {
-  const rows = [['caught', 'Repeats linked to the right earlier issue', N.n_repeats], ['false_alarm', 'New issues wrongly linked to something', N.n_new]];
+  const rows = [['hit1', 'Right earlier issue ranked first by the search', N.n_repeats], ['caught', 'Repeats the agent linked to the right issue', N.n_repeats], ['false_alarm', 'New issues linked to something (lower is better)', N.n_new]];
   const W = 520, rowH = 26, gap = 6, left = 0, labelW = 132, plotW = W - labelW - 56;
   let y = 0, svg = '';
   for (const [k, title, n] of rows) {

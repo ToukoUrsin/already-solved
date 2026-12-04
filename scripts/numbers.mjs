@@ -18,7 +18,7 @@ for (const s of ['meko', 'bm25', 'github']) {
   nRep = Math.max(nRep, pos.length); nNew = Math.max(nNew, neg.length);
   systems[s] = { n_repeats: pos.length, n_new: neg.length, caught: caught / pos.length, caught_n: caught, caught_ci95: wilson(caught, pos.length),
     wrong_link: wrong / pos.length, wrong_link_n: wrong, false_alarm: fa / neg.length, false_alarm_n: fa, false_alarm_ci95: wilson(fa, neg.length),
-    hit1: pos.filter(r => r.rank === 0).length / pos.length, recall5: pos.filter(r => r.rank >= 0 && r.rank < 5).length / pos.length,
+    hit1: pos.filter(r => r.rank === 0).length / pos.length, hit1_n: pos.filter(r => r.rank === 0).length, hit1_ci95: wilson(pos.filter(r => r.rank === 0).length, pos.length), recall5: pos.filter(r => r.rank >= 0 && r.rank < 5).length / pos.length,
     avg_tokens: Math.round(rows.reduce((a, r) => a + (r.tokens || 0), 0) / rows.length), median_retrieve_ms: rows.map(r => r.retrieve_ms).sort((a, b) => a - b)[Math.floor(rows.length / 2)] };
 }
 let commit = 'uncommitted'; try { commit = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim(); } catch {}
