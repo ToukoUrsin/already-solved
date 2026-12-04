@@ -1,8 +1,8 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { triage, review, fetchIssue, getTicket } from './lib/triage.mjs';
-import { q } from './lib/db.mjs';
+// heavy modules load after the server is listening, so a cold start shows the page fast
+let T = null; const lib = () => (T ||= Promise.all([import('./lib/triage.mjs'), import('./lib/db.mjs')]).then(([t, d]) => ({ ...t, q: d.q })));
 const PORT = process.env.PORT || 8080;
 const PUB = path.join(import.meta.dirname, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.mp4': 'video/mp4', '.webp': 'image/webp' };
@@ -16,6 +16,7 @@ function limited(ip) { const now = Date.now(); const a = (hits.get(ip) || []).fi
 http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');
   try {
+    const { triage, review, fetchIssue, getTicket, q } = u.pathname.startsWith('/api/') ? await lib() : {};
     if (u.pathname === '/api/triage' && req.method === 'POST') {
       const b = await body(req);
       let input;
@@ -78,4 +79,4 @@ http.createServer(async (req, res) => {
     console.error(e);
     send(res, 502, { error: 'Something upstream failed (' + String(e.message).slice(0, 120) + '). Try again in a minute.' });
   }
-}).listen(PORT, () => console.log('listening', PORT));
+}).listen(PORT, () => { console.log('listening', PORT); setTimeout(() => lib().catch(e => console.error('preload', e)), 50); });
