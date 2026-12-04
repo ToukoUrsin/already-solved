@@ -3,7 +3,7 @@
 Paste a new yugabyte-db GitHub issue; a desk built on Meko memory tells you if the team already fixed it, already knows it, or has never seen it, and a maintainer's decision becomes memory the next report reuses.
 
 **Live:** https://hk-contextcon-remember-ev.fly.dev  
-**Video:** https://youtu.be/HHgS1AI2wj8
+**Video (101 s):** https://hk-contextcon-remember-ev.fly.dev/video
 
 ## The numbers
 

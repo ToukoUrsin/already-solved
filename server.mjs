@@ -56,6 +56,19 @@ http.createServer(async (req, res) => {
       return send(res, 200, { recent: t.rows, ...c.rows[0] });
     }
     if (u.pathname === '/healthz') return send(res, 200, { ok: true });
+    if (u.pathname === '/video' || u.pathname === '/video.mp4') {
+      const f = path.join(PUB, 'film.mp4'), size = fs.statSync(f).size;
+      const m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+      const head = { 'content-type': 'video/mp4', 'accept-ranges': 'bytes', 'cache-control': 'public, max-age=86400' };
+      if (m && (m[1] || m[2])) {
+        let start = m[1] ? +m[1] : size - +m[2], end = m[1] && m[2] ? Math.min(+m[2], size - 1) : size - 1;
+        if (start >= size || start > end) { res.writeHead(416, { 'content-range': 'bytes */' + size }); return res.end(); }
+        res.writeHead(206, { ...head, 'content-range': 'bytes ' + start + '-' + end + '/' + size, 'content-length': end - start + 1 });
+        return fs.createReadStream(f, { start, end }).pipe(res);
+      }
+      res.writeHead(200, { ...head, 'content-length': size });
+      return fs.createReadStream(f).pipe(res);
+    }
     let p = path.normalize(path.join(PUB, u.pathname === '/' ? 'index.html' : u.pathname));
     if (!p.startsWith(PUB) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) p = path.join(PUB, 'index.html');
     res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', 'cache-control': p.endsWith('.html') || p.endsWith('.json') ? 'no-cache' : 'public, max-age=86400' });
