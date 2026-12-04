@@ -54,7 +54,7 @@ async function doReview(action) {
   try {
     const r = await post('/api/review', { ticket: current.ticket, action });
     if (r.review === 'confirmed' || r.already && r.review === 'confirmed') {
-      $('#tag').classList.add('torn'); $('#tag').classList.remove('proposal');
+      $('#tag').classList.add('torn'); $('#tag').classList.remove('proposal'); $('.actions')?.remove();
       $('#stamp').innerHTML = '<b>Confirmed.</b> Saved to team memory in Meko' + (r.memory_id ? ' as <span class="mono">' + esc(r.memory_id.slice(0, 8)) + '</span>' : '') + '. The next report like this one will find the confirmed link first.';
     } else {
       $('.actions').innerHTML = '<span class="hint">Marked as not the same. Nothing was written to team memory.</span>';
@@ -130,7 +130,7 @@ fetch('/numbers.json').then(r => r.json()).then(N => {
 function loadActivity() {
   fetch('/api/activity').then(r => r.json()).then(a => {
     if (!a.recent?.length) { $('#activity').innerHTML = '<li class="hint">No live reports yet. Paste one above.</li>'; return; }
-    $('#activity').innerHTML = '<li class="hint">' + a.tickets + ' live reports checked, ' + a.confirmed + ' links confirmed by a maintainer.</li>' + a.recent.map(t =>
+    $('#activity').innerHTML = '<li class="hint">' + a.tickets + (a.tickets == 1 ? ' live report' : ' live reports') + ' checked, ' + a.confirmed + (a.confirmed == 1 ? ' link' : ' links') + ' confirmed by a maintainer.</li>' + a.recent.map(t =>
       '<li><span class="num">' + day(t.created_at) + '</span> ' + esc(t.title.slice(0, 70)) + ': <b>' + (t.verdict === 'new' ? 'new' : '#' + t.match_number) + '</b>' + (t.review ? ' · ' + esc(t.review) : '') + '</li>').join('');
   }).catch(() => { $('#activity').innerHTML = '<li class="hint">Activity is unavailable right now.</li>'; });
 }
