@@ -414,9 +414,9 @@ function twiceSection(N) {
     row('Right original named (linked or “possibly”)', int(c.right_named) + ' of ' + int(R.n), int(w.right_named) + ' of ' + int(R.n), true) +
     row('Linked to the right issue', int(c.linked_right), int(w.linked_right)) + row('Linked to a wrong issue', int(c.linked_wrong), int(w.linked_wrong)) +
     row('Learning recalled by the search', int(c.learning_recalled), int(w.learning_recalled)) +
-    row('Candidates read (median)', c.median_read, w.median_read) + row('LLM tokens (median)', int(c.median_tokens), int(w.median_tokens)) + '</tbody>';
+    row('Candidates read (median)', c.median_read, w.median_read) + row('LLM tokens (median)', int(Math.round(c.median_tokens)), int(Math.round(w.median_tokens))) + '</tbody>';
   const call = x => x.match ? 'linked #' + x.match : x.possible ? '“possibly” #' + x.possible : 'new, no pick';
-  $('#twiceList').innerHTML = (R.changed || []).map(x => '<li><span class="pair">' + link(x.n) + ' <span class="arr" aria-hidden="true">→</span> ' + link(x.orig) + '</span><span class="tt">hidden: <a href="/?t=' + esc(x.cold.ticket) + '">' + call(x.cold) + '</a> · in Meko: <a href="/?t=' + esc(x.warm.ticket) + '">' + call(x.warm) + '</a></span><span class="small ' + (x.better ? 'c-fixed' : x.worse ? 'c-new' : '') + '">' + (x.better ? 'better' : x.worse ? 'worse' : 'neither right') + '</span></li>').join('');
+  $('#twiceList').innerHTML = (R.changed || []).map(x => '<li><span class="pair">' + link(x.n) + ' <span class="arr" aria-hidden="true">→</span> ' + link(x.orig) + '</span><span class="tt">hidden: <a href="/?t=' + esc(x.cold.ticket) + '">' + call(x.cold) + '</a> · in Meko: <a href="/?t=' + esc(x.warm.ticket) + '">' + call(x.warm) + '</a></span><span class="small ' + (x.better ? 'c-fixed' : x.worse ? 'c-new' : '') + '">' + (x.better ? (x.cold.match && !x.warm.match ? 'better: wrong link withdrawn' : 'better: right original named') : x.worse ? 'worse' : 'neither right') + '</span></li>').join('');
   $('#twiceNote').innerHTML = esc(R.what || '') + ' Not cheaper: this desk reads five candidates for every report so that live answers and the replay follow one path. The first version took a one-candidate shortcut on repeats (results below, under the earlier test).';
   $('#twiceBox').hidden = false;
 }
