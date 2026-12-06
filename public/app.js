@@ -406,8 +406,23 @@ function earlier(N) {
       '<table class="t"><tr><th></th><th>First time</th><th>Repeat</th></tr>' + rowr('Linked to the right issue', c.correct + ' of ' + R.n, w.correct + ' of ' + R.n) + rowr('Sent to a maintainer', c.escalated, w.escalated) + rowr('Linked to a wrong issue', c.wrong, w.wrong) + rowr('Candidates the agent read (median)', c.median_read, w.median_read) + rowr('LLM tokens (median)', int(c.median_tokens), int(w.median_tokens)) + rowr('Seconds (median)', c.median_seconds, w.median_seconds) + '</table>' +
       '<p class="hint" style="margin-top:8px">' + esc(R.what || '') + ' Same desk code, same threshold.' + (num(w.fast) ? ' Repeat runs took the fast path (one candidate) in ' + w.fast + ' of ' + R.n + ' cases.' : '') + (R.examples?.length ? ' Open one: ' + R.examples.map(e => '<a href="/?t=' + e.cold_ticket + '">first time</a> / <a href="/?t=' + e.warm_ticket + '">repeat</a> (#' + e.n + ')').join(', ') + '.' : '') + '</p>'; }
 }
+function twiceSection(N) {
+  const R = N.repeat_v2; if (!R?.cold || !R?.warm) return;
+  const c = R.cold, w = R.warm, row = (l, a, b, hi) => '<tr' + (hi ? ' class="us"' : '') + '><th scope="row">' + l + '</th><td class="num">' + a + '</td><td class="num">' + b + '</td></tr>';
+  $('#twiceLede').innerHTML = 'Once a maintainer decides that one report repeats another, the curator stores that decision in Meko as a Learning. Does the next report of the same problem get the right answer? We took the ' + int(R.n) + ' reworded repeat reports from our first repeat test and checked each twice on this desk: once with its maintainer decision hidden, once with it in memory.';
+  $('#twiceTable').innerHTML = '<thead><tr><th scope="col"></th><th scope="col">Decision hidden</th><th scope="col">Decision in Meko</th></tr></thead><tbody>' +
+    row('Right original named (linked or “possibly”)', int(c.right_named) + ' of ' + int(R.n), int(w.right_named) + ' of ' + int(R.n), true) +
+    row('Linked to the right issue', int(c.linked_right), int(w.linked_right)) + row('Linked to a wrong issue', int(c.linked_wrong), int(w.linked_wrong)) +
+    row('Learning recalled by the search', int(c.learning_recalled), int(w.learning_recalled)) +
+    row('Candidates read (median)', c.median_read, w.median_read) + row('LLM tokens (median)', int(c.median_tokens), int(w.median_tokens)) + '</tbody>';
+  const call = x => x.match ? 'linked #' + x.match : x.possible ? '“possibly” #' + x.possible : 'new, no pick';
+  $('#twiceList').innerHTML = (R.changed || []).map(x => '<li><span class="pair">' + link(x.n) + ' <span class="arr" aria-hidden="true">→</span> ' + link(x.orig) + '</span><span class="tt">hidden: <a href="/?t=' + esc(x.cold.ticket) + '">' + call(x.cold) + '</a> · in Meko: <a href="/?t=' + esc(x.warm.ticket) + '">' + call(x.warm) + '</a></span><span class="small ' + (x.better ? 'c-fixed' : x.worse ? 'c-new' : '') + '">' + (x.better ? 'better' : x.worse ? 'worse' : 'neither right') + '</span></li>').join('');
+  $('#twiceNote').innerHTML = esc(R.what || '') + ' Not cheaper: this desk reads five candidates for every report so that live answers and the replay follow one path. The first version took a one-candidate shortcut on repeats (results below, under the earlier test).';
+  $('#twiceBox').hidden = false;
+}
 loadNumbers().then(N => {
   NUM = N;
+  try { twiceSection(N); } catch (e) { console.error(e); }
   scoreboard(N.backfill, N.cloud);
   backfillSection(N);
   earlier(N);

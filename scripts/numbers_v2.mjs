@@ -41,6 +41,19 @@ if (has('results/cloud-test.jsonl')) {
     tokens_median: tk[Math.floor(tk.length / 2)], bm25_right: cr.filter(r => bm.get(r.n)?.correct).length,
     only_cloud: cr.filter(r => r.call === 'right' && !bm.get(r.n)?.correct).map(r => r.n), only_bm25: cr.filter(r => r.call !== 'right' && bm.get(r.n)?.correct).map(r => r.n) };
 }
+// never solve it twice on this desk (scripts/repeat_v2.mjs, method in results/repeat-v2/METHOD.md, fixed before the run)
+if (has('results/repeat-v2/runs.jsonl')) {
+  const rr = fs.readFileSync('results/repeat-v2/runs.jsonl', 'utf8').trim().split('\n').map(l => JSON.parse(l));
+  const med = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  const arm = k => ({ linked_right: rr.filter(r => r[k].correct).length, linked_wrong: rr.filter(r => r[k].wrong).length, possible_right: rr.filter(r => r[k].possible_right).length,
+    right_named: rr.filter(r => r[k].correct || r[k].possible_right).length, unlinked: rr.filter(r => r[k].match == null).length,
+    median_tokens: med(rr.map(r => r[k].tokens)), median_read: med(rr.map(r => r[k].read)), median_seconds: Math.round(med(rr.map(r => r[k].ms)) / 100) / 10,
+    learning_recalled: rr.filter(r => r[k].learnings_seen > 0).length, learning_on_linked: rr.filter(r => r[k].learning_on_match).length });
+  const sig = r => JSON.stringify([r.match, r.possible]);
+  N.repeat_v2 = { n: rr.length, cold: arm('cold'), warm: arm('warm'), learnings_added: rr.filter(r => r.learning_added).length,
+    changed: rr.filter(r => sig(r.cold) !== sig(r.warm)).map(r => ({ n: r.n, orig: r.orig, cold: { verdict: r.cold.verdict, match: r.cold.match, possible: r.cold.possible, ticket: r.cold.ticket }, warm: { verdict: r.warm.verdict, match: r.warm.match, possible: r.warm.possible, ticket: r.warm.ticket }, better: (r.warm.correct || r.warm.possible_right) && !(r.cold.correct || r.cold.possible_right) || (r.cold.wrong && !r.warm.wrong), worse: (r.cold.correct || r.cold.possible_right) && !(r.warm.correct || r.warm.possible_right) })),
+    what: 'The 34 reworded repeat reports of the first version\'s repeat test, unchanged. Cold: the report itself hidden and the Learning recording its maintainer decision ignored. Warm: the same check with that Learning in Meko. Same as-of time (one minute after the maintainer decision), same code, no re-runs.' };
+}
 // prediction ledger (pre-registered, PREREG.md)
 if (has('ledger/score.json')) N.ledger = J('ledger/score.json');
 N.ledger_prereg = { start: (fs.readFileSync('PREREG.md', 'utf8').match(/on or after \*\*([0-9TZ:-]+)\*\*/) || [])[1] || null };

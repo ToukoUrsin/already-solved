@@ -325,3 +325,7 @@ footer{padding:28px 0 48px;color:var(--ink-3);font-size:13px}
 .wall .tile.w-rel{border-left-color:var(--rule-2);background:var(--stock-2)}
 .c-accent{color:var(--accent)}
 @media (prefers-reduced-motion:no-preference){.wall:not(.go) .tile{opacity:0;transform:translateY(6px)}.wall.go .tile{transition:opacity .35s var(--ease),transform .35s var(--ease);transition-delay:calc(var(--i)*28ms)}}
+.twice{margin-top:40px;padding-top:28px;border-top:1px solid var(--rule)}
+.twice .grid2{align-items:start}
+.twice tr.us th,.twice tr.us td{font-weight:700}
+.twice ol.plain .small{margin-left:auto}
