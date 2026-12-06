@@ -448,5 +448,6 @@ fetch('/api/learning').then(r => r.ok ? r.json() : Promise.reject()).then(L => {
 fetch('/api/memory').then(r => r.ok ? r.json() : null).then(m => {
   if (!m) return;
   const base = 'Team memory: 8,957 issues filed 1 Apr 2025 to 3 Dec 2026';
-  $('#memLine').textContent = m.since_snapshot ? base + ', plus ' + m.since_snapshot.toLocaleString('en') + ' filed since, added as they arrive (newest #' + m.newest + ', checked ' + day(m.at) + ').' : base + '.';
+  const extra = (m.ledger_since_snapshot || 0) - (m.since_snapshot || 0);
+  $('#memLine').textContent = m.since_snapshot ? base + ', plus ' + m.since_snapshot.toLocaleString('en') + ' filed since, added as they arrive' + (extra > 0 ? '; ' + extra.toLocaleString('en') + ' newer ones (to #' + m.ledger_newest + ') are matched by keyword until they fit the free memory budget' : ' (newest #' + m.newest + ')') + '. Checked ' + day(m.at) + '.' : base + '.';
 }).catch(() => {});
