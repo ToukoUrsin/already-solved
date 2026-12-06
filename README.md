@@ -86,7 +86,8 @@ browser ──> server.mjs (Fly.io)
              │    otherwise                         → read the top 5, propose one only if "same" at 0.9
              ├─ Second check (same LLM): read both full reports; the link stands only if it says "duplicate",
              │                           else "possibly #N" and the report goes to a maintainer
-             ├─ verdict: already fixed / regression (fixed, back on a newer build) / known open / closed unfixed / new / not YugabyteDB
+             ├─ verdict: already fixed / regression (fixed, back on a newer build) / known open / closed unfixed / possibly a repeat / new / not YugabyteDB
+             │    (an issue maintainers already closed shows their decision first, the desk's as-of-filing answer beside it)
              ├─ Meko conversation_add_message + track_token_usage (reasoning, plan, tokens per report)
              ├─ Curator ── real maintainers' duplicate decisions on GitHub → Meko Learnings, dated
              └─ Visitor review: private proposals (logged, undoable), never promoted to Meko memory
