@@ -1,5 +1,5 @@
 app = "hk-contextcon-remember-ev"
-primary_region = "ams"
+primary_region = "iad"
 
 [build]
 
