@@ -22,11 +22,11 @@ jobs:
         run: |
           curl -fsSL https://mekodata.ai/install.sh | sh -s -- --version 1.20261126.1 --no-service --non-interactive
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      - name: Base memory (tracker to 2026-12-03 + 382 dated maintainer decisions) and baseline corpus
+      - name: Base memory (tracker to 2026-12-03 + 382 dated maintainer decisions) , baseline corpus and full texts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download watch-base -p meko-home.tgz -p corpus.json.gz -D /tmp
+          gh release download watch-base -p meko-home.tgz -p corpus.json.gz -p bodies.json.gz -D /tmp
           rm -rf ~/.meko && tar xzf /tmp/meko-home.tgz -C ~
           meko start
           for i in $(seq 1 90); do meko status 2>&1 | grep -qiE 'engine.*ready' && break; sleep 2; done
@@ -46,6 +46,7 @@ jobs:
           LLM_API_KEY: ${{ secrets.RELAY_TOKEN }}
           GH_TOKEN: ${{ github.token }}
           CORPUS: /tmp/corpus.json.gz
+          BODIES: /tmp/bodies.json.gz
         run: MEKO_API_KEY=$(meko token) node watch/watch.mjs /tmp/updates.json
       - name: Commit the ledger
         run: |
