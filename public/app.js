@@ -90,6 +90,7 @@ function pathHtml(r) {
   if (h) orig = '<p class="big"><a class="num" href="' + issueUrl(h.n || r.match) + '" target="_blank" rel="noopener">#' + (h.n || r.match) + '</a> ' + statusChip(h) + '</p>' + (h.title ? '<p class="clamp3">' + esc(h.title) + '</p>' : '') +
     (h.fix?.pr ? '<p class="small">fixed by <a href="' + prUrl(h.fix.pr) + '" target="_blank" rel="noopener">PR #' + h.fix.pr + '</a></p>' : h.status === 'fixed' ? '<p class="small">fixed; no linked PR found</p>' : '') +
     (r.via ? '<p class="small">reached through ' + link(r.via) + ', which maintainers closed as its duplicate</p>' : '');
+  else if (r.possible && !r.disputed) { const p = r.possible_hit || { n: r.possible }; orig = '<p class="big">Possibly <a class="num" href="' + issueUrl(r.possible) + '" target="_blank" rel="noopener">#' + r.possible + '</a> ' + statusChip(p) + '</p>' + (p.title ? '<p class="clamp3">' + esc(p.title) + '</p>' : '') + '<p class="small">Not linked: the second check could not confirm it is the same problem.' + (r.possible_via ? ' Reached through ' + link(r.possible_via) + ', which maintainers closed as its duplicate.' : '') + '</p>'; }
   else if (r.proposed) orig = '<p class="big">No link</p><p class="small">Closest: ' + link(r.proposed.n) + (conf ? ', ' + conf : '') + (num(r.threshold) ? ', below ' + r.threshold : '') + '.</p>';
   else orig = '<p class="big">None</p><p class="small">' + (r.verdict === 'offtopic' ? 'Not a YugabyteDB report.' : 'New problem: goes to a maintainer.') + '</p>';
   const origAgents = agentLine('Recall agent', recall, conf) + (ledger ? agentLine('Status ledger', ledger, 'as of ' + day(r.asOf)) : '');
@@ -109,7 +110,7 @@ function pathHtml(r) {
     node(0, 'report', 'Report', true, agentLine('Intake', intake), rep) +
     node(1, 'meko', 'Meko memory', true, agentLine('Meko', meko, meko?.tool), mem) +
     node(2, 'learning', 'Learning', L.length > 0, '<p class="agent"><span class="who">Curator</span></p>', learnBody) +
-    node(3, 'orig', 'Original issue', !!h, origAgents, orig) +
+    node(3, 'orig', 'Original issue', !!h || !!(r.possible && !r.disputed), origAgents, orig) +
     node(4, 'docs', 'Docs passage', !!(d && d.title), '<p class="agent"><span class="who">Meko</span><span class="meta">knowledge base</span></p>', docBody) + '</ol>' +
     (tot.length || conv ? '<p class="totals">' + (tot.length ? '<span>Total: ' + tot.join(' · ') + '</span>' : '') + conv + '</p>' : '');
 }
