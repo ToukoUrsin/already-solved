@@ -1360,9 +1360,166 @@
    35011
   ]
  },
+ "repeat_v2": {
+  "n": 34,
+  "cold": {
+   "linked_right": 9,
+   "linked_wrong": 1,
+   "possible_right": 7,
+   "right_named": 16,
+   "unlinked": 24,
+   "median_tokens": 1788,
+   "median_read": 5,
+   "median_seconds": 7.4,
+   "learning_recalled": 1,
+   "learning_on_linked": 0
+  },
+  "warm": {
+   "linked_right": 10,
+   "linked_wrong": 0,
+   "possible_right": 11,
+   "right_named": 21,
+   "unlinked": 24,
+   "median_tokens": 1777.5,
+   "median_read": 5,
+   "median_seconds": 7.6,
+   "learning_recalled": 12,
+   "learning_on_linked": 3
+  },
+  "learnings_added": 0,
+  "changed": [
+   {
+    "n": 28563,
+    "orig": 28532,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "413"
+    },
+    "warm": {
+     "verdict": "new",
+     "match": null,
+     "possible": 28532,
+     "ticket": "414"
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 28930,
+    "orig": 28877,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": 28730,
+     "ticket": "419"
+    },
+    "warm": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "421"
+    },
+    "better": false,
+    "worse": false
+   },
+   {
+    "n": 30036,
+    "orig": 29960,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "426"
+    },
+    "warm": {
+     "verdict": "new",
+     "match": null,
+     "possible": 29960,
+     "ticket": "427"
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 30168,
+    "orig": 30077,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "428"
+    },
+    "warm": {
+     "verdict": "new",
+     "match": null,
+     "possible": 30077,
+     "ticket": "429"
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 30704,
+    "orig": 27235,
+    "cold": {
+     "verdict": "fixed",
+     "match": 30367,
+     "possible": null,
+     "ticket": "430"
+    },
+    "warm": {
+     "verdict": "new",
+     "match": null,
+     "possible": 30367,
+     "ticket": "431"
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 31683,
+    "orig": 29461,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "432"
+    },
+    "warm": {
+     "verdict": "known",
+     "match": 29461,
+     "possible": null,
+     "ticket": "433"
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 38961,
+    "orig": 34197,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "474"
+    },
+    "warm": {
+     "verdict": "new",
+     "match": null,
+     "possible": 34197,
+     "ticket": "475"
+    },
+    "better": true,
+    "worse": false
+   }
+  ],
+  "what": "The 34 reworded repeat reports of the first version's repeat test, unchanged. Cold: the report itself hidden and the Learning recording its maintainer decision ignored. Warm: the same check with that Learning in Meko. Same as-of time (one minute after the maintainer decision), same code, no re-runs."
+ },
  "ledger_prereg": {
   "start": "2026-12-07T18:00:00Z"
  },
- "v2_measured_at": "2026-12-06T21:33:28.744Z",
- "v2_commit": "41f503b"
+ "v2_measured_at": "2026-12-06T23:19:49.157Z",
+ "v2_commit": "3e6bd27"
 }
