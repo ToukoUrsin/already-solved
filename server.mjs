@@ -69,6 +69,8 @@ http.createServer(async (req, res) => {
       return send(res, 200, { recent: t.rows, ...c.rows[0] });
     }
     if (u.pathname === '/api/learning') return send(res, 200, await learning());
+    if (u.pathname === '/api/learnings') return send(res, 200, await (await import('./lib/live.mjs')).learnings());
+    if (u.pathname === '/api/live') return send(res, 200, await (await import('./lib/live.mjs')).live(triage));
     if (u.pathname === '/healthz') return send(res, 200, { ok: true });
     if (u.pathname === '/video' || u.pathname === '/video.mp4') {
       const f = path.join(PUB, 'film.mp4'), size = fs.statSync(f).size;

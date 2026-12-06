@@ -1,0 +1,40 @@
+// Every number on the v2 site: node scripts/numbers_v2.mjs > public/numbers.json
+// Keeps the first replay's numbers (measured on its own commit, see replay_*), adds the as-if-live backfill, the dev-window tuning,
+// Cloud/OSS parity, the gap agent, Learnings and the prediction ledger, all from files in results/, lib/ and ledger/.
+import fs from 'node:fs';
+import { execSync, execFileSync } from 'node:child_process';
+const J = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+const has = f => fs.existsSync(f);
+const N = J('results/replay-numbers.json'); // the first replay (v1), measured on its own commit
+for (const k of ['measured_at', 'commit']) if (N[k] && !N['replay_' + k]) N['replay_' + k] = N[k];
+const B = 'results/backfill/';
+N.backfill = JSON.parse(execFileSync('python3', ['-I', 'scripts/backfill_numbers.py', B, 'meko_l,meko,bm25_l,bm25', B + 'labels.jsonl', B + 'truth-window.json', B + 'queries-window.json'], { encoding: 'utf8' }));
+// examples: right calls with the maintainer's later decision, and judged repeats maintainers never closed
+const rows = fs.readFileSync(B + 'meko_l.jsonl', 'utf8').trim().split('\n').map(l => JSON.parse(l));
+const truth = new Map(J(B + 'truth-window.json').issues.map(t => [t.n, t]));
+const titles = new Map(J(B + 'queries-window.json').map(q => [q.n, q.title]));
+const labels = new Map(fs.readFileSync(B + 'labels.jsonl', 'utf8').trim().split('\n').map(l => JSON.parse(l)).map(l => [l.n + '>' + l.o, l]));
+const h = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 36e5 * 10) / 10;
+N.backfill.catches = rows.filter(r => r.correct).map(r => { const t = truth.get(r.n); return { n: r.n, title: titles.get(r.n), filed: r.filed, orig: r.linked, orig_title: truth.get(r.linked)?.title || null, decided_at: t?.decided_at, decider: t?.decider, lead_hours: t?.decided_at ? h(r.filed, t.decided_at) : null, conf: r.conf, why: r.why }; }).sort((a, b) => (b.lead_hours ?? 0) - (a.lead_hours ?? 0));
+N.backfill.unclosed = rows.filter(r => r.linked != null && !r.positive && labels.get(r.n + '>' + r.linked)?.label === 'same').map(r => ({ n: r.n, title: titles.get(r.n), orig: r.linked, orig_title: truth.get(r.linked)?.title || null, why: labels.get(r.n + '>' + r.linked).why }));
+N.backfill.wrong = rows.filter(r => r.linked != null && r.positive && !r.correct).map(r => ({ n: r.n, title: titles.get(r.n), linked: r.linked, accept: r.accept }));
+// dev window: the recall prompt and the second check were chosen here, never on the test window
+const lab = (r, o) => r.positive ? (r.accept.includes(o) ? 'same' : 'wrong') : (labels.get(r.n + '>' + o)?.label || 'unlabeled');
+const dev = f => fs.readFileSync(f, 'utf8').trim().split('\n').map(l => JSON.parse(l));
+const conf = new Map(dev(B + 'dev/confirm.jsonl').map(c => [c.n + '>' + c.o, c.duplicate]));
+const devArm = (rs, withConfirm) => { const t = { links: 0, same: 0, labeled: 0, maintainer_right: 0 }; for (const r of rs) { if (r.linked == null) continue; if (withConfirm && conf.get(r.n + '>' + r.linked) !== true) continue; t.links++; const x = lab(r, r.linked); if (x !== 'unlabeled') t.labeled++; if (x === 'same') t.same++; if (r.correct) t.maintainer_right++; } t.precision_judged = t.labeled ? Math.round(t.same / t.labeled * 1000) / 1000 : null; return t; };
+const p1 = dev(B + 'dev/prompt1.jsonl'), p2 = dev(B + 'dev/prompt2.jsonl');
+N.dev = { window: { from: p1[0].filed.slice(0, 10), to: p1[p1.length - 1].filed.slice(0, 10) }, issues: p1.length, maintainer_duplicates: p1.filter(r => r.positive).length,
+  prompt1: devArm(p1, false), prompt2: devArm(p2, false), prompt2_second_check: devArm(p2, true) };
+// Cloud vs OSS parity, gap agent, Learnings
+if (has('results/parity.json')) { const p = J('results/parity.json'); N.parity = { n: p.n, top1_same: p.top1_same, avg_overlap5: p.avg_overlap5 }; }
+if (has('results/gap/verify.json')) { const v = J('results/gap/verify.json').results, sf = J('results/gap/shortfalls.json'), pk = J('results/gap/picks.json');
+  const o = k => v.filter(r => r.r?.outcome === k).length;
+  N.gap = { shortfalls: sf.items.length, kb_pages: Object.keys(J('lib/docs.json')).length, verified: o('improved') + o('no_change') + o('worse'), improved: o('improved'), unchanged: o('no_change'), worse: o('worse'), not_rerun: v.filter(r => !r.r?.outcome).length, not_rerun_reason: 'Meko Free datapack limit on saved test prompts' }; }
+N.learnings = { ...(N.learnings || {}), decisions_total: J('lib/learnings.all.json').length, promoted_cloud: has('results/learnings-cloud-promote.json') ? (J('results/learnings-cloud-promote.json').result?.inserted_ids || []).length : null };
+// prediction ledger (pre-registered, PREREG.md)
+if (has('ledger/score.json')) N.ledger = J('ledger/score.json');
+N.ledger_prereg = { start: (fs.readFileSync('PREREG.md', 'utf8').match(/on or after \*\*([0-9TZ:-]+)\*\*/) || [])[1] || null };
+let commit = 'uncommitted'; try { commit = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim(); } catch {}
+N.v2_measured_at = new Date().toISOString(); N.v2_commit = commit;
+process.stdout.write(JSON.stringify(N, null, 1));

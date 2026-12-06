@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Already Solved: has the YugabyteDB team seen this issue before?</title>
-<meta name="description" content="Paste a new yugabyte-db GitHub issue. An agent desk with team memory in Meko tells you if it is a repeat of something already fixed or known, and why.">
+<title>Already Solved: has yugabyte-db already seen this issue?</title>
+<meta name="description" content="Paste a yugabyte-db GitHub issue or its number. A desk built on Meko, YugabyteDB's context engine, says whether it is already fixed, already known, or new, and names the original issue.">
 <link rel="preload" href="/fonts/Archivo-100_900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/app.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6h17l7 10-7 10H4z' fill='%232E7A4E'/%3E%3Ccircle cx='21' cy='16' r='2.5' fill='%23F7F4EC'/%3E%3C/svg%3E">
@@ -12,72 +12,103 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="mark" href="/"><svg width="26" height="20" viewBox="0 0 32 24" aria-hidden="true"><path d="M2 2h20l8 10-8 10H2z" fill="#2E7A4E"/><circle cx="22" cy="12" r="2.6" fill="#FFFDF8"/></svg>Already Solved</a>
-  <span class="scope">for <a href="https://github.com/yugabyte/yugabyte-db/issues">yugabyte/yugabyte-db</a> issues</span>
-  <nav class="tabs" aria-label="Sections"><a href="#desk">Triage</a><a href="#replay">Does it work?</a><a href="#how">How it works</a><a href="/video">Film</a><a id="repoLink" href="#how">Code</a></nav>
+  <span class="scope">on <a href="https://github.com/yugabyte/yugabyte-db/issues">yugabyte/yugabyte-db</a>, built on Meko</span>
+  <nav class="tabs" aria-label="Sections"><a href="#desk">Triage</a><a href="#learned">Learned</a><a href="#replay">Does it work?</a><a href="#how">How it works</a><a href="/video">Film</a><a id="repoLink" href="#how">Code</a></nav>
 </div></header>
 <main>
 <section id="desk"><div class="wrap">
-  <h1>Has the team already seen this issue?</h1>
-  <p class="lede">Paste a new GitHub issue. The desk searches everything the YugabyteDB team triaged before it, in Meko memory, and a recall agent says whether it is a repeat of something already fixed, a known open problem, or new.</p>
-  <div class="desk">
-    <div>
-      <form class="intake" id="byRef" novalidate>
-        <div>
-          <label for="ref">Issue number or link <span class="hint">from github.com/yugabyte/yugabyte-db</span></label>
-          <div class="row"><input id="ref" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 35783 or https://github.com/yugabyte/yugabyte-db/issues/35783"><button type="submit">Check</button></div>
-        </div>
-      </form>
-      <div class="or" style="margin:16px 0">or paste a report</div>
-      <form class="intake" id="byText" novalidate>
-        <div><label for="title">Title</label><input id="title" type="text" autocomplete="off" placeholder="[YSQL] ALTER TABLE ... hangs after upgrade to 2.20"></div>
-        <div><label for="body">Description <span class="hint">error lines help most</span></label><textarea id="body" placeholder="What happened, the error message, version, steps to reproduce"></textarea></div>
-        <div><button type="submit">Check this report</button></div>
-      </form>
-      <p class="err" id="err" role="alert"></p>
-      <div>
-        <label>Or replay a real issue <span class="hint">recorded runs, as the desk answered on the day each was filed; the last one it got wrong</span></label>
-        <div class="examples" id="examples"></div>
-      </div>
+  <h1>Has yugabyte-db already seen this issue?</h1>
+  <p class="lede">Give it an issue number, a link or a pasted report. A desk built on Meko, YugabyteDB's context engine, says whether it is already fixed, already known, or new, and names the original.</p>
+  <form class="intake" id="byRef" novalidate>
+    <label for="ref">Issue number or link <span class="hint">from github.com/yugabyte/yugabyte-db</span></label>
+    <div class="row"><input id="ref" type="text" inputmode="text" autocomplete="off" placeholder="Issue number or https://github.com/yugabyte/yugabyte-db/issues/…"><button type="submit">Check</button></div>
+  </form>
+  <details class="paste" id="pasteBox">
+    <summary>Or paste a report that is not on GitHub yet</summary>
+    <form class="intake" id="byText" novalidate>
+      <div><label for="title">Title</label><input id="title" type="text" autocomplete="off" placeholder="[YSQL] ALTER TABLE hangs after an upgrade"></div>
+      <div><label for="body">Description <span class="hint">error lines help most</span></label><textarea id="body" placeholder="What happened, the error message, version, steps to reproduce"></textarea></div>
+      <div><button type="submit">Check this report</button></div>
+    </form>
+  </details>
+  <p class="err" id="err" role="alert"></p>
+  <div class="replay-chips">
+    <p class="label">Or replay a real issue <span class="hint">recorded runs, as the desk answered on the day each was filed; the last one it got wrong</span></p>
+    <div class="examples" id="examples"></div>
+  </div>
+
+  <div class="score" id="score" hidden>
+    <h2 class="score-h" id="scoreTitle"></h2>
+    <table class="board" id="board"></table>
+    <p class="score-foot" id="scoreFoot"></p>
+  </div>
+
+  <div aria-live="polite" id="out"></div>
+</div></section>
+
+<section id="live" hidden><div class="wrap">
+  <h2>Live: newest yugabyte-db issues</h2>
+  <p class="sub" id="liveSub"></p>
+  <ol class="live" id="liveList"></ol>
+</div></section>
+
+<section id="learned"><div class="wrap">
+  <div class="grid2 learned">
+    <div id="learnCol">
+      <h2>What the desk learned from the real maintainers</h2>
+      <p class="sub" id="learnCount"></p>
+      <ol class="learnings" id="learnList"></ol>
     </div>
-    <div aria-live="polite" id="out">
-      <article class="tag" id="tag">
-        <div class="band idle"><span>Waiting for a report</span></div>
-        <div class="tag-body"><p class="idle-copy">The verdict appears here as a triage tag: <b style="color:var(--fixed)">green</b> already fixed before you filed, <b style="color:#8A5A12">amber</b> a known problem, <b style="color:var(--new)">red</b> new or a regression: send it to a maintainer. An agent's link is only a proposal until a maintainer confirms it, and a maintainer's confirm, reject or correction is what Meko remembers.</p></div>
-      </article>
+    <div>
+      <h2 class="h2s">Private proposals</h2>
+      <p class="sub">Reviews by visitors to this desk. The recall agent sees them as notes, never as maintainer decisions, and they are not promoted to institutional memory.</p>
+      <ul class="activity" id="activity"><li class="hint">Loading…</li></ul>
     </div>
   </div>
 </div></section>
 
 <section id="replay"><div class="wrap">
-  <h2>Does it work? We replayed the tracker.</h2>
-  <p class="result-sentence" id="headline">Loading the replay results…</p>
-  <p class="speed" id="speed"></p>
-  <div class="repeat" id="repeat"></div>
-  <div class="grid2">
-    <figure id="chart"></figure>
-    <div>
-      <table class="t" id="table"></table>
-      <p class="hint" id="method" style="margin-top:12px"></p>
+  <h2 id="bfTitle">Does it work?</h2>
+  <p class="sub" id="bfSub"></p>
+  <div class="tablewrap"><table class="t bf" id="bfTable"></table></div>
+  <div class="ledger" id="ledgerBox" hidden><h3>The prediction ledger</h3><p id="ledgerText"></p><p class="hint" id="ledgerStats">No issue covered by the ledger has been filed yet.</p></div>
+  <div class="grid2 bf-lists">
+    <div id="catchesBox" hidden><h3>Duplicates it caught first</h3><ol class="plain" id="catches"></ol></div>
+    <div id="wrongBox" hidden><h3>Where it linked the wrong issue</h3><ol class="plain" id="wrong"></ol></div>
+  </div>
+  <div class="grid2 bf-lists">
+    <div id="parityBox" hidden><h3>Meko Cloud and Meko OSS, same searches</h3><p id="parity"></p></div>
+    <div id="gapBox" hidden><h3>The self-learning loop</h3><p id="gap"></p></div>
+  </div>
+
+  <div class="earlier">
+    <h3 class="earlier-h" id="earlierTitle">Earlier test, first version of the desk</h3>
+    <p class="result-sentence" id="headline">Loading the replay results…</p>
+    <p class="speed" id="speed"></p>
+    <div class="repeat" id="repeat"></div>
+    <div class="grid2">
+      <figure id="chart"></figure>
+      <div>
+        <table class="t" id="table"></table>
+        <p class="hint" id="method" style="margin-top:12px"></p>
+      </div>
     </div>
   </div>
 </div></section>
 
 <section id="how"><div class="wrap">
   <h2>How it works</h2>
-  <p class="lede">One LLM agent decides; the steps around it are plain code on Meko. The agent only proposes. A maintainer's decision (confirm, reject, or the right link on an escalation) is what becomes team memory.</p>
+  <p class="lede">One LLM agent decides; the steps around it are plain code on Meko. The agent only proposes. Real maintainers' duplicate decisions on GitHub are what the curator promotes to Meko collective memory as Learnings.</p>
   <div class="how">
-    <div><h3>Archive (offline job)</h3><p>Wrote every issue filed since 2025-04-01 into Meko memory as it read when filed, the YugabyteDB troubleshooting docs into the Meko knowledge base, and status and duplicate decisions into the AMP Postgres ledger.</p><p class="tool">memory_add · knowledgebase_upload_document · AMP Postgres</p></div>
-    <div><h3>Intake (code)</h3><p>Opens a Meko conversation per report, runs one context search over memory, docs and past maintainer decisions, and drops anything filed or decided after the report.</p><p class="tool">conversation_create · context_search</p></div>
-    <div><h3>Recall agent (LLM)</h3><p>Reads the top five candidates, or only the maintainer-confirmed one when Meko puts it on top with a high match quality. Links only above 0.9 confidence; a fixed issue that shows up again on a newer build is flagged as a regression.</p><p class="tool">LLM · AMP Postgres ledger</p></div>
-    <div><h3>Curator (human-gated)</h3><p>Stores a maintainer's confirm, correction or rejection in Meko memory, dated when it was made, and can undo it. Reasoning and token use are logged on the ticket's Meko conversation.</p><p class="tool">memory_add · memory_delete_by_id · conversation_add_message · track_token_usage</p></div>
+    <div><h3>Archive (offline job)</h3><p>Wrote every issue filed since <span data-k="corpus_start">the corpus start</span> into Meko memory as it read when filed, the YugabyteDB troubleshooting docs into the Meko knowledge base, and status and duplicate decisions into the AMP Postgres ledger.</p><p class="tool">memory_add · knowledgebase_upload_document · AMP Postgres</p></div>
+    <div><h3>Intake (code)</h3><p>Opens a Meko conversation per report, searches team memory, the docs and Learnings, and drops anything filed or decided after the report.</p><p class="tool">conversation_create · memory_search · knowledgebase_search (live) · context_search (OSS test and ledger)</p></div>
+    <div><h3>Recall agent + second check (LLM)</h3><p>Reads the top five candidates, with any maintainer Learning attached, and proposes one only when it is the same problem at confidence <span data-k="threshold">the threshold</span> or more. A second check then reads both full reports side by side; the link stands only if it agrees. A fixed issue that shows up again on a newer build is flagged as a regression.</p><p class="tool">LLM · AMP Postgres ledger</p></div>
+    <div><h3>Curator</h3><p>Promotes real maintainers' duplicate decisions, dated when they were made, to Meko collective memory as Learnings. Visitor reviews stay private proposals. Reasoning and token use are logged on the ticket's Meko conversation.</p><p class="tool">memory_add · memory_delete_by_id · conversation_add_message · track_token_usage</p></div>
   </div>
   <div class="learn" id="botcmp"></div>
   <div class="learn" id="mekolive"></div>
   <div class="learn" id="learn"></div>
-  <div class="grid2">
-    <div class="prose" id="truth"></div>
-    <div><h3>Live desk activity</h3><ul class="activity" id="activity"><li class="hint">Loading…</li></ul></div>
-  </div>
+  <div class="prose" id="truth"></div>
 </div></section>
 </main>
 <footer><div class="wrap" id="foot">Built by Touko Ursin with AI agents (Claude).</div></footer>

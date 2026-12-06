@@ -515,5 +515,832 @@
    "linked_right": 11
   }
  },
- "truth_html": "<h3>What is real, what is not</h3><p><b>Real:</b> every issue, title, date, status and fix PR comes from the public GitHub tracker of yugabyte/yugabyte-db (30,674 issues, snapshot 2026-12-03). Ground truth is the 382 duplicate decisions human maintainers made (a human closed the report and stated \"duplicate of #N\"; bot suggestions, questions and hedges are left out, which removed 12 looser pairs). Meko memory holds the 8,957 issues filed since 2025-04-01; repeats of older issues (12) are left out of the test.</p><p><b>Not real:</b> nobody at Yugabyte uses this desk. \"Confirm link as maintainer\" is you playing the maintainer; confirmed links do go into the live Meko memory.</p><p><b>Limits:</b> issue text is as it reads today (authors can edit it later). Maintainers do not mark every repeat, so some \"wrong links\" on new issues may be real repeats. Live checks run on the Meko free tier, so they are capped; recorded examples replay saved runs.</p>"
+ "truth_html": "<h3>What is real, what is not</h3><p><b>Real:</b> every issue, title, date, status and fix PR comes from the public GitHub tracker of yugabyte/yugabyte-db (30,674 issues, snapshot 2026-12-03). Ground truth is the 382 duplicate decisions human maintainers made (a human closed the report and stated \"duplicate of #N\"; bot suggestions, questions and hedges are left out, which removed 12 looser pairs). Meko memory holds the 8,957 issues filed since 2025-04-01; repeats of older issues (12) are left out of the test.</p><p><b>Not real:</b> nobody at Yugabyte uses this desk. \"Confirm link as maintainer\" is you playing the maintainer; confirmed links do go into the live Meko memory.</p><p><b>Limits:</b> issue text is as it reads today (authors can edit it later). Maintainers do not mark every repeat, so some \"wrong links\" on new issues may be real repeats. Live checks run on the Meko free tier, so they are capped; recorded examples replay saved runs.</p>",
+ "replay_measured_at": "2026-12-04T06:43:51.283Z",
+ "replay_commit": "8709acb",
+ "backfill": {
+  "window": {
+   "from": "2026-10-01",
+   "to": "2026-11-30"
+  },
+  "issues": 2695,
+  "positives": 47,
+  "maintainer_hours": {
+   "n": 47,
+   "median": 12.5,
+   "p25": 0.3,
+   "p75": 45.4
+  },
+  "order": [
+   "meko_l",
+   "meko",
+   "bm25_l",
+   "bm25"
+  ],
+  "systems": {
+   "meko_l": {
+    "label": "Meko desk (memory + Learnings)",
+    "links": 83,
+    "correct": 15,
+    "wrong_on_dup": 0,
+    "unconfirmed": 68,
+    "judged_same": 56,
+    "judged_related": 12,
+    "judged_different": 0,
+    "unlabeled": 0,
+    "precision_strict": 0.181,
+    "precision_judged": 0.855,
+    "precision_judged_ci95": [
+     0.764,
+     0.915
+    ],
+    "recall": 0.319,
+    "recall_ci95": [
+     0.204,
+     0.462
+    ],
+    "caught": 15,
+    "retrieved_top5": 30,
+    "via_learning_links": 1,
+    "via_learning_correct": 0,
+    "tokens_avg": 1835,
+    "possible_only": {
+     "links": 139,
+     "correct": 2,
+     "judged_same": 44,
+     "judged_related": 91
+    },
+    "lead_hours_median": 10.7,
+    "lead_n": 15
+   },
+   "meko": {
+    "label": "Meko desk, Learnings off",
+    "links": 83,
+    "correct": 15,
+    "wrong_on_dup": 0,
+    "unconfirmed": 68,
+    "judged_same": 56,
+    "judged_related": 12,
+    "judged_different": 0,
+    "unlabeled": 0,
+    "precision_strict": 0.181,
+    "precision_judged": 0.855,
+    "precision_judged_ci95": [
+     0.764,
+     0.915
+    ],
+    "recall": 0.319,
+    "recall_ci95": [
+     0.204,
+     0.462
+    ],
+    "caught": 15,
+    "retrieved_top5": 30,
+    "via_learning_links": 0,
+    "via_learning_correct": 0,
+    "tokens_avg": 1840,
+    "possible_only": {
+     "links": 143,
+     "correct": 4,
+     "judged_same": 45,
+     "judged_related": 92
+    },
+    "lead_hours_median": 10.7,
+    "lead_n": 15
+   },
+   "bm25_l": {
+    "label": "Keyword search (BM25) + Learnings",
+    "links": 53,
+    "correct": 10,
+    "wrong_on_dup": 0,
+    "unconfirmed": 43,
+    "judged_same": 36,
+    "judged_related": 7,
+    "judged_different": 0,
+    "unlabeled": 0,
+    "precision_strict": 0.189,
+    "precision_judged": 0.868,
+    "precision_judged_ci95": [
+     0.752,
+     0.935
+    ],
+    "recall": 0.213,
+    "recall_ci95": [
+     0.12,
+     0.349
+    ],
+    "caught": 10,
+    "retrieved_top5": 33,
+    "via_learning_links": 1,
+    "via_learning_correct": 0,
+    "tokens_avg": 1818,
+    "possible_only": {
+     "links": 129,
+     "correct": 9,
+     "judged_same": 37,
+     "judged_related": 80
+    },
+    "lead_hours_median": 1,
+    "lead_n": 10
+   },
+   "bm25": {
+    "label": "Keyword search (BM25)",
+    "links": 54,
+    "correct": 10,
+    "wrong_on_dup": 0,
+    "unconfirmed": 44,
+    "judged_same": 36,
+    "judged_related": 8,
+    "judged_different": 0,
+    "unlabeled": 0,
+    "precision_strict": 0.185,
+    "precision_judged": 0.852,
+    "precision_judged_ci95": [
+     0.734,
+     0.923
+    ],
+    "recall": 0.213,
+    "recall_ci95": [
+     0.12,
+     0.349
+    ],
+    "caught": 10,
+    "retrieved_top5": 33,
+    "via_learning_links": 0,
+    "via_learning_correct": 0,
+    "tokens_avg": 1819,
+    "possible_only": {
+     "links": 130,
+     "correct": 9,
+     "judged_same": 37,
+     "judged_related": 82
+    },
+    "lead_hours_median": 1,
+    "lead_n": 10
+   }
+  },
+  "labeler": {
+   "model": "claude-opus-5-5",
+   "maintainer_confirmed": 16,
+   "confirmed_judged_same": 15,
+   "maintainer_wrong": 0,
+   "wrong_judged_same": 0
+  },
+  "paired": {
+   "meko_l_vs_bm25_l": {
+    "only_a": [
+     35906,
+     35938,
+     36094,
+     36590,
+     36930
+    ],
+    "only_b": []
+   },
+   "meko_vs_bm25": {
+    "only_a": [
+     35906,
+     35938,
+     36094,
+     36590,
+     36930
+    ],
+    "only_b": []
+   },
+   "meko_l_vs_meko": {
+    "only_a": [],
+    "only_b": []
+   }
+  },
+  "catches": [
+   {
+    "n": 36930,
+    "title": "[YSQL] `TestPgListenNotify#testCancelledFirstListenLeavesOnePoller` fails on master: LISTEN should have been...",
+    "filed": "2026-11-04T19:02:10Z",
+    "orig": 36671,
+    "orig_title": "[YSQL] `TestPgListenNotify#testCancelledFirstListenLeavesOnePoller` fails on master: LISTEN should have been...",
+    "decided_at": "2026-11-19T09:56:40Z",
+    "decider": "arpang",
+    "lead_hours": 350.9,
+    "conf": 1,
+    "why": "Both report `TestPgListenNotify#testCancelledFirstListenLeavesOnePoller` failing on master with the same LISTEN-related failure, so the earlier issue tracks this exact test failure."
+   },
+   {
+    "n": 36590,
+    "title": "[YSQL] Flaky test: org.yb.pgsql.TestPgReplicationSlot#testDropReplicationSlotWaitRetriesAcrossRpcTimeout is flaky",
+    "filed": "2026-11-02T03:09:50Z",
+    "orig": 35942,
+    "orig_title": "[YSQL] `TestPgReplicationSlot#testDropReplicationSlotWaitRetriesAcrossRpcTimeout` fails on master",
+    "decided_at": "2026-11-06T01:52:46Z",
+    "decider": "spolitov",
+    "lead_hours": 94.7,
+    "conf": 1,
+    "why": "Both issues report the same failing test, `TestPgReplicationSlot#testDropReplicationSlotWaitRetriesAcrossRpcTimeout`, so tracking the flaky test in #35942 covers the new report."
+   },
+   {
+    "n": 39577,
+    "title": "[DocDB] `TServerPathHandlersItest.TestSnapshotsEndpoint` fails on master: Expected: (rows.size()) >= (N), actual: N...",
+    "filed": "2026-11-27T18:52:07Z",
+    "orig": 39237,
+    "orig_title": "[DocDB] `TServerPathHandlersItest.TestSnapshotsEndpoint` fails on master: Expected: (rows.size()) >= (N), actual: N...",
+    "decided_at": "2026-11-30T17:38:43Z",
+    "decider": "hkimura",
+    "lead_hours": 70.8,
+    "conf": 1,
+    "why": "Both issues report `TServerPathHandlersItest.TestSnapshotsEndpoint` failing with the same rows.size() assertion, and #39237 already tracks this test’s flaky failure."
+   },
+   {
+    "n": 35906,
+    "title": "[YSQL] Build 333f039c on master: arm-mac15-clang21-release broken",
+    "filed": "2026-10-27T06:52:59Z",
+    "orig": 35786,
+    "orig_title": "[YSQL] Build 0c633a06 on master: arm-mac15-clang21-release broken",
+    "decided_at": "2026-10-28T17:40:35Z",
+    "decider": "hkimura",
+    "lead_hours": 34.8,
+    "conf": 0.99,
+    "why": "Both are automatically filed lane-level build failures on master for the same arm-mac15-clang21-release lane, so the existing lane-breakage report tracks this failure."
+   },
+   {
+    "n": 35938,
+    "title": "[YSQL] Build 9bf2ebbe on master: arm-mac15-clang21-release broken",
+    "filed": "2026-10-27T17:03:28Z",
+    "orig": 35906,
+    "orig_title": "[YSQL] Build 333f039c on master: arm-mac15-clang21-release broken",
+    "decided_at": "2026-10-28T17:40:33Z",
+    "decider": "hkimura",
+    "lead_hours": 24.6,
+    "conf": 0.97,
+    "why": "Both are automatically filed master build-broken reports naming the same failing lane, arm-mac15-clang21-release; the latest earlier report is #35906."
+   },
+   {
+    "n": 34510,
+    "title": "[DocDB] `QLStressTest.ShortTimeLeaderDoesNotReplicateNoOp` fails on master: Runtime error Step down failed: error {...",
+    "filed": "2026-10-01T07:18:50Z",
+    "orig": 34345,
+    "orig_title": "[DocDB] `QLStressTest.ShortTimeLeaderDoesNotReplicateNoOp` fails on master: Runtime error Step down failed: error {...",
+    "decided_at": "2026-10-01T21:32:26Z",
+    "decider": "hkimura",
+    "lead_hours": 14.2,
+    "conf": 1,
+    "why": "Both reports name `QLStressTest.ShortTimeLeaderDoesNotReplicateNoOp` and the same Step down failed runtime error on master."
+   },
+   {
+    "n": 35011,
+    "title": "[DocDB] xCluster: replayed ybhnsw CREATE INDEX is usable on the target before the target's vector backfill finishes",
+    "filed": "2026-10-13T12:27:14Z",
+    "orig": 34298,
+    "orig_title": "[YSQL][PgVector] xCluster DR: a replicated table rewrite makes the replica use its ybhnsw index before the index is built, so vector searches fail",
+    "decided_at": "2026-10-14T02:10:18Z",
+    "decider": "druzac",
+    "lead_hours": 13.7,
+    "conf": 0.97,
+    "why": "Both report that in automatic-DDL xCluster replication a ybhnsw index becomes usable on the target before its tablet backfill finishes, triggered by a replicated table rewrite or index build."
+   },
+   {
+    "n": 39227,
+    "title": "[YSQL] `PgHintTableTest.SimpleConcurrencyTest` fails on master: Network error Execute of 'INSERT INTO...",
+    "filed": "2026-11-25T07:22:47Z",
+    "orig": 39047,
+    "orig_title": "[YSQL] `PgHintTableTest.SimpleConcurrencyTest` fails on master: Network error Execute of 'INSERT INTO...",
+    "decided_at": "2026-11-25T18:02:12Z",
+    "decider": "myang2021",
+    "lead_hours": 10.7,
+    "conf": 1,
+    "why": "Both issues report `PgHintTableTest.SimpleConcurrencyTest` failing with a network error executing an INSERT on master."
+   },
+   {
+    "n": 35783,
+    "title": "SIGSEGV (PC=0) on the first RPC when the container's CPU count is smaller than the host CPU ids: `ThreadSafeObjectPool` sizes per-CPU pools from `/proc/cpuinfo` but indexes them by `sched_getcpu()`",
+    "filed": "2026-10-24T14:07:20Z",
+    "orig": 33068,
+    "orig_title": "[DocDB] ThreadSafeObjectPool sizes pools_ by CPU count but indexes it by sched_getcpu(), causing an out-of-bounds read",
+    "decided_at": "2026-10-24T15:47:16Z",
+    "decider": "ddorian",
+    "lead_hours": 1.7,
+    "conf": 0.99,
+    "why": "Both report ThreadSafeObjectPool indexing its CPU-count-sized pools_ array with the absolute sched_getcpu() ID, causing an out-of-bounds access and SIGSEGV when container-visible CPU count is smaller than the scheduled host CPU IDs."
+   },
+   {
+    "n": 38624,
+    "title": "[YSQL] [PG19] PgLegacyDdlUserContextTest.RetriedStatementRestoresAnalyzeUser: retried SELECT fails with 'plancache reference … is not owned by resource owner Portal'",
+    "filed": "2026-11-19T17:54:33Z",
+    "orig": 38288,
+    "orig_title": "[YSQL][PG19] Query-layer retry frees PL/pgSQL's simple-expression resource owner (RetriedStatementRestoresAnalyzeUser fails)",
+    "decided_at": "2026-11-19T18:13:16Z",
+    "decider": "dilip-simha",
+    "lead_hours": 0.3,
+    "conf": 1,
+    "why": "Both report PgLegacyDdlUserContextTest.RetriedStatementRestoresAnalyzeUser failing on pg19 after a query-layer retry with the same plancache resource-owner error."
+   },
+   {
+    "n": 36094,
+    "title": "[YSQL] Build 33c6dc24 on master: arm-mac15-clang21-release broken",
+    "filed": "2026-10-28T17:28:28Z",
+    "orig": 35906,
+    "orig_title": "[YSQL] Build 333f039c on master: arm-mac15-clang21-release broken",
+    "decided_at": "2026-10-28T17:40:14Z",
+    "decider": "hkimura",
+    "lead_hours": 0.2,
+    "conf": 0.98,
+    "why": "Both are auto-filed reports of the same master lane, arm-mac15-clang21-release, being broken; the differing build commits do not change the tracked lane failure."
+   },
+   {
+    "n": 35173,
+    "title": "[DocDB] `AdminCliTest.TestSplitTabletMultiWay` fails on master: Operation 'Wait for tablet split to complete' didn't...",
+    "filed": "2026-10-15T21:37:33Z",
+    "orig": 35172,
+    "orig_title": "[DocDB] `AdminCliTest.TestSplitTabletMultiWay` fails on master: Operation 'Wait for tablet split to complete' didn't...",
+    "decided_at": "2026-10-15T21:41:27Z",
+    "decider": "hkimura",
+    "lead_hours": 0.1,
+    "conf": 0.99,
+    "why": "Both report `AdminCliTest.TestSplitTabletMultiWay` failing while waiting for tablet split completion; #35172 is the most recent report of this same flaky test."
+   },
+   {
+    "n": 35174,
+    "title": "[DocDB] `AdminCliTest.TestSplitTabletMultiWay` fails on master: Operation 'Wait for tablet split to complete' didn't...",
+    "filed": "2026-10-15T21:37:39Z",
+    "orig": 35173,
+    "orig_title": "[DocDB] `AdminCliTest.TestSplitTabletMultiWay` fails on master: Operation 'Wait for tablet split to complete' didn't...",
+    "decided_at": "2026-10-15T21:41:28Z",
+    "decider": "hkimura",
+    "lead_hours": 0.1,
+    "conf": 0.99,
+    "why": "Both report `AdminCliTest.TestSplitTabletMultiWay` failing on master while waiting for tablet split completion; #35173 is the most recent matching report."
+   },
+   {
+    "n": 37825,
+    "title": "[YSQL] GetTempNamespaceBackendId() returns wrong backend ID for pg_temp_<tserver_uuid>_<id> namespaces",
+    "filed": "2026-11-13T06:29:08Z",
+    "orig": 37543,
+    "orig_title": "[YSQL] GetTempNamespaceBackendId() returns wrong backend ID for pgtemp<tserveruuid> namespaces",
+    "decided_at": "2026-11-13T06:35:05Z",
+    "decider": "ag26jan",
+    "lead_hours": 0.1,
+    "conf": 0.99,
+    "why": "Both report that GetTempNamespaceBackendId() parses the backend ID incorrectly from the UUID-bearing pg_temp namespace name, causing the same wrong backend-ID behavior."
+   },
+   {
+    "n": 36955,
+    "title": "[CDCSDK] Replication slot with periodic publication refresh never delivers rows written to a table added by ALTER PUBLICATION before the next refresh",
+    "filed": "2026-11-04T22:20:17Z",
+    "orig": 36953,
+    "orig_title": "[CDCSDK] Periodic publication refresh: rows of a table added by ALTER PUBLICATION before the next refresh are never delivered",
+    "decided_at": "2026-11-04T22:20:44Z",
+    "decider": "ShikharSahay",
+    "lead_hours": 0,
+    "conf": 0.99,
+    "why": "Both report that, with periodic publication refresh and implicit dynamic-table logical replication disabled, rows committed after ALTER PUBLICATION ADD TABLE but before the next refresh are never delivered, while rows after refresh are delivered."
+   }
+  ],
+  "unclosed": [
+   {
+    "n": 34557,
+    "title": "[YSQL] `PgConcurrentCreateIndexWithSlowRefreshMatViewTest.SlowRefreshMatViewTest/1` fails on master",
+    "orig": 34373,
+    "orig_title": null,
+    "why": "Both report the same test (SlowRefreshMatViewTest/1) crashing with SIGSEGV on the same master arm-mac15-clang21-release lane with identical failure excerpts."
+   },
+   {
+    "n": 34630,
+    "title": "[YSQL] Postgres SIGSEGV in ScanQueryForLocks during query-layer retry of EXPLAIN ANALYZE",
+    "orig": 31135,
+    "orig_title": null,
+    "why": "Both report a SIGSEGV in ScanQueryForLocks(parsetree=NULL) reached from YBAcquireExecutorLocksForRetry during a query-layer retry of an EXPLAIN ANALYZE statement, which points to the same planner-scribbled Query tree cause."
+   },
+   {
+    "n": 34743,
+    "title": "[YSQL] Flaky test: PgLocalLimitOptimizationTest.ReadTimePickedOnRemoteNode is flaky",
+    "orig": 33644,
+    "orig_title": null,
+    "why": "Same test failing with the identical 'Restart read required (yb_max_query_layer_retries set to 0 are exhausted)' error on the same query, differing only in build type and minor line numbers."
+   },
+   {
+    "n": 34747,
+    "title": "[YSQL] Flaky test: PgVectorIndexTest.BackfillInterruptedByTruncate/DistributedYbHnswUsearch is flaky",
+    "orig": 34273,
+    "orig_title": null,
+    "why": "B reports the same test (BackfillInterruptedByTruncate) crashing with the same 'Duplicate memory tracker' error on the vector_indexes parent that A describes and fixes."
+   },
+   {
+    "n": 34958,
+    "title": "[DocDB] Flaky test: YbAdminSnapshotScheduleTest.UndeleteTableWithRestart is flaky",
+    "orig": 27907,
+    "orig_title": null,
+    "why": "Both report the same test failing under TSAN with an identical data race: the shared_ptr<ClusterConfigInfo> reset in CatalogManager::RunLoaders during LoadSysCatalogDataTask."
+   },
+   {
+    "n": 35058,
+    "title": "psycopg xCluster failover: idle direct connections keep committing on the outgoing universe after the flip; bank total drifts when both sides write the same rows",
+    "orig": 35057,
+    "orig_title": "[SmartDriver][xCluster] psycopg xCluster failover: idle direct connections keep committing on the outgoing universe after the flip;",
+    "why": "B has the identical title to A (psycopg xCluster failover idle direct connections committing on outgoing universe with bank drift), filed minutes later as the Jira-synced copy of the same report."
+   },
+   {
+    "n": 35117,
+    "title": "[YSQL] Drop after Temp Table DDL doesn't get rolled back even after error",
+    "orig": 34188,
+    "orig_title": null,
+    "why": "Both report that, with a plpgsql event trigger present, DROP INDEX/TABLE after CREATE TEMP TABLE fails with 'cannot commit a transaction that deleted files but has no xid' even though the change is still applied, so the symptom and trigger are identical."
+   },
+   {
+    "n": 35170,
+    "title": "[YSQL] `PgVectorIndexColocationOnlyTest.CloneResumesIncompleteBackfill/Distributed` fails on master: Operation...",
+    "orig": 35150,
+    "orig_title": "[YSQL] Flaky test: PgVectorIndexColocationOnlyTest.CloneResumesIncompleteBackfill/Distributed is flaky",
+    "why": "Both report the same test, PgVectorIndexColocationOnlyTest.CloneResumesIncompleteBackfill/Distributed, timing out on 'Clone indexes hold every row', with one replica's vector index holding extra rows (155/156 vs 128) on fastdebug."
+   },
+   {
+    "n": 35258,
+    "title": "[DocDB] `DebugUtilTest.LongOperationTrackerShortDeadlineBehindBacklog` fails on release branches: Expected equality...",
+    "orig": 34167,
+    "orig_title": null,
+    "why": "Same test failing at the same assertion (debug-util-test.cc:718, log_sink.MessagesSize() is 4, expected 0) on sanitizer builds; B only extends it to release branches and continues the earlier closed report."
+   },
+   {
+    "n": 35292,
+    "title": "[YSQL] Flaky test: PgAutoAnalyzeTest.AutoAnalyzeObservability is flaky",
+    "orig": 31422,
+    "orig_title": null,
+    "why": "Both report the same flaky test, PgAutoAnalyzeTest.AutoAnalyzeObservability, on master; A gives no failure details, so B's JSON corruption error cannot be ruled out as the same flakiness."
+   },
+   {
+    "n": 35349,
+    "title": "[DocDB] `PggateTestTableSize.TestSimpleTable` fails on release branches: Illegal state Table size mismatch for table...",
+    "orig": 32374,
+    "orig_title": null,
+    "why": "Both report PggateTestTableSize.TestSimpleTable failing intermittently on arm-alma8-clang21-release at about 45% with the identical 'Table size mismatch for table basic_table' assertion at pggate_test_table_size.cc:68/194; B differs only in branch (2026.1)."
+   },
+   {
+    "n": 35392,
+    "title": "psycopg xCluster failover: open connections keep committing to the outgoing universe for as long as the other side is active (dual writes)",
+    "orig": 35058,
+    "orig_title": "psycopg xCluster failover: idle direct connections keep committing on the outgoing universe after the flip; bank total drifts when both sides write the same rows",
+    "why": "Both report that after a psycopg xCluster failover, existing connections keep committing to the outgoing universe, causing dual writes. A's bank-total drift is a consequence of that same behavior."
+   },
+   {
+    "n": 35396,
+    "title": "Build f95ef2a5 on master: alma8-clang21-tsan broken by an infrastructure error (cargo could not download from crates.io)",
+    "orig": 35196,
+    "orig_title": "Build a903782c on master: 2 lane(s) broken by an infrastructure error (cargo could not download from crates.io)",
+    "why": "Both report the same infrastructure failure: cargo-pgrx's build could not download from crates.io (curl [55] SSL_ERROR_SYSCALL), breaking the alma8-clang21-tsan lane on a later master build."
+   },
+   {
+    "n": 35479,
+    "title": "[YSQL] Flaky test: PgDdlAtomicitySnapshotTest.SnapshotTest is flaky",
+    "orig": 31704,
+    "orig_title": null,
+    "why": "Both report the same test, PgDdlAtomicitySnapshotTest.SnapshotTest, as flaky on tsan; A gives no failure detail, so nothing suggests B's RestoreSnapshot timeout is a different failure."
+   },
+   {
+    "n": 35632,
+    "title": "[DocDB] `EncryptionTest.AllMastersRestart` fails on release branches: Check failed: ts_tablet_map.size() > N (N vs. N)",
+    "orig": 33405,
+    "orig_title": null,
+    "why": "Both report EncryptionTest.AllMastersRestart failing with the identical CHECK 'ts_tablet_map.size() > 0 (0 vs. 0)' in flush_manager.cc; B differs only in branch and build type, and it explicitly continues an earlier closed issue."
+   },
+   {
+    "n": 35925,
+    "title": "[DocDB] `LogCacheTest.ShouldNotEvictUnsyncedOpFromCache` fails on release branches",
+    "orig": 34283,
+    "orig_title": null,
+    "why": "Both report the same test failing with the identical log_cache-test.cc:251 assertion (num_cached_ops 0 vs 1), followed by a SIGSEGV while waiting in Synchronizer; B is the same failure on the 2026.1 branch, which lacks the test-only master fix."
+   },
+   {
+    "n": 35994,
+    "title": "[YSQL] Connection manager kills a client whose session GUC value contains a backslash (syntax error at or near \"\\\")",
+    "orig": 35920,
+    "orig_title": "[YSQL] Conn Mgr: session setting containing a backslash breaks deploy and disconnects the client",
+    "why": "Both report Connection Manager's replay of a quoted session GUC containing a backslash failing with 'syntax error at or near \"\\\"' (YB_OD_DEPLOY_ERR) and disconnecting the client, consistent with A's kiwi_enquote escaping bug, including search_path being unaffected."
+   },
+   {
+    "n": 36046,
+    "title": "[YSQL] DROP TABLESPACE succeeds while a CREATE INDEX into it is in flight; the index is left in a dropped tablespace",
+    "orig": 34527,
+    "orig_title": "[YSQL] [Concurrent DDL] DROP TABLESPACE can succeed while a concurrent CREATE TABLE ... TABLESPACE commits",
+    "why": "Both report DROP TABLESPACE succeeding alongside a concurrent DDL (CREATE TABLE in A, CREATE INDEX in B) that places an object in that tablespace, leaving orphaned reltablespace/pg_shdepend rows; both point to DropTableSpace() not taking a conflicting lock on the tablespace."
+   },
+   {
+    "n": 36412,
+    "title": "[DocDB] Vector index: a transaction pending over a tablet split applies its vector delete list in both children",
+    "orig": 36411,
+    "orig_title": "[DocDB] Vector index: a transaction pending over a tablet split applies its vector delete list in both children",
+    "why": "B is a near-verbatim refile of A describing the same bug: vector delete list from a transaction pending over a tablet split is applied unfiltered in both child tablets."
+   },
+   {
+    "n": 36501,
+    "title": "[DocDB] `LogCacheTest.ShouldNotEvictUnsyncedOpFromCache` fails on release branches",
+    "orig": 35925,
+    "orig_title": "[DocDB] `LogCacheTest.ShouldNotEvictUnsyncedOpFromCache` fails on release branches",
+    "why": "Both report the same test failing with the same line-251 num_cached_ops assertion, the same SIGSEGV in TearDown's Log::WaitUntilAllFlushed, and the same missing master fix cb708f8828; only the release branch and lane differ."
+   },
+   {
+    "n": 36530,
+    "title": "[DocDB] `RemoteBootstrapITest.TestRBSWithLazySuperblockFlush` fails on release branches: Operation 'Waiting for log...",
+    "orig": 34664,
+    "orig_title": "[DocDB] Flaky test: RemoteBootstrapITest.TestRBSWithLazySuperblockFlush is flaky",
+    "why": "Both report the same test, RemoteBootstrapITest.TestRBSWithLazySuperblockFlush, timing out in tsan while waiting for the 'TEST_pause_rbs_before_download_wal' log record; B is the same flaky failure on a release branch that lacks the master test fix."
+   },
+   {
+    "n": 36730,
+    "title": "[DocDB] Master hits LOG(DFATAL) reaping a stale YSQL database during a major upgrade",
+    "orig": 34016,
+    "orig_title": null,
+    "why": "Both report that during a YSQL major upgrade, the namespace loader marks a stale database DELETING and queues DeleteYsqlDatabaseAsync, whose upgrade guard rejects the DELETING state via LOG(DFATAL), so the database is never dropped. B only adds the debug-build crash symptom and a repro test."
+   },
+   {
+    "n": 36748,
+    "title": "[ConnMgr] Functions and types in pg_temp do not make a connection sticky",
+    "orig": 36602,
+    "orig_title": "[YSQL][ConnMgr] Temp domains, functions and enum types created in pg_temp leak to other clients and are lost by their own session",
+    "why": "Both report that Connection Manager does not make a connection sticky for non-relation objects (functions, types, domains) created in pg_temp. As a result, the creating session loses them and other clients on that backend can see them. B only adds a related unstick-after-DROP variant."
+   },
+   {
+    "n": 36791,
+    "title": "pg_partman phase 2",
+    "orig": 28301,
+    "orig_title": null,
+    "why": "Both are tracking issues for the same feature, 'pg_partman phase 2', with no differing details; only the linked Jira tickets differ."
+   },
+   {
+    "n": 36826,
+    "title": "[YSQL] Enable the connection-auth read cache by default",
+    "orig": 34719,
+    "orig_title": "[YSQL] Enable ysql_enable_read_request_cache_for_connection_auth by default",
+    "why": "Both request enabling ysql_enable_read_request_cache_for_connection_auth by default to cut master reads on connection auth; they differ only in how they describe the role-change staleness window."
+   },
+   {
+    "n": 36950,
+    "title": "[CDCSDK] Connector: a domain over an enum makes the gRPC connector's taskConfigs throw NullPointerException, so no task ever starts",
+    "orig": 36948,
+    "orig_title": "[CDCSDK] Connector: gRPC connector fails on domain over enum (NullPointerException) and delivers no records for enum[], composite, hstore, citext, vector columns",
+    "why": "Issue A already reports the exact same failure: a domain-over-enum NullPointerException in YugabyteDBTypeRegistry.createTypeBuilderFromResultSet during taskConfigs, with an identical stack trace, so B is a subset of A."
+   },
+   {
+    "n": 36965,
+    "title": "[DocDB] YSQL major upgrade right after a rollback fails on catalog tables still being deleted",
+    "orig": 30894,
+    "orig_title": null,
+    "why": "Both report a YSQL major upgrade retried right after a catalog rollback failing because the rolled-back catalog tables are still DELETING (deleted asynchronously) when initdb recreates them with the same IDs."
+   },
+   {
+    "n": 37028,
+    "title": "[ConnMgr] Pool metrics Prometheus labels are not escaped",
+    "orig": 36600,
+    "orig_title": "[YSQL][ConnMgr] YSQL /prometheus-metrics fails the whole Prometheus scrape when a pooled role or database name contains `\"` or ends in `\\`",
+    "why": "Both report that the ysql_conn_mgr_* pool metrics on the YSQL /prometheus-metrics endpoint write role and database names into the user/database labels without escaping. Names containing `\"` therefore produce unparseable lines, and Prometheus rejects the whole scrape."
+   },
+   {
+    "n": 37106,
+    "title": "[DocDB] Flaky test: XClusterExternalMiniClusterITest.AutomaticModeReplicatesOverPrivateIp is failing",
+    "orig": 34900,
+    "orig_title": "[DocDB] Flaky test: XClusterExternalMiniClusterITest.AutomaticModeReplicatesOverPrivateIp is flaky",
+    "why": "Both report the same test failing on tsan with an identical lock-order-inversion stack through InitNewXReplStream/CreateStreamsInternal; only line numbers differ."
+   },
+   {
+    "n": 37134,
+    "title": "[ConnMgr] Check printf format strings at compile time",
+    "orig": 29771,
+    "orig_title": null,
+    "why": "Both ask to add printf format attributes to Connection Manager (Odyssey) logging functions so the compiler checks format strings; B only adds fixing the call sites this flags."
+   },
+   {
+    "n": 37276,
+    "title": "[YSQL] `YBBackupTest.TestYSQLAutomaticTabletSplitRangeTable` fails on master and release branches: Operation...",
+    "orig": 29164,
+    "orig_title": null,
+    "why": "Both report the same test, YBBackupTest.TestYSQLAutomaticTabletSplitRangeTable, flakily failing with the identical 'Waiting for tablet count: 4' timeout at yb-backup-cross-feature-test.cc."
+   },
+   {
+    "n": 37381,
+    "title": "[CDCSDK] CDC producer populates incorrect before image when transaction contains aborted sub transactions",
+    "orig": 32590,
+    "orig_title": null,
+    "why": "Both report that with cdc_enable_intra_transactional_before_image enabled, the before image of a DML following a rolled-back savepoint includes the rolled-back value, because the aborted subtransactions are not considered."
+   },
+   {
+    "n": 37526,
+    "title": "[DocDB] `RaftConsensusITest.CommitIndexOnlyUpdateIsDeferred` fails on master: Expected: (follower_committed) <...",
+    "orig": 37198,
+    "orig_title": "[CDCSDK] Flaky test: RaftConsensusITest.CommitIndexOnlyUpdateIsDeferred is flaky",
+    "why": "Both report RaftConsensusITest.CommitIndexOnlyUpdateIsDeferred failing at raft_consensus-itest.cc:3167 with the identical assertion 'follower_committed < committed, actual: 3 vs 3', just on different build lanes."
+   },
+   {
+    "n": 37565,
+    "title": "Build 182622f1 on master: 1 lane(s) broken by an infrastructure error (cargo could not download from crates.io)",
+    "orig": 37449,
+    "orig_title": "Build b8eeaa76 on master: 2 lane(s) broken by an infrastructure error (cargo could not download from crates.io)",
+    "why": "Both report the same infrastructure failure: cargo-pgrx's install step failing to download from crates.io (curl HTTP2 framing / SSL errors), just on a different build and lane."
+   },
+   {
+    "n": 37562,
+    "title": "[YSQL] `PgLibPqTest.ConcurrentInsertAndDeleteOnTablesWithForeignKey` fails on master and release branches: Network...",
+    "orig": 36628,
+    "orig_title": "[YSQL] `PgLibPqTest.ConcurrentInsertAndDeleteOnTablesWithForeignKey` fails on master: Network error Execute of...",
+    "why": "Both report the same test failing with the identical FK violation error on 'INSERT INTO t2 VALUES (99, 100)'; B is just on a release branch and explicitly continues the earlier tracking."
+   },
+   {
+    "n": 37704,
+    "title": "[YBA] DR switchover and failover ignore the requested primary and target universe UUIDs; a swapped failover promotes the target",
+    "orig": 37339,
+    "orig_title": "[YBA] DR switchover and failover reverse replication when the request names the current primary as the new primary",
+    "why": "Both report that DR switchover/failover don't validate the requested primary/replica UUIDs because DrConfig.getActiveXClusterConfig returns the single xCluster config regardless of direction, so a request naming the current primary reverses roles; B just adds extra invalid-UUID cases of the same cause."
+   },
+   {
+    "n": 37802,
+    "title": "[DocDB] Catalog reads in a tablespace-local transaction promote it to a global transaction",
+    "orig": 35109,
+    "orig_title": "[DocDB] Region-local transactions are promoted to global by reads of catalog tables",
+    "why": "Both report catalog-table reads inside a local transaction triggering promotion to global, because catalog ops carry no tablespace OID and are treated as non-local. A explicitly says the tablespace logic should ignore catalog reads; B is the tablespace-local instance of that."
+   },
+   {
+    "n": 38139,
+    "title": "[CDCSDK] `CDCSDKYsqlTest.SerializableDmlSkipsEmptyTopLevelIntent` fails on master: Operation 'Wait for committed...",
+    "orig": 38121,
+    "orig_title": "[CDCSDK] Flaky test: CDCSDKYsqlTest.SerializableDmlSkipsEmptyTopLevelIntent is consistently failing",
+    "why": "Both report CDCSDKYsqlTest.SerializableDmlSkipsEmptyTopLevelIntent consistently failing on master at cdcsdk_ysql-test.cc:203 with the same 'Wait for committed transactions' timeout across asan, fastdebug and tsan."
+   },
+   {
+    "n": 38192,
+    "title": "Build 0b666ee7 on master: alma9-clang21-asan broken by an infrastructure error (cargo could not download from crates.io)",
+    "orig": 38134,
+    "orig_title": "Build 0a3328bd on master: alma9-clang21-asan broken by an infrastructure error (cargo could not download from crates.io)",
+    "why": "Both report the alma9-clang21-asan lane failing in install-pgrx because cargo could not download crates from crates.io. The curl error varies (SSL_read vs HTTP2 framing), but it is the same infrastructure problem."
+   },
+   {
+    "n": 38528,
+    "title": "[DocDB] CREATE UNIQUE INDEX fails with a false duplicate-key error when concurrent transactions DELETE a row and re-INSERT its value",
+    "orig": 30332,
+    "orig_title": null,
+    "why": "Both describe CREATE UNIQUE INDEX raising a false duplicate-key error when a single transaction deletes a row and re-inserts its value, which matches A's root cause: the duplicate check orders writes by HybridTime instead of intra-transaction write order."
+   },
+   {
+    "n": 38591,
+    "title": "[DocDB] `PgThinClientFollowerReadTest.LaggingFollowerHandsTheReadOver` fails on master: Operation 'the frozen...",
+    "orig": 38471,
+    "orig_title": "[DocDB] Flaky test: PgThinClientFollowerReadTest.LaggingFollowerHandsTheReadOver is consistently failing",
+    "why": "Both report PgThinClientFollowerReadTest.LaggingFollowerHandsTheReadOver timing out on 'the frozen follower to fall behind the staleness', introduced by the same commit 2e06e07760; only the build lane/timeout differ."
+   },
+   {
+    "n": 38728,
+    "title": "[YSQL] Flaky test: PgAutoAnalyzeTest.PerTableCooldown is failing",
+    "orig": 32790,
+    "orig_title": null,
+    "why": "Same test failing on asan with the identical 'Restart read required' error on CREATE TABLE AS; only line numbers and table index differ."
+   },
+   {
+    "n": 38789,
+    "title": "[YSQL] PgClientSession: in-flight Perform can pick up the read time set by a later Perform on the same session",
+    "orig": 35498,
+    "orig_title": "[YSQL][Concurrent DDL] An in-flight Perform can use and update a read point set by a later Perform on the same PgClientSession",
+    "why": "Both report that a plain-session Perform's batcher copies the shared read point into RPCs only after the session lock is released (deferred tablet lookup or transaction ready), so a later Perform that resets or switches the read point changes the earlier batch's read time; B adds the retry-batcher path and a different fix proposal, but it is the same underlying bug."
+   },
+   {
+    "n": 38853,
+    "title": "[YSQL] `bool/PgDdlSavepointMiniClusterTest.TestRollbackToSavepointAfterStaleVerificationTaskFails/1` fails on master",
+    "orig": 38279,
+    "orig_title": "[YSQL] `bool/PgDdlSavepointMiniClusterTest.TestRollbackToSavepointAfterStaleVerificationTaskFails/1` fails on release...",
+    "why": "Both report the same test timing out at 'Wait for the verification task of the first ALTER to end', traced to the same #37683 fix and its backport; only the branch differs."
+   },
+   {
+    "n": 38880,
+    "title": "[DocDB] `RemoteBootstrapITest.TestPreVoterPromotionWaitsForCatchupAndSurvivesWalGc` fails on release branches: Timed...",
+    "orig": 38802,
+    "orig_title": "[DocDB] `RemoteBootstrapITest.TestPreVoterPromotionWaitsForCatchupAndSurvivesWalGc` fails on release branches: Timed...",
+    "why": "Both report the same new test on 2025.2 timing out waiting for the tablet on TS-4 to reach TABLET_DATA_READY (missing tablet-meta), with the same suspected backport origin; only the lane differs."
+   },
+   {
+    "n": 38899,
+    "title": "[YSQL] Flaky test: org.yb.pgsql.TestPgMemoryGC#testWebserverMemoryGc is failing",
+    "orig": 34530,
+    "orig_title": "[YSQL] Flaky test: org.yb.pgsql.TestPgMemoryGC#testWebserverMemoryGc is flaky",
+    "why": "Both report TestPgMemoryGC#testWebserverMemoryGc failing with the identical assertion 'Freed bytes should be recycled when GC threshold is reached' at TestPgMemoryGC.java:85, only on different build types."
+   },
+   {
+    "n": 38912,
+    "title": "Build 90cf548b on 2026.1: arm-alma8-clang21-release failed in the PGO workload (sysbench crashed)",
+    "orig": 38469,
+    "orig_title": "Build c9945565 on 2026.1: arm-alma8-clang21-release failed in the PGO workload (sysbench crashed)",
+    "why": "Both report the same lane (arm-alma8-clang21-release) failing in the PGO workload with sysbench segfaulting during the oltp_read_write load after table-recreate retries, so B is the same workload break recurring on a later 2026.1 build."
+   },
+   {
+    "n": 39198,
+    "title": "[DocDB] PgThinClientFollowerReadTest.LaggingFollowerHandsTheReadOver is flaky",
+    "orig": 38471,
+    "orig_title": "[DocDB] Flaky test: PgThinClientFollowerReadTest.LaggingFollowerHandsTheReadOver is consistently failing",
+    "why": "Both report the same test, LaggingFollowerHandsTheReadOver, failing intermittently; B's causes (the leader moving onto the frozen tserver, or an early stale refusal) plausibly explain A's timeout waiting for the frozen follower to fall behind."
+   },
+   {
+    "n": 39206,
+    "title": "[xCluster] XClusterGuardedLeaseTest.SequenceBumpsBlockedWithoutLease times out on macOS",
+    "orig": 36844,
+    "orig_title": "[DocDB] `XClusterGuardedLeaseTest.SequenceBumpsBlockedWithoutLease` fails on master: Failed Expected to find...",
+    "why": "Both report XClusterGuardedLeaseTest.SequenceBumpsBlockedWithoutLease failing on macOS arm64 release at line 152 with 'canceling statement due to lock timeout' after ~10 minutes; B just adds root-cause detail."
+   },
+   {
+    "n": 39208,
+    "title": "[xCluster] XClusterGuardedLeaseConnMgrTest.ConnMgrWaitsForXClusterLease fails on macOS",
+    "orig": 36063,
+    "orig_title": "[DocDB] `XClusterGuardedLeaseConnMgrTest.ConnMgrWaitsForXClusterLease` fails on master: Network error Connect...",
+    "why": "Both report XClusterGuardedLeaseConnMgrTest.ConnMgrWaitsForXClusterLease failing only on macOS arm64 release with 'Connection refused' to the connection manager port. B simply explains the cause (Odyssey is not built on macOS), and the differing line numbers likely reflect code drift."
+   },
+   {
+    "n": 39240,
+    "title": "[YSQL][Index backfill] A failed online Index backfill leaves its table unable to take INSERT … ON CONFLICT, the tservers refuse the read until the statement times out, and this lasts until someone drops the index",
+    "orig": 35851,
+    "orig_title": "[YSQL] [Table Locks] A failed online unique-index build blocks inserts on that table indefinitely",
+    "why": "Both report that a failed online CREATE UNIQUE INDEX leaves an invalid-but-ready index, and INSERT … ON CONFLICT on that table is refused or hangs on the index read until the index is dropped."
+   },
+   {
+    "n": 39344,
+    "title": "Build fff144f5 on 2026.1: 2 lane(s) failed in the PGO workload (no cause recognised in its log)",
+    "orig": 39236,
+    "orig_title": "Build 29f8d86a on 2026.1: 2 lane(s) failed in the PGO workload (no cause recognised in its log)",
+    "why": "Both report the PGO profiling workload failing on the same two release lanes (alma8-clang21-release, arm-alma8-clang21-release) of 2026.1 with the identical 'At least one master or tserver process is down' error, just on consecutive builds."
+   },
+   {
+    "n": 39469,
+    "title": "[YSQL] Transaction priority bounds can end up lower > upper; code assuming lower <= upper misbehaves",
+    "orig": 34926,
+    "orig_title": "[YSQL] RESET of a transaction priority bound bypasses the lower <= upper check",
+    "why": "Both report that the priority-bound cross-check lives only in the GUC check hooks, so RESET/SET LOCAL restore can leave lower > upper, which trips the pggate DCHECK in debug builds and causes RandomUniformInt UB in release builds; B adds more symptoms (parallel workers, Connection Manager) of the same root cause and proposes the same fix."
+   },
+   {
+    "n": 39544,
+    "title": "[ConnMgr] Real GUC values lose precision on replay",
+    "orig": 36608,
+    "orig_title": "[YSQL][ConnMgr] Real-valued GUCs are rounded to 6 significant digits when a session moves to another backend",
+    "why": "Both report that Connection Manager stores real GUCs as %g text (6 significant digits) and replays the rounded value on other backends; B only proposes a different fix."
+   },
+   {
+    "n": 39628,
+    "title": "[DocDB] `CDCSDKYsqlTest.TestLagMetricWithExpiredTableAndCSStream` fails on master: Operation 'Timed out waiting for...",
+    "orig": 39616,
+    "orig_title": "[CDCSDK] Flaky test: CDCSDKYsqlTest.TestLagMetricWithExpiredTableAndCSStream is failing",
+    "why": "Both report CDCSDKYsqlTest.TestLagMetricWithExpiredTableAndCSStream failing on master at cdcsdk_ysql-test.cc:5150 with the identical 'Timed out waiting for lag to be = 0' timeout in release builds."
+   },
+   {
+    "n": 39640,
+    "title": "[DocDB] Flaky test: YbAdminSnapshotScheduleTest.SplitDisabledDuringRestore is failing",
+    "orig": 34599,
+    "orig_title": "[DocDB] Flaky test: YbAdminSnapshotScheduleTest.SplitDisabledDuringRestore is flaky",
+    "why": "Same test failing on asan with the identical VerifyData(&conn, prev_tablets_count) assertion failure; only the line number differs due to code drift."
+   }
+  ],
+  "wrong": []
+ },
+ "dev": {
+  "window": {
+   "from": "2026-04-01",
+   "to": "2026-09-30"
+  },
+  "issues": 2597,
+  "maintainer_duplicates": 19,
+  "prompt1": {
+   "links": 328,
+   "same": 127,
+   "labeled": 328,
+   "maintainer_right": 8,
+   "precision_judged": 0.387
+  },
+  "prompt2": {
+   "links": 196,
+   "same": 111,
+   "labeled": 196,
+   "maintainer_right": 7,
+   "precision_judged": 0.566
+  },
+  "prompt2_second_check": {
+   "links": 84,
+   "same": 71,
+   "labeled": 84,
+   "maintainer_right": 5,
+   "precision_judged": 0.845
+  }
+ },
+ "parity": {
+  "n": 40,
+  "top1_same": 10,
+  "avg_overlap5": 1.82
+ },
+ "gap": {
+  "shortfalls": 87,
+  "kb_pages": 82,
+  "verified": 50,
+  "improved": 31,
+  "unchanged": 15,
+  "worse": 4,
+  "not_rerun": 37,
+  "not_rerun_reason": "Meko Free datapack limit on saved test prompts"
+ },
+ "learnings": {
+  "decisions_total": 382,
+  "promoted_cloud": 92
+ },
+ "ledger_prereg": {
+  "start": "2026-12-07T18:00:00Z"
+ },
+ "v2_measured_at": "2026-12-06T20:39:56.633Z",
+ "v2_commit": "49704a8"
 }

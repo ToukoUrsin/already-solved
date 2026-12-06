@@ -1,0 +1,519 @@
+{
+ "measured_at": "2026-12-04T06:43:51.283Z",
+ "commit": "8709acb",
+ "threshold": 0.9,
+ "repo": "https://github.com/ToukoUrsin/already-solved",
+ "snapshot": "2026-12-03T21:36:49Z",
+ "corpus_start": "2025-04-01",
+ "query_start": "2025-06-30T00:00:00.000Z",
+ "corpus_size": 8957,
+ "total_issues": 30674,
+ "total_pairs": 461,
+ "excluded_original_before_corpus": 12,
+ "n_repeats": 56,
+ "n_new": 64,
+ "systems": {
+  "meko": {
+   "n_repeats": 56,
+   "n_new": 64,
+   "caught": 0.5,
+   "caught_n": 28,
+   "caught_ci95": [
+    0.37331520958682995,
+    0.62668479041317
+   ],
+   "wrong_link": 0.05357142857142857,
+   "wrong_link_n": 3,
+   "false_alarm": 0.171875,
+   "false_alarm_n": 11,
+   "false_alarm_ci95": [
+    0.09877641267316228,
+    0.2821344149016591
+   ],
+   "hit1": 0.5535714285714286,
+   "hit1_n": 31,
+   "hit1_ci95": [
+    0.4241298613178389,
+    0.676134837487006
+   ],
+   "recall5": 0.7321428571428571,
+   "by_author": {
+    "human": {
+     "n_repeats": 34,
+     "n_new": 55,
+     "hit1": 18,
+     "recall5": 24,
+     "caught": 15,
+     "false_alarm": 10
+    },
+    "bot": {
+     "n_repeats": 22,
+     "n_new": 9,
+     "hit1": 13,
+     "recall5": 17,
+     "caught": 13,
+     "false_alarm": 1
+    }
+   },
+   "avg_tokens": 1369,
+   "median_retrieve_ms": 2239
+  },
+  "bm25": {
+   "n_repeats": 56,
+   "n_new": 64,
+   "caught": 0.44642857142857145,
+   "caught_n": 25,
+   "caught_ci95": [
+    0.3238651625129941,
+    0.5758701386821612
+   ],
+   "wrong_link": 0.07142857142857142,
+   "wrong_link_n": 4,
+   "false_alarm": 0.109375,
+   "false_alarm_n": 7,
+   "false_alarm_ci95": [
+    0.054000447526830544,
+    0.20898863291938535
+   ],
+   "hit1": 0.32142857142857145,
+   "hit1_n": 18,
+   "hit1_ci95": [
+    0.21400827887722296,
+    0.4517760584399611
+   ],
+   "recall5": 0.625,
+   "by_author": {
+    "human": {
+     "n_repeats": 34,
+     "n_new": 55,
+     "hit1": 12,
+     "recall5": 21,
+     "caught": 14,
+     "false_alarm": 7
+    },
+    "bot": {
+     "n_repeats": 22,
+     "n_new": 9,
+     "hit1": 6,
+     "recall5": 14,
+     "caught": 11,
+     "false_alarm": 0
+    }
+   },
+   "avg_tokens": 1388,
+   "median_retrieve_ms": 18
+  },
+  "github": {
+   "n_repeats": 56,
+   "n_new": 64,
+   "caught": 0.2857142857142857,
+   "caught_n": 16,
+   "caught_ci95": [
+    0.18418621391703333,
+    0.4147549908635875
+   ],
+   "wrong_link": 0.07142857142857142,
+   "wrong_link_n": 4,
+   "false_alarm": 0.015625,
+   "false_alarm_n": 1,
+   "false_alarm_ci95": [
+    0.002763470750401405,
+    0.08334298900290629
+   ],
+   "hit1": 0.25,
+   "hit1_n": 14,
+   "hit1_ci95": [
+    0.1551691522297384,
+    0.37692892001431927
+   ],
+   "recall5": 0.32142857142857145,
+   "by_author": {
+    "human": {
+     "n_repeats": 34,
+     "n_new": 55,
+     "hit1": 7,
+     "recall5": 11,
+     "caught": 9,
+     "false_alarm": 1
+    },
+    "bot": {
+     "n_repeats": 22,
+     "n_new": 9,
+     "hit1": 7,
+     "recall5": 7,
+     "caught": 7,
+     "false_alarm": 0
+    }
+   },
+   "avg_tokens": 698,
+   "median_retrieve_ms": 3606
+  }
+ },
+ "sweep": {
+  "meko": [
+   {
+    "t": 0.5,
+    "caught": 0.5892857142857143,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.3125
+   },
+   {
+    "t": 0.6,
+    "caught": 0.5892857142857143,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.3125
+   },
+   {
+    "t": 0.7,
+    "caught": 0.5892857142857143,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.3125
+   },
+   {
+    "t": 0.75,
+    "caught": 0.5892857142857143,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.3125
+   },
+   {
+    "t": 0.8,
+    "caught": 0.5535714285714286,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.296875
+   },
+   {
+    "t": 0.85,
+    "caught": 0.5535714285714286,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.234375
+   },
+   {
+    "t": 0.9,
+    "caught": 0.5,
+    "wrong": 0.05357142857142857,
+    "false_alarm": 0.171875
+   },
+   {
+    "t": 0.95,
+    "caught": 0.48214285714285715,
+    "wrong": 0.03571428571428571,
+    "false_alarm": 0.140625
+   },
+   {
+    "t": 1,
+    "caught": 0.25,
+    "wrong": 0,
+    "false_alarm": 0.03125
+   }
+  ],
+  "bm25": [
+   {
+    "t": 0.5,
+    "caught": 0.4642857142857143,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.21875
+   },
+   {
+    "t": 0.6,
+    "caught": 0.4642857142857143,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.21875
+   },
+   {
+    "t": 0.7,
+    "caught": 0.4642857142857143,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.21875
+   },
+   {
+    "t": 0.75,
+    "caught": 0.4642857142857143,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.21875
+   },
+   {
+    "t": 0.8,
+    "caught": 0.4642857142857143,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.21875
+   },
+   {
+    "t": 0.85,
+    "caught": 0.4642857142857143,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.1875
+   },
+   {
+    "t": 0.9,
+    "caught": 0.44642857142857145,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.109375
+   },
+   {
+    "t": 0.95,
+    "caught": 0.44642857142857145,
+    "wrong": 0.05357142857142857,
+    "false_alarm": 0.109375
+   },
+   {
+    "t": 1,
+    "caught": 0.19642857142857142,
+    "wrong": 0,
+    "false_alarm": 0
+   }
+  ],
+  "github": [
+   {
+    "t": 0.5,
+    "caught": 0.30357142857142855,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.09375
+   },
+   {
+    "t": 0.6,
+    "caught": 0.30357142857142855,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.09375
+   },
+   {
+    "t": 0.7,
+    "caught": 0.30357142857142855,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.09375
+   },
+   {
+    "t": 0.75,
+    "caught": 0.30357142857142855,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.09375
+   },
+   {
+    "t": 0.8,
+    "caught": 0.30357142857142855,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.0625
+   },
+   {
+    "t": 0.85,
+    "caught": 0.30357142857142855,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.046875
+   },
+   {
+    "t": 0.9,
+    "caught": 0.2857142857142857,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.015625
+   },
+   {
+    "t": 0.95,
+    "caught": 0.2857142857142857,
+    "wrong": 0.07142857142857142,
+    "false_alarm": 0.015625
+   },
+   {
+    "t": 1,
+    "caught": 0.16071428571428573,
+    "wrong": 0,
+    "false_alarm": 0.015625
+   }
+  ]
+ },
+ "ground_truth": "strict: human-decided duplicates only",
+ "dropped_repeats": {
+  "original filed later or missing": 1,
+  "not closed by a human": 9,
+  "no human statement": 2
+ },
+ "total_pairs_strict": 382,
+ "method": "Test split of 56 repeats that a human maintainer closed as duplicates (bot suggestions, questions and hedged guesses do not count) and 64 randomly sampled issues nobody marked as a repeat, all filed between 2025-06-30 and 2026-12-03. Each report is searched only against the 8957 issues in memory that were filed before it (corpus from 2025-04-01). A link counts as right if it points to the original or to an earlier report of the same problem. The recall agent and its threshold (0.9, chosen on a separate dev split) are identical for all three systems; only the search differs.",
+ "maintainer_hours": {
+  "n": 54,
+  "median": 34.8,
+  "p25": 0.6,
+  "p75": 200.1,
+  "what": "hours from filing to the maintainer marking the report as a duplicate (comment, duplicate event or close as duplicate)"
+ },
+ "desk_seconds": {
+  "n": 6,
+  "median": 7.6,
+  "max": 10.3,
+  "what": "seconds for one full desk run (Meko search, ledger, recall agent, Meko log), recorded examples"
+ },
+ "desk_steps": 5,
+ "repeat": {
+  "n": 34,
+  "cold": {
+   "correct": 15,
+   "wrong": 3,
+   "escalated": 16,
+   "median_tokens": 1407,
+   "median_read": 5,
+   "median_seconds": 7.9,
+   "fast": 2
+  },
+  "warm": {
+   "correct": 28,
+   "wrong": 3,
+   "escalated": 3,
+   "median_tokens": 716,
+   "median_read": 1,
+   "median_seconds": 8.9,
+   "fast": 25
+  },
+  "what": "Each case is a human-written test-split report a maintainer closed as a duplicate. The desk checks a paraphrase of it (synthetic: same problem, other words; the real report is hidden) before and after the curator stores that real maintainer decision in Meko.",
+  "examples": [
+   {
+    "n": 28563,
+    "orig": 28532,
+    "title": "[YSQL] Concurrent DROP TABLE and materialized view refresh fails",
+    "cold_ticket": "75",
+    "warm_ticket": "76"
+   },
+   {
+    "n": 28930,
+    "orig": 28877,
+    "title": "[YSQL] Pg-anonymizer SECURITY LABEL statements fail with transaction conflict",
+    "cold_ticket": "81",
+    "warm_ticket": "82"
+   },
+   {
+    "n": 30036,
+    "orig": 29960,
+    "title": "[DocDB] Restore missing values when restoring backups",
+    "cold_ticket": "87",
+    "warm_ticket": "88"
+   }
+  ]
+ },
+ "learning": {
+  "at": "2026-12-04T00:40:00.706Z",
+  "n": 11,
+  "to_high": 6,
+  "improved": 8,
+  "top_is_confirmed_link": 8,
+  "avg_before": 0.716,
+  "avg_after": 0.761,
+  "runs": [
+   {
+    "report": 40123,
+    "original": 38029,
+    "title": "[YSQL] array_agg(DISTINCT ... ORDER BY ... USING ...) over a record crashes the backend (fixed upstream in PostgreSQL 15",
+    "before": "mid",
+    "before_score": 0.6691,
+    "after": "high",
+    "after_score": 0.7909
+   },
+   {
+    "report": 38659,
+    "original": 37987,
+    "title": "[YSQL] UniqueViolation despite ON CONFLICT DO NOTHING and \"Multiple used_read_time are not expected\" right after automat",
+    "before": "mid",
+    "before_score": 0.7131,
+    "after": "high",
+    "after_score": 0.7972
+   },
+   {
+    "report": 38217,
+    "original": 37381,
+    "title": "[CDCSDK] gRPC before image stream gets stuck on a DELETE inside a transactional DDL block with \"Failed to get the before",
+    "before": "mid",
+    "before_score": 0.6953,
+    "after": "mid",
+    "after_score": 0.7145
+   },
+   {
+    "report": 36853,
+    "original": 34091,
+    "title": "[YSQL][Parallel Query] Complex Query with multiple UNIONS slower with Parallel Query (2seconds -> 10seconds)",
+    "before": "mid",
+    "before_score": 0.7404,
+    "after": "mid",
+    "after_score": 0.7405
+   },
+   {
+    "report": 36188,
+    "original": 35620,
+    "title": "[DocDB] An idle vector index makes tablet bootstrap replay all retained WAL",
+    "before": "mid",
+    "before_score": 0.7366,
+    "after": "high",
+    "after_score": 0.7579
+   },
+   {
+    "report": 33468,
+    "original": 33458,
+    "title": "[DocDB] tserver: heap corruption — values read back differ from values written, across 7 unrelated subsystems (2025.2.5.",
+    "before": "mid",
+    "before_score": 0.7458,
+    "after": "high",
+    "after_score": 0.8065
+   },
+   {
+    "report": 33127,
+    "original": 31027,
+    "title": "[DocDB] Consistent Unexpected end of key when decoding document key error while creating vector indexes in CDC tests",
+    "before": "mid",
+    "before_score": 0.7021,
+    "after": "high",
+    "after_score": 0.7569
+   },
+   {
+    "report": 30168,
+    "original": 30077,
+    "title": "[YSQL] Fix PgCboDependentFlagsTest - TestCboDependentFlags on 2025.2.1",
+    "before": "mid",
+    "before_score": 0.685,
+    "after": "high",
+    "after_score": 0.8027
+   },
+   {
+    "report": 30036,
+    "original": 29960,
+    "title": "[DocDB] Fix missing values restore code removed in older commit",
+    "before": "mid",
+    "before_score": 0.7216,
+    "after": "mid",
+    "after_score": 0.7216
+   },
+   {
+    "report": 29953,
+    "original": 29869,
+    "title": "[YSQL] DDL failed with ERROR: Predecessor request for <> was not applied",
+    "before": "mid",
+    "before_score": 0.7395,
+    "after": "mid",
+    "after_score": 0.7394
+   },
+   {
+    "report": 28930,
+    "original": 28877,
+    "title": "[YSQL] Pg-anonymizer queries failing with error - \"Operation failed. conflict with concurrently committed data\"",
+    "before": "mid",
+    "before_score": 0.7298,
+    "after": "mid",
+    "after_score": 0.7452
+   }
+  ]
+ },
+ "bot": {
+  "repeat": {
+   "n": 56,
+   "commented": 19,
+   "named_right": 7,
+   "first_right": 2
+  },
+  "new": {
+   "n": 64,
+   "commented": 1,
+   "named_any": 1
+  },
+  "desk_on_bot_subset": {
+   "n": 19,
+   "first_right": 11,
+   "top5_right": 14,
+   "linked_right": 11
+  }
+ },
+ "truth_html": "<h3>What is real, what is not</h3><p><b>Real:</b> every issue, title, date, status and fix PR comes from the public GitHub tracker of yugabyte/yugabyte-db (30,674 issues, snapshot 2026-12-03). Ground truth is the 382 duplicate decisions human maintainers made (a human closed the report and stated \"duplicate of #N\"; bot suggestions, questions and hedges are left out, which removed 12 looser pairs). Meko memory holds the 8,957 issues filed since 2025-04-01; repeats of older issues (12) are left out of the test.</p><p><b>Not real:</b> nobody at Yugabyte uses this desk. \"Confirm link as maintainer\" is you playing the maintainer; confirmed links do go into the live Meko memory.</p><p><b>Limits:</b> issue text is as it reads today (authors can edit it later). Maintainers do not mark every repeat, so some \"wrong links\" on new issues may be real repeats. Live checks run on the Meko free tier, so they are capped; recorded examples replay saved runs.</p>"
+}
