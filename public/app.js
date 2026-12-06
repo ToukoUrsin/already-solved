@@ -217,7 +217,7 @@ async function post(url, data) {
 }
 function loading(label) {
   const s = NUM?.desk_seconds;
-  const t = s && num(s.median) ? ' Recorded runs took a median of ' + s.median + ' s' + (num(s.max) ? ', at most ' + s.max + ' s' : '') + '.' : '';
+  const t = s && num(s.median) ? ' Without intake, recorded runs took a median of ' + s.median + ' s' + (num(s.max) ? ', at most ' + s.max + ' s' : '') + '.' : '';
   $('#out').innerHTML = '<article class="tag loading"><div class="band"><span>' + esc(label) + '</span><span class="pulse"></span></div><div class="tag-body"><p class="idle-copy">Searching team memory in Meko, then the recall agent reads the candidates.' + t + '</p>' + pathHtml(null) + '</div></article>';
 }
 const toOut = () => $('#out').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
@@ -276,7 +276,8 @@ function scoreboard(B, C) {
   const m = B.systems.meko_l, mh = B.maintainer_hours;
   const parts = [];
   if (num(m.precision_judged)) parts.push('<b class="num">' + pct(m.precision_judged) + '</b> of the desk\'s repeat calls were right (maintainer-confirmed or judged the same problem by a separate model that saw only the two reports)');
-  if (mh && num(mh.median)) parts.push('maintainers took a median of <b class="num">' + hrs(mh.median) + '</b> to mark the duplicates it caught at filing');
+  if (num(m.lead_hours_median)) parts.push('it called the duplicates it caught at filing, a median of <b class="num">' + hrs(m.lead_hours_median) + '</b> before a maintainer marked them' + (mh && num(mh.median) ? ' (all ' + mh.n + ' duplicates: a median of ' + hrs(mh.median) + ' to mark)' : ''));
+  else if (mh && num(mh.median)) parts.push('maintainers took a median of <b class="num">' + hrs(mh.median) + '</b> to mark all ' + mh.n + ' duplicates');
   if (C && num(C.right)) parts.push('this run used Meko OSS for all ' + int(B.issues) + ' issues; the live desk on this page (Meko Cloud) repeated it on the ' + C.n + ' maintainer duplicates: <b class="num">' + C.right + '</b> caught, <b class="num">' + C.wrong + '</b> wrong, keyword search <span class="num">' + C.bm25_right + '</span>');
   $('#scoreFoot').innerHTML = parts.length ? parts.join('; ') + '.' : '';
   $('#scoreFoot').hidden = !parts.length;
