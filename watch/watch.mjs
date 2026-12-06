@@ -12,7 +12,7 @@ const { buildCandidates } = await import('../lib/recall.mjs');
 const { verify } = await import('../lib/verify.mjs');
 const { BM25 } = await import('../lib/bm25.mjs');
 const zlib = await import('node:zlib');
-const START = process.env.WATCH_START || '2026-12-06T20:00:00Z';   // pre-registered in PREREG.md (override only for dry runs)
+const START = process.env.WATCH_START || '2026-12-07T18:00:00Z';   // pre-registered in PREREG.md (override only for dry runs)
 const SNAP_MAX = '2026-12-03T21:36:49Z'; // last issue in the base memory
 const THRESHOLD = 0.9, K = 5, MAX_PER_RUN = +(process.env.MAX_PER_RUN || 80);
 const L = 'ledger/';
