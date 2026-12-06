@@ -37,8 +37,9 @@ function verdictLine(r) {
     case 'offtopic': return ['This does not read like a YugabyteDB report, so nothing was linked.', ''];
     default:
       if (r.proposed && r.disputed) return ['No auto-link. A maintainer rejected ' + link(r.disputed) + ' for this or a similar report' + (r.disputed !== r.proposed.n ? ' (the recall agent picked ' + link(r.proposed.n) + ', which maintainers had closed as a duplicate of it)' : conf ? ', although the recall agent rated it ' + conf : '') + '.', 'A maintainer should decide: confirm it, reject it again, or enter the right issue.'];
+      if (r.possible) return ['Closest earlier report: ' + link(r.possible) + '. The second check read both in full and found it related, not the same problem.', 'Send it to a maintainer; mention ' + link(r.possible) + ' as related.'];
       if (r.proposed) return ['No confident match. Closest: ' + link(r.proposed.n) + (conf ? ' at confidence ' + conf : '') + (num(r.threshold) ? '; the desk links at ' + r.threshold : '') + '.', 'A maintainer should decide: confirm it, reject it, or enter the right issue.'];
-      return [r.candidates?.length ? 'No earlier issue has the same symptom.' : 'Nothing like it in team memory.', 'Send it to a maintainer. If they know the original, a proposal here records it.'];
+      return [r.candidates?.length ? 'No earlier issue filed since April 2025 has the same symptom.' : 'Nothing like it in team memory (issues filed since April 2025).', 'Send it to a maintainer. If they know the original, a proposal here records it.'];
   }
 }
 
@@ -441,4 +442,11 @@ fetch('/api/learning').then(r => r.ok ? r.json() : Promise.reject()).then(L => {
   const q = L.quality || {}; if (!q.searches) return;
   const todo = (L.todo || []).find(t => t.id === 'add_context');
   $('#mekolive').innerHTML = '<h3>Meko Self-learning, read live</h3><p>Of the last <span class="num">' + q.searches + '</span> searches on this datapack' + (L.window?.from ? ' (' + day(L.window.from) + ' to today)' : '') + ', <span class="num">' + q.high + '</span> found a strong match: context quality <span class="num">' + q.pct + '%</span>.' + (todo ? ' Meko\'s to-do list: ' + esc(String(todo.title).toLowerCase()) + '. A maintainer decision promoted by the curator is the context that fixes them.' : '') + ' <span class="hint">From selflearning_status, cached briefly.</span></p>';
+}).catch(() => {});
+
+/* ---------- team memory, kept current ---------- */
+fetch('/api/memory').then(r => r.ok ? r.json() : null).then(m => {
+  if (!m) return;
+  const base = 'Team memory: 8,957 issues filed 1 Apr 2025 to 3 Dec 2026';
+  $('#memLine').textContent = m.since_snapshot ? base + ', plus ' + m.since_snapshot.toLocaleString('en') + ' filed since, added as they arrive (newest #' + m.newest + ', checked ' + day(m.at) + ').' : base + '.';
 }).catch(() => {});

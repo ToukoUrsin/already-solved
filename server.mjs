@@ -38,7 +38,10 @@ http.createServer(async (req, res) => {
         return send(res, 200, { ...ex.result, ticket: ex.ticket ?? null, cached: true, example: true });
       }
       const ref = String(b.ref || '').trim();
-      const num = ref.match(/^#?(\d{1,6})$/) || ref.match(/github\.com\/yugabyte\/yugabyte-db\/issues\/(\d+)/);
+      const gh = ref.match(/github\.com\/([^/\s]+)\/([^/\s#?]+)\/(?:issues|pull)\/(\d+)/i);
+      if (gh && (gh[1].toLowerCase() + '/' + gh[2].toLowerCase()) !== 'yugabyte/yugabyte-db') return send(res, 400, { error: 'That link is to ' + gh[1] + '/' + gh[2] + '. This desk only knows the yugabyte/yugabyte-db tracker.' });
+      // #123, 123, issue 123, issue #123, GH-123, yugabyte/yugabyte-db#123, issue links (any suffix), pull request links
+      const num = gh ? [null, gh[3]] : ref.replace(/^(yugabyte\/)?yugabyte-db\s*/i, '').match(/^(?:issues?|gh|no\.?|number)?\s*[-#:]?\s*#?\s*(\d{1,6})\.?$/i);
       if (num) { input = { ...(await fetchIssue(+num[1])), source: 'github' }; if (input.filed < '2025-04-01') return send(res, 400, { error: '#' + input.n + ' was filed on ' + input.filed.slice(0, 10) + ', before team memory starts (issues filed since 2025-04-01), so there is nothing earlier to compare it with. Try a newer issue.' }); }
       else if (ref) return send(res, 400, { error: 'That is not a yugabyte-db issue number or link. Paste the title and description below instead.' });
       else {
@@ -63,6 +66,7 @@ http.createServer(async (req, res) => {
     }
     const tm = u.pathname.match(/^\/api\/ticket\/(\d+)$/);
     if (tm) return send(res, 200, await getTicket(+tm[1]));
+    if (u.pathname === '/api/memory') { const { syncState, syncSoon } = await import('./lib/sync.mjs'); syncSoon(); return send(res, 200, (await syncState()) || {}); }
     if (u.pathname === '/api/activity') {
       const t = await q("select id, created_at, case when issue_number is not null then title end as title, issue_number, verdict, match_number, review, reviewed_at from tickets where source not like 'example%' and source not like 'experiment%' order by id desc limit 12");
       const c = await q("select count(*) filter (where review='confirmed')::int confirmed, count(*)::int tickets from tickets where source not like 'example%' and source not like 'experiment%'");
