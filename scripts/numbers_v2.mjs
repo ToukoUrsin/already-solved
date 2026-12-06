@@ -32,6 +32,15 @@ if (has('results/gap/verify.json')) { const v = J('results/gap/verify.json').res
   const o = k => v.filter(r => r.r?.outcome === k).length;
   N.gap = { shortfalls: sf.items.length, kb_pages: Object.keys(J('lib/docs.json')).length, verified: o('improved') + o('no_change') + o('worse'), improved: o('improved'), unchanged: o('no_change'), worse: o('worse'), not_rerun: v.filter(r => !r.r?.outcome).length, not_rerun_reason: 'Meko Free datapack limit on saved test prompts' }; }
 N.learnings = { ...(N.learnings || {}), decisions_total: J('lib/learnings.all.json').length, promoted_cloud: has('results/learnings-cloud-promote.json') ? (J('results/learnings-cloud-promote.json').result?.inserted_ids || []).length : null };
+// the live desk itself on Meko Cloud, on every maintainer duplicate of the test window (scripts/cloud_test.mjs)
+if (has('results/cloud-test.jsonl')) {
+  const cr = fs.readFileSync('results/cloud-test.jsonl', 'utf8').trim().split('\n').map(l => JSON.parse(l));
+  const bm = new Map(fs.readFileSync(B + 'bm25_l.jsonl', 'utf8').trim().split('\n').map(l => JSON.parse(l)).filter(r => r.positive).map(r => [r.n, r]));
+  const c = k => cr.filter(r => r.call === k).length; const tk = cr.map(r => r.tokens).sort((a, b) => a - b);
+  N.cloud = { n: cr.length, right: c('right'), wrong: c('wrong'), possible_right: c('possible_right'), possible_wrong: c('possible_wrong'), missed: c('missed'), retrieved_top5: cr.filter(r => r.retrieved_top5).length,
+    tokens_median: tk[Math.floor(tk.length / 2)], bm25_right: cr.filter(r => bm.get(r.n)?.correct).length,
+    only_cloud: cr.filter(r => r.call === 'right' && !bm.get(r.n)?.correct).map(r => r.n), only_bm25: cr.filter(r => r.call !== 'right' && bm.get(r.n)?.correct).map(r => r.n) };
+}
 // prediction ledger (pre-registered, PREREG.md)
 if (has('ledger/score.json')) N.ledger = J('ledger/score.json');
 N.ledger_prereg = { start: (fs.readFileSync('PREREG.md', 'utf8').match(/on or after \*\*([0-9TZ:-]+)\*\*/) || [])[1] || null };

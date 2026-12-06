@@ -40,7 +40,7 @@
 
   <div class="score" id="score" hidden>
     <h2 class="score-h" id="scoreTitle"></h2>
-    <table class="board" id="board"></table>
+    <div class="tablewrap"><table class="board" id="board"></table></div>
     <p class="score-foot" id="scoreFoot"></p>
   </div>
 
@@ -61,8 +61,8 @@
       <ol class="learnings" id="learnList"></ol>
     </div>
     <div>
-      <h2 class="h2s">Private proposals</h2>
-      <p class="sub">Reviews by visitors to this desk. The recall agent sees them as notes, never as maintainer decisions, and they are not promoted to institutional memory.</p>
+      <h2 class="h2s">Visitor reviews in memory</h2>
+      <p class="sub">Reviews by visitors to this desk, written to Meko memory and undoable. The recall agent reads them as notes on similar reports; they never overrule a maintainer and are not promoted as Learnings.</p>
       <ul class="activity" id="activity"><li class="hint">Loading…</li></ul>
     </div>
   </div>
@@ -104,7 +104,7 @@
     <div><h3>Archive (offline job)</h3><p>Wrote every issue filed since <span data-k="corpus_start">the corpus start</span> into Meko memory as it read when filed, the YugabyteDB troubleshooting docs into the Meko knowledge base, and status and duplicate decisions into the AMP Postgres ledger.</p><p class="tool">memory_add · knowledgebase_upload_document · AMP Postgres</p></div>
     <div><h3>Intake (code)</h3><p>Opens a Meko conversation per report, searches team memory, the docs and Learnings, and drops anything filed or decided after the report.</p><p class="tool">conversation_create · memory_search · knowledgebase_search (live) · context_search (OSS test and ledger)</p></div>
     <div><h3>Recall agent + second check (LLM)</h3><p>Reads the top five candidates, with any maintainer Learning attached, and proposes one only when it is the same problem at confidence <span data-k="threshold">the threshold</span> or more. A second check then reads both full reports side by side; the link stands only if it agrees. A fixed issue that shows up again on a newer build is flagged as a regression.</p><p class="tool">LLM · AMP Postgres ledger</p></div>
-    <div><h3>Curator</h3><p>Promotes real maintainers' duplicate decisions, dated when they were made, to Meko collective memory as Learnings. Visitor reviews stay private proposals. Reasoning and token use are logged on the ticket's Meko conversation.</p><p class="tool">memory_add · memory_delete_by_id · conversation_add_message · track_token_usage</p></div>
+    <div><h3>Curator</h3><p>Promotes real maintainers' duplicate decisions, dated when they were made, to Meko collective memory as Learnings. Visitor reviews are stored as notes, never promoted. Reasoning and token use are logged on the ticket's Meko conversation.</p><p class="tool">memory_add · memory_delete_by_id · conversation_add_message · track_token_usage</p></div>
   </div>
   <div class="learn" id="botcmp"></div>
   <div class="learn" id="mekolive"></div>

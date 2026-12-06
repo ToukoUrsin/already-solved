@@ -423,209 +423,6 @@
   }
  },
  {
-  "id": "ex39753",
-  "result": {
-   "verdict": "new",
-   "answer": "New problem: escalate to a maintainer (closest earlier report #29383 is related, not the same).",
-   "match": null,
-   "via": null,
-   "proposed": null,
-   "disputed": null,
-   "confidence": 0.96,
-   "why": "The earlier issue is an ORDER BY misordering caused by a custom comparator, while the new issue is a failed equality lookup with a user-defined operator and no custom comparator, so the trigger and failure differ.",
-   "threshold": 0.9,
-   "asOf": "2026-11-30T15:55:58Z",
-   "fast": false,
-   "learning": [],
-   "learnings_seen": 0,
-   "tokens": 1561,
-   "query": {
-    "n": 39753,
-    "title": "[YSQL] Index with a user-defined lsm operator class returns wrong results",
-    "url": "https://github.com/yugabyte/yugabyte-db/issues/39753",
-    "filed": "2026-11-30T15:55:58Z"
-   },
-   "band": null,
-   "kb": [
-    {
-     "title": "yb_index_check() function [YSQL]",
-     "section": "Reporting issues",
-     "text": "When  is  (the default), the first inconsistency raises an error with SQLSTATE  () and the check stops. A consistent index returns zero rows.\n\nWhen  is greater than , each inconsistency is returned as a result row and written to the server log at  level (still",
-     "url": "https://docs.yugabyte.com/stable/api/ysql/exprs/func_yb_index_check/",
-     "score": 0.7547072931744566
-    }
-   ],
-   "hit": null,
-   "candidates": [
-    {
-     "n": 29383,
-     "filed": "2025-11-17T17:57:31.000Z",
-     "text": "[YSQL] Wrong results from Index Scan using user-defined opclass — ",
-     "score": 0.7700529176932869,
-     "memory_id": "6629babd-aee6-467f-aa62-1b49bf111985",
-     "learnings": [],
-     "title": "[YSQL] Wrong results from Index Scan using user-defined opclass",
-     "url": "https://github.com/yugabyte/yugabyte-db/issues/29383",
-     "closed": null,
-     "status": "open",
-     "fix": null,
-     "labels": [
-      "kind/bug",
-      "area/ysql",
-      "priority/medium"
-     ],
-     "dup_of": null
-    },
-    {
-     "n": 36200,
-     "filed": "2026-10-29T06:10:08.000Z",
-     "text": "[YSQL] Index key encoding ignores the opclass input type and uses the column type causes false uniqueness; FK and lookup mismatches — Version - 2.31.0.0-b612 Repro: ``` CREATE TABLE op (k int PRIMARY KEY, s text); CREATE UNIQUE INDEX op_s ON op (s bpchar_ops); INSERT INTO op VALUES (1, 'a'); INSERT INTO op VALUES (2, 'a '); -- bpchar_ops: 'a' = 'a ' SELECT count(*) FROM op; ``` - **Expected (PG):*",
-     "score": 0.6441113917474987,
-     "memory_id": "4f3c5c3f-22d7-40ee-858d-9103ff7a9c25",
-     "learnings": [],
-     "title": "[YSQL] Index key encoding ignores the opclass input type and uses the column type causes false uniqueness; FK and lookup mismatches",
-     "url": "https://github.com/yugabyte/yugabyte-db/issues/36200",
-     "closed": "2026-11-19T22:48:48.000Z",
-     "status": "fixed",
-     "fix": null,
-     "labels": [
-      "kind/bug",
-      "area/ysql",
-      "priority/high"
-     ],
-     "dup_of": null
-    },
-    {
-     "n": 38276,
-     "filed": "2026-11-17T22:50:27.000Z",
-     "text": "[YSQL] Fix existing lsm indexes that use another type's operator class during major upgrade and restore — Existing lsm indexes whose operator class belongs to another type, such as `bpchar_ops` on a text column or `oid_ops` on an int4 column, give wrong results (#36200). #38126 rejects new ones, but YSQL major upgrade and backup restore still recreate existing ones unchanged ([indexcmds.c at f761b",
-     "score": 0.6399149214814269,
-     "memory_id": "0704072a-9fbd-41ff-9aa7-63471f5a0f64",
-     "learnings": [],
-     "title": "[YSQL] Fix existing lsm indexes that use another type's operator class during major upgrade and restore",
-     "url": "https://github.com/yugabyte/yugabyte-db/issues/38276",
-     "closed": null,
-     "status": "open",
-     "fix": null,
-     "labels": [
-      "kind/bug",
-      "area/ysql",
-      "priority/medium",
-      "status/awaiting-triage",
-      "correctness"
-     ],
-     "dup_of": null
-    },
-    {
-     "n": 30065,
-     "filed": "2026-01-22T01:54:22.000Z",
-     "text": "[YSQL] xid8 type has no default operator class for access method \"lsm\" — I am creating a this table: ```sql CREATE TABLE events ( \"offset\" BIGSERIAL, uuid VARCHAR(36) NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, payload BYTEA DEFAULT NULL, metadata JSON DEFAULT NULL, transaction_id xid8 NOT NULL, PRIMARY KEY (transaction_id, \"offset\") ); ``` Runing this DDL produces the follo",
-     "score": 0.6085398239042946,
-     "memory_id": "916297e0-6f8a-439f-839d-8fe5704667c2",
-     "learnings": [],
-     "title": "[YSQL] xid8 type has no default operator class for access method \"lsm\"",
-     "url": "https://github.com/yugabyte/yugabyte-db/issues/30065",
-     "closed": null,
-     "status": "open",
-     "fix": null,
-     "labels": [
-      "kind/bug",
-      "area/ysql",
-      "priority/medium",
-      "status/awaiting-triage"
-     ],
-     "dup_of": null
-    },
-    {
-     "n": 27224,
-     "filed": "2025-05-16T13:24:08.000Z",
-     "text": "[YSQL] Fix flaky test VectorLSMTest.MultipleChunks/kUsearch — Analyze trends: https://detective.dev.yugabyte.com/stability/test?analyze_trends=true&branch=master&class=VectorLSMTest&name=MultipleChunks%2FkUsearch kind/bug [DB-16714]: https://yugabyte.atlassian.net/browse/DB-16714?atlOrigin=eyJpIjoiNWRkNTljNzYxNjVmNDY3MDlhMDU5Y2ZhYzA5YTRkZjUiLCJwIjoiZ2l0aHViLWNvbS1KU1cifQ",
-     "score": 0.6065771694191756,
-     "memory_id": "9c72d917-3e34-4c8b-abf6-a39db0d4f306",
-     "learnings": [],
-     "title": "[YSQL] Fix flaky test VectorLSMTest.MultipleChunks/kUsearch",
-     "url": "https://github.com/yugabyte/yugabyte-db/issues/27224",
-     "closed": "2025-10-29T18:53:37.000Z",
-     "status": "fixed",
-     "fix": null,
-     "labels": [
-      "kind/bug",
-      "area/ysql",
-      "priority/medium",
-      "test_stability"
-     ],
-     "dup_of": null
-    }
-   ],
-   "trace": [
-    {
-     "agent": "Intake",
-     "action": "opened a ticket conversation in Meko",
-     "ms": 609,
-     "tool": "conversation_create",
-     "id": "b46ad518"
-    },
-    {
-     "agent": "Meko",
-     "action": "memory_search + knowledgebase_search over team memory, Learnings and docs",
-     "ms": 4021,
-     "tool": "memory_search",
-     "band": null,
-     "returned": 50,
-     "kept": 46,
-     "dropped_future": 3,
-     "kb": 1,
-     "learnings": 0,
-     "confirmed": 0,
-     "rejected": 0
-    },
-    {
-     "agent": "Status ledger",
-     "action": "read status as of 2026-11-30 from Meko AMP Postgres",
-     "ms": 150,
-     "tool": "AMP Postgres"
-    },
-    {
-     "agent": "Recall agent",
-     "action": "read the top 5 candidates, proposed #29383",
-     "ms": 1238,
-     "tool": "LLM",
-     "confidence": 0.96,
-     "tokens": 1561,
-     "read": 5
-    },
-    {
-     "agent": "Second check",
-     "action": "read both full reports: #29383 is related, not the same problem",
-     "ms": 1453,
-     "tool": "LLM",
-     "tokens": 1423
-    },
-    {
-     "agent": "Intake",
-     "action": "wrote verdict, reasoning and 1561 tokens to the Meko conversation",
-     "ms": 2971,
-     "tool": "conversation_add_message · track_token_usage"
-    }
-   ],
-   "conversation": "b46ad5184f034f449e76c4e2099847d8",
-   "key": "cb56ff3b188d8cce078ca2dc",
-   "ticket": "246",
-   "saved_at": "2026-12-06T20:43:52.858Z",
-   "reviews": [],
-   "cached": false,
-   "groundTruth": {
-    "orig": 29383,
-    "accept": [
-     29383
-    ],
-    "closed": "2026-11-30T23:39:14Z",
-    "evidence": "Duplicate of #29383",
-    "split": "test"
-   }
-  }
- },
- {
   "id": "ex39237",
   "result": {
    "verdict": "known",
@@ -1038,6 +835,209 @@
     "closed": null,
     "evidence": null,
     "split": "dev"
+   }
+  }
+ },
+ {
+  "id": "ex39753",
+  "result": {
+   "verdict": "new",
+   "answer": "New problem: escalate to a maintainer (closest earlier report #29383 is related, not the same).",
+   "match": null,
+   "via": null,
+   "proposed": null,
+   "disputed": null,
+   "confidence": 0.96,
+   "why": "The earlier issue is an ORDER BY misordering caused by a custom comparator, while the new issue is a failed equality lookup with a user-defined operator and no custom comparator, so the trigger and failure differ.",
+   "threshold": 0.9,
+   "asOf": "2026-11-30T15:55:58Z",
+   "fast": false,
+   "learning": [],
+   "learnings_seen": 0,
+   "tokens": 1561,
+   "query": {
+    "n": 39753,
+    "title": "[YSQL] Index with a user-defined lsm operator class returns wrong results",
+    "url": "https://github.com/yugabyte/yugabyte-db/issues/39753",
+    "filed": "2026-11-30T15:55:58Z"
+   },
+   "band": null,
+   "kb": [
+    {
+     "title": "yb_index_check() function [YSQL]",
+     "section": "Reporting issues",
+     "text": "When  is  (the default), the first inconsistency raises an error with SQLSTATE  () and the check stops. A consistent index returns zero rows.\n\nWhen  is greater than , each inconsistency is returned as a result row and written to the server log at  level (still",
+     "url": "https://docs.yugabyte.com/stable/api/ysql/exprs/func_yb_index_check/",
+     "score": 0.7547072931744566
+    }
+   ],
+   "hit": null,
+   "candidates": [
+    {
+     "n": 29383,
+     "filed": "2025-11-17T17:57:31.000Z",
+     "text": "[YSQL] Wrong results from Index Scan using user-defined opclass — ",
+     "score": 0.7700529176932869,
+     "memory_id": "6629babd-aee6-467f-aa62-1b49bf111985",
+     "learnings": [],
+     "title": "[YSQL] Wrong results from Index Scan using user-defined opclass",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/29383",
+     "closed": null,
+     "status": "open",
+     "fix": null,
+     "labels": [
+      "kind/bug",
+      "area/ysql",
+      "priority/medium"
+     ],
+     "dup_of": null
+    },
+    {
+     "n": 36200,
+     "filed": "2026-10-29T06:10:08.000Z",
+     "text": "[YSQL] Index key encoding ignores the opclass input type and uses the column type causes false uniqueness; FK and lookup mismatches — Version - 2.31.0.0-b612 Repro: ``` CREATE TABLE op (k int PRIMARY KEY, s text); CREATE UNIQUE INDEX op_s ON op (s bpchar_ops); INSERT INTO op VALUES (1, 'a'); INSERT INTO op VALUES (2, 'a '); -- bpchar_ops: 'a' = 'a ' SELECT count(*) FROM op; ``` - **Expected (PG):*",
+     "score": 0.6441113917474987,
+     "memory_id": "4f3c5c3f-22d7-40ee-858d-9103ff7a9c25",
+     "learnings": [],
+     "title": "[YSQL] Index key encoding ignores the opclass input type and uses the column type causes false uniqueness; FK and lookup mismatches",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/36200",
+     "closed": "2026-11-19T22:48:48.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/bug",
+      "area/ysql",
+      "priority/high"
+     ],
+     "dup_of": null
+    },
+    {
+     "n": 38276,
+     "filed": "2026-11-17T22:50:27.000Z",
+     "text": "[YSQL] Fix existing lsm indexes that use another type's operator class during major upgrade and restore — Existing lsm indexes whose operator class belongs to another type, such as `bpchar_ops` on a text column or `oid_ops` on an int4 column, give wrong results (#36200). #38126 rejects new ones, but YSQL major upgrade and backup restore still recreate existing ones unchanged ([indexcmds.c at f761b",
+     "score": 0.6399149214814269,
+     "memory_id": "0704072a-9fbd-41ff-9aa7-63471f5a0f64",
+     "learnings": [],
+     "title": "[YSQL] Fix existing lsm indexes that use another type's operator class during major upgrade and restore",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/38276",
+     "closed": null,
+     "status": "open",
+     "fix": null,
+     "labels": [
+      "kind/bug",
+      "area/ysql",
+      "priority/medium",
+      "status/awaiting-triage",
+      "correctness"
+     ],
+     "dup_of": null
+    },
+    {
+     "n": 30065,
+     "filed": "2026-01-22T01:54:22.000Z",
+     "text": "[YSQL] xid8 type has no default operator class for access method \"lsm\" — I am creating a this table: ```sql CREATE TABLE events ( \"offset\" BIGSERIAL, uuid VARCHAR(36) NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, payload BYTEA DEFAULT NULL, metadata JSON DEFAULT NULL, transaction_id xid8 NOT NULL, PRIMARY KEY (transaction_id, \"offset\") ); ``` Runing this DDL produces the follo",
+     "score": 0.6085398239042946,
+     "memory_id": "916297e0-6f8a-439f-839d-8fe5704667c2",
+     "learnings": [],
+     "title": "[YSQL] xid8 type has no default operator class for access method \"lsm\"",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/30065",
+     "closed": null,
+     "status": "open",
+     "fix": null,
+     "labels": [
+      "kind/bug",
+      "area/ysql",
+      "priority/medium",
+      "status/awaiting-triage"
+     ],
+     "dup_of": null
+    },
+    {
+     "n": 27224,
+     "filed": "2025-05-16T13:24:08.000Z",
+     "text": "[YSQL] Fix flaky test VectorLSMTest.MultipleChunks/kUsearch — Analyze trends: https://detective.dev.yugabyte.com/stability/test?analyze_trends=true&branch=master&class=VectorLSMTest&name=MultipleChunks%2FkUsearch kind/bug [DB-16714]: https://yugabyte.atlassian.net/browse/DB-16714?atlOrigin=eyJpIjoiNWRkNTljNzYxNjVmNDY3MDlhMDU5Y2ZhYzA5YTRkZjUiLCJwIjoiZ2l0aHViLWNvbS1KU1cifQ",
+     "score": 0.6065771694191756,
+     "memory_id": "9c72d917-3e34-4c8b-abf6-a39db0d4f306",
+     "learnings": [],
+     "title": "[YSQL] Fix flaky test VectorLSMTest.MultipleChunks/kUsearch",
+     "url": "https://github.com/yugabyte/yugabyte-db/issues/27224",
+     "closed": "2025-10-29T18:53:37.000Z",
+     "status": "fixed",
+     "fix": null,
+     "labels": [
+      "kind/bug",
+      "area/ysql",
+      "priority/medium",
+      "test_stability"
+     ],
+     "dup_of": null
+    }
+   ],
+   "trace": [
+    {
+     "agent": "Intake",
+     "action": "opened a ticket conversation in Meko",
+     "ms": 609,
+     "tool": "conversation_create",
+     "id": "b46ad518"
+    },
+    {
+     "agent": "Meko",
+     "action": "memory_search + knowledgebase_search over team memory, Learnings and docs",
+     "ms": 4021,
+     "tool": "memory_search",
+     "band": null,
+     "returned": 50,
+     "kept": 46,
+     "dropped_future": 3,
+     "kb": 1,
+     "learnings": 0,
+     "confirmed": 0,
+     "rejected": 0
+    },
+    {
+     "agent": "Status ledger",
+     "action": "read status as of 2026-11-30 from Meko AMP Postgres",
+     "ms": 150,
+     "tool": "AMP Postgres"
+    },
+    {
+     "agent": "Recall agent",
+     "action": "read the top 5 candidates, proposed #29383",
+     "ms": 1238,
+     "tool": "LLM",
+     "confidence": 0.96,
+     "tokens": 1561,
+     "read": 5
+    },
+    {
+     "agent": "Second check",
+     "action": "read both full reports: #29383 is related, not the same problem",
+     "ms": 1453,
+     "tool": "LLM",
+     "tokens": 1423
+    },
+    {
+     "agent": "Intake",
+     "action": "wrote verdict, reasoning and 1561 tokens to the Meko conversation",
+     "ms": 2971,
+     "tool": "conversation_add_message · track_token_usage"
+    }
+   ],
+   "conversation": "b46ad5184f034f449e76c4e2099847d8",
+   "key": "cb56ff3b188d8cce078ca2dc",
+   "ticket": "246",
+   "saved_at": "2026-12-06T20:43:52.858Z",
+   "reviews": [],
+   "cached": false,
+   "groundTruth": {
+    "orig": 29383,
+    "accept": [
+     29383
+    ],
+    "closed": "2026-11-30T23:39:14Z",
+    "evidence": "Duplicate of #29383",
+    "split": "test"
    }
   }
  },

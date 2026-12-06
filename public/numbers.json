@@ -1338,9 +1338,31 @@
   "decisions_total": 382,
   "promoted_cloud": 92
  },
+ "cloud": {
+  "n": 47,
+  "right": 15,
+  "wrong": 0,
+  "possible_right": 9,
+  "possible_wrong": 2,
+  "missed": 21,
+  "retrieved_top5": 37,
+  "tokens_median": 1770,
+  "bm25_right": 10,
+  "only_cloud": [
+   35307,
+   35582,
+   36590,
+   36613,
+   36839,
+   39237
+  ],
+  "only_bm25": [
+   35011
+  ]
+ },
  "ledger_prereg": {
   "start": "2026-12-07T18:00:00Z"
  },
- "v2_measured_at": "2026-12-06T20:46:11.099Z",
- "v2_commit": "ffca3a9"
+ "v2_measured_at": "2026-12-06T21:33:28.744Z",
+ "v2_commit": "41f503b"
 }

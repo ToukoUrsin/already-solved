@@ -310,3 +310,5 @@ footer{padding:28px 0 48px;color:var(--ink-3);font-size:13px}
 .ledger{margin:28px 0 8px;padding:16px 18px;border:1px solid var(--line,#D9D2C3);border-left:4px solid #2448B8;border-radius:6px;background:#FFFDF8;max-width:80ch}
 .ledger h3{margin:0 0 6px}
 .ledger p{margin:4px 0}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+@media (max-width:600px){.board th,.board td{padding:7px 8px 7px 0;font-size:13px}.board thead th{font-size:11px}.memline{font-size:12px}}

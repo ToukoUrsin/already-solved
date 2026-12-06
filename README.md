@@ -22,6 +22,8 @@ Paired on the same issues: Meko caught 5 maintainer duplicates keyword search mi
 
 Plainly: the desk is careful rather than complete. It caught about a third of the maintainer duplicates and named no wrong original, and 86% of its repeat calls (95% CI 76%–92%) are the same problem either by a maintainer's decision or by the blind labeler. Turning maintainer decisions into Learnings made no measurable difference in this window (Learnings on and off gave the same 15 catches).
 
+**The live desk, on Meko Cloud, on the same 47.** The full replay used Meko OSS because Meko Cloud Free allows 1,000 searches in total. The desk on the site uses Meko Cloud, so it was run on the 47 maintainer duplicates as of each one's filing time (`scripts/cloud_test.mjs`, `results/cloud-test.jsonl`): 15 caught, 0 wrong originals, 9 more answered "possibly" with the right issue and 2 "possibly" with a wrong one, 21 missed; the right issue was in its top five 37 times. Keyword search caught 10 of the same 47. Only the Cloud desk caught #35307, #35582, #36590, #36613, #36839, #39237; only keyword search caught #35011. Median 1,770 LLM tokens per check.
+
 **Tuned on a separate window.** The recall prompt and the second check were chosen on 2026-04-01 to 2026-09-30 (2,597 issues) and never on the test window. Share of repeat calls judged the same problem there: 39% with the first prompt, 57% with the tuned prompt, 85% with the second check (`results/backfill/dev/`).
 
 **Blind labels.** Maintainers do not mark every repeat. Repeat calls they never marked were labeled by a separate model (claude-opus-5-5) that sees only the two issue texts, not which system made the call (`scripts/label_pairs.mjs`, `results/backfill/labels.jsonl`). On the 16 calls a maintainer did confirm, it said "same" 15 times. The labels are a model's opinion and are always shown apart from maintainer decisions.
@@ -92,7 +94,7 @@ browser ──> server.mjs (Fly.io)
 
 Code: `lib/triage.mjs` (the desk and the curator), `lib/verify.mjs` (recall agent), `lib/confirm.mjs` (second check), `watch/` (prediction ledger), `lib/meko.mjs` (MCP client), `scripts/` (data, replay, repeat test, numbers, deck).
 
-**Meko Self-learning:** the page reads `selflearning_status` live. Real maintainers' duplicate decisions are `memory_promote`d to collective memory as Learnings (all 382 on Meko OSS, 92 on the Cloud datapack, `scripts/learnings_cloud.mjs`). Visitor reviews stay private proposals: they must stay undoable, and Meko cannot edit or delete a promoted memory over MCP.
+**Meko Self-learning:** the page reads `selflearning_status` live. Real maintainers' duplicate decisions are `memory_promote`d to collective memory as Learnings (all 382 on Meko OSS, 92 on the Cloud datapack, `scripts/learnings_cloud.mjs`). Visitor reviews are written to Meko memory as notes the recall agent reads on similar reports; they are never promoted, so they stay undoable (Meko cannot edit or delete a promoted memory over MCP). New maintainer decisions are picked up live: when the archivist sync sees an issue closed as a duplicate with a maintainer's "Duplicate of #N" comment, the curator writes and promotes it the same way (`lib/sync.mjs`).
 
 **Gap agent:** Meko's Self-learning log listed 87 weak searches. The gap agent (`scripts/gap_agent.mjs`) added YugabyteDB docs pages for them (the knowledge base now holds 82 pages) and re-ran 50 with `selflearning_verify`: 31 improved, 15 unchanged, 4 worse; 37 could not be re-run (Meko Free datapack limit on saved test prompts).
 
@@ -106,7 +108,7 @@ Code: `lib/triage.mjs` (the desk and the curator), `lib/verify.mjs` (recall agen
 ## Limits
 
 - 47 maintainer duplicates in the test window is a small sample; the intervals above are wide.
-- The test ran on Meko OSS, because Meko Cloud Free allows 1,000 searches in total. The live desk uses Meko Cloud, which ranks differently (same top issue in 10 of 40 shared searches).
+- The full replay ran on Meko OSS, because Meko Cloud Free allows 1,000 searches in total. The live desk uses Meko Cloud, which ranks differently (same top issue in 10 of 40 shared searches); on the 47 maintainer duplicates it caught the same number, 15, with 0 wrong, but its false-alarm rate on the other 2,648 issues was not measured on Cloud.
 - Ground truth is incomplete: maintainers don't mark every repeat; the blind labels fill that gap with a model's opinion.
 - Issue text is as it reads today; authors can edit after filing.
 - Repeats whose original predates the 2025-04-01 corpus are left out; checking an issue filed before then says so instead of guessing.

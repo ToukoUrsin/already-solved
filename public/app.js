@@ -60,7 +60,7 @@ function pathHtml(r) {
   if (!r) { // idle: the same path, unlit, explains what will happen
     return '<ol class="path idle">' +
       node(0, 'report', 'Report', false, '<p class="agent"><span class="who">Intake</span></p>', '<p class="dim">The issue you check, as it read when it was filed.</p>') +
-      node(1, 'meko', 'Meko memory', false, '<p class="agent"><span class="who">Meko</span></p>', '<p class="dim">Earlier issues retrieved by one context search, only those filed before the report.</p>') +
+      node(1, 'meko', 'Meko memory', false, '<p class="agent"><span class="who">Meko</span></p>', '<p class="dim">Earlier issues from Meko memory and the knowledge base, only those filed before the report.</p>') +
       node(2, 'learning', 'Learning', false, '<p class="agent"><span class="who">Curator</span></p>', '<p class="dim">A real maintainer\'s duplicate decision, promoted to Meko collective memory.</p>') +
       node(3, 'orig', 'Original issue', false, '<p class="agent"><span class="who">Recall agent</span><span class="meta">Status ledger</span></p>', '<p class="dim">The issue it repeats, its status as of filing and its fix PR.</p>') +
       node(4, 'docs', 'Docs passage', false, '<p class="agent"><span class="who">Meko</span><span class="meta">knowledge base</span></p>', '<p class="dim">A troubleshooting passage from the YugabyteDB docs.</p>') + '</ol>';
@@ -143,9 +143,9 @@ function renderTag(r) {
   let actions = '';
   if (live && !r.review && r.verdict !== 'offtopic') {
     const target = r.match || r.proposed?.n;
-    actions = '<div class="review"><h3>Your review <span class="hint">private proposal</span></h3><div class="actions">' + (target ? '<button id="confirm">Propose: same as #' + target + '</button><button class="ghost" id="reject">Propose: not the same</button>' : '') +
+    actions = '<div class="review"><h3>Your review <span class="hint">written to Meko memory, undoable</span></h3><div class="actions">' + (target ? '<button id="confirm">Propose: same as #' + target + '</button><button class="ghost" id="reject">Propose: not the same</button>' : '') +
       '<form class="linkform" id="linkform"><label for="orig" class="hint">' + (target ? 'Or propose the right original' : 'Know the original? Propose it') + '</label><span class="row"><input id="orig" type="text" inputmode="numeric" placeholder="Issue number" autocomplete="off"><button class="ghost" type="submit">Save proposal</button></span></form>' +
-      '<p class="hint demo">Visitor reviews are private proposals, logged with a time and undoable. They are not institutional memory: only real maintainers\' decisions on GitHub are promoted to Meko as Learnings.</p></div></div>';
+      '<p class="hint demo">Your review goes into Meko memory (memory_add), logged and undoable, and the recall agent reads it as a visitor\'s note on the next similar report. It cannot overrule a maintainer: only real maintainers\' decisions on GitHub are promoted to Meko as Learnings.</p></div></div>';
   }
   const cands = r.candidates.length ? '<div class="cands"><h3>Earlier issues Meko recalled</h3>' + r.candidates.map(c =>
     '<div class="cand' + (c.n === shown || c.n === r.via ? ' pick' : '') + '"><a class="num" href="' + issueUrl(c.n) + '" target="_blank" rel="noopener">#' + c.n + '</a><span class="t" title="' + esc(c.title || c.text) + '">' + esc(c.title || c.text) + '</span><span class="chips">' + (num(c.score) && c.score > 0 ? '<span class="num sc">' + c.score.toFixed(2) + '</span>' : '') + (c.confirmed ? '<span class="conf" title="A real maintainer decision about this issue, promoted to Meko as a Learning">Learning</span>' : '') + statusChip(c) + '</span></div>').join('') + '</div>' : '';
@@ -176,8 +176,8 @@ function renderTag(r) {
   if (live && history.replaceState) history.replaceState(null, '', '?t=' + r.ticket);
 }
 function stampText(r) {
-  if (r.review === 'confirmed') return '<b>Saved as your private proposal.</b> The curator stored it in Meko' + (r.memory_id ? ' as <span class="mono">' + esc(String(r.memory_id).slice(0, 8)) + '</span>' : '') + '. The recall agent sees it as a visitor\'s note on similar reports, never as a maintainer decision. <button class="link" id="undo" type="button">Undo</button>';
-  if (r.review === 'rejected') return '<b>Rejection saved as your private proposal.</b> ' + (r.memory_id ? 'The curator stored “not the same problem” in Meko as <span class="mono">' + esc(String(r.memory_id).slice(0, 8)) + '</span>. Rechecking this report will not link it there, and similar reports carry the rejection as evidence. <button class="link" id="undo" type="button">Undo</button>' : 'Nothing was proposed, so nothing was stored.');
+  if (r.review === 'confirmed') return '<b>Saved to Meko memory.</b> The curator stored your proposal' + (r.memory_id ? ' as <span class="mono">' + esc(String(r.memory_id).slice(0, 8)) + '</span>' : '') + '. The recall agent sees it as a visitor\'s note on similar reports, never as a maintainer decision. <button class="link" id="undo" type="button">Undo</button>';
+  if (r.review === 'rejected') return '<b>Rejection saved to Meko memory.</b> ' + (r.memory_id ? 'The curator stored “not the same problem” in Meko as <span class="mono">' + esc(String(r.memory_id).slice(0, 8)) + '</span>. Rechecking this report will not link it there, and the recall agent reads the rejection as a visitor\'s note on similar reports. <button class="link" id="undo" type="button">Undo</button>' : 'Nothing was proposed, so nothing was stored.');
   return '';
 }
 async function doReview(action, issue) {
@@ -242,7 +242,7 @@ function windowLabel(w) {
   if (a.y === b.y) return a.m === b.m ? a.m + ' ' + a.y : a.m + '–' + b.m + ' ' + a.y;
   return a.m + ' ' + a.y + '–' + b.m + ' ' + b.y;
 }
-function scoreboard(B) {
+function scoreboard(B, C) {
   if (!B || !B.systems) return;
   const rows = [['meko_l', B.systems.meko_l], ['bm25_l', B.systems.bm25_l]].filter(([, s]) => s);
   if (!rows.length) return;
@@ -257,6 +257,7 @@ function scoreboard(B) {
   const parts = [];
   if (num(m.precision_judged)) parts.push('<b class="num">' + pct(m.precision_judged) + '</b> of the desk\'s repeat calls were right (maintainer-confirmed or judged the same problem by a separate model that saw only the two reports)');
   if (mh && num(mh.median)) parts.push('maintainers took a median of <b class="num">' + hrs(mh.median) + '</b> to mark the duplicates it caught at filing');
+  if (C && num(C.right)) parts.push('this run used Meko OSS for all ' + int(B.issues) + ' issues; the live desk on this page (Meko Cloud) repeated it on the ' + C.n + ' maintainer duplicates: <b class="num">' + C.right + '</b> caught, <b class="num">' + C.wrong + '</b> wrong, keyword search <span class="num">' + C.bm25_right + '</span>');
   $('#scoreFoot').innerHTML = parts.length ? parts.join('; ') + '.' : '';
   $('#scoreFoot').hidden = !parts.length;
   $('#score').hidden = false;
@@ -328,6 +329,7 @@ function ledgerBox(N) {
   const base = 'Pre-registered: every yugabyte-db issue filed from <b class="num">' + esc(start.slice(0, 16).replace('T', ' ')) + ' UTC</b> gets one call from a frozen copy of this method, committed to GitHub before maintainers decide, with keyword search run beside it. <a href="https://github.com/ToukoUrsin/already-solved/blob/main/PREREG.md" target="_blank" rel="noopener">The plan</a> · <a href="https://github.com/ToukoUrsin/already-solved/blob/main/ledger/README.md" target="_blank" rel="noopener">the ledger</a>.';
   $('#ledgerText').innerHTML = base;
   box.hidden = false;
+  if (Date.now() < Date.parse(start)) return; // nothing to read before the first covered issue
   fetch(REPO_RAW + 'ledger/score.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(s => {
     if (!num(s.issues) || !s.issues) return;
     $('#ledgerStats').innerHTML = 'As of ' + esc(String(s.updated_at || '').slice(0, 16).replace('T', ' ')) + ' UTC: <span class="num">' + int(s.issues) + '</span> issues called, <span class="num">' + int(s.repeats_called) + '</span> repeats; maintainers have marked <span class="num">' + int(s.maintainer_duplicates) + '</span> duplicates so far: desk right <span class="num">' + int(s.right) + '</span>, wrong <span class="num">' + int(s.wrong) + '</span>, missed <span class="num">' + int(s.missed) + '</span>' + (s.bm25 ? '; keyword search right <span class="num">' + int(s.bm25.right) + '</span>, wrong <span class="num">' + int(s.bm25.wrong) + '</span>' : '') + (num(s.right_ahead_of_maintainer) && s.right_ahead_of_maintainer ? '; <span class="num">' + s.right_ahead_of_maintainer + '</span> right calls came before the maintainer' + (num(s.lead_h_median) ? ', a median of ' + hrs(s.lead_h_median) + ' earlier' : '') : '') + '.';
@@ -371,7 +373,7 @@ function earlier(N) {
 }
 loadNumbers().then(N => {
   NUM = N;
-  scoreboard(N.backfill);
+  scoreboard(N.backfill, N.cloud);
   backfillSection(N);
   earlier(N);
   for (const el of document.querySelectorAll('[data-k]:not(.node)')) { const v = N[el.dataset.k]; if (v != null && v !== '') el.textContent = /_start$/.test(el.dataset.k) ? day(v) : String(v); }
