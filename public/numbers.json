@@ -515,7 +515,7 @@
    "linked_right": 11
   }
  },
- "truth_html": "<h3>What is real, what is not</h3><p><b>Real:</b> every issue, title, date, status and fix PR comes from the public GitHub tracker of yugabyte/yugabyte-db (30,674 issues, snapshot 2026-12-03). Ground truth is the 382 duplicate decisions human maintainers made (a human closed the report and stated \"duplicate of #N\"; bot suggestions, questions and hedges are left out, which removed 12 looser pairs). Meko memory holds the 8,957 issues filed since 2025-04-01; repeats of older issues (12) are left out of the test.</p><p><b>Not real:</b> nobody at Yugabyte uses this desk. \"Confirm link as maintainer\" is you playing the maintainer; confirmed links do go into the live Meko memory.</p><p><b>Limits:</b> issue text is as it reads today (authors can edit it later). Maintainers do not mark every repeat, so some \"wrong links\" on new issues may be real repeats. Live checks run on the Meko free tier, so they are capped; recorded examples replay saved runs.</p>",
+ "truth_html": "<h3>What is real, what is not</h3><p><b>Real:</b> every issue, title, date, status and fix PR comes from the public GitHub tracker of yugabyte/yugabyte-db (30,674 issues, snapshot 2026-12-03). Ground truth is the 382 duplicate decisions human maintainers made (a human closed the report and stated \"duplicate of #N\"; bot suggestions, questions and hedges are left out). The test replays all 2,695 issues filed 2026-10-01 to 2026-11-30 in filing order; each call sees only issues filed and decisions made before that issue. The recall prompt and the second check were tuned only on the earlier 2026-04 to 2026-09 window.</p><p><b>Judged links:</b> maintainers do not mark every repeat. Links they never marked were labeled blind by a separate model (claude-opus-5-5) that sees only the two issue texts, not which system made the link. On the 16 links maintainers did confirm, it said \"same\" 15 times. These labels are a model's opinion, not maintainer decisions, and are shown apart from them.</p><p><b>Not real:</b> nobody at Yugabyte uses this desk and it never posts on GitHub. Visitor reviews are private proposals and are never promoted to Meko memory; only real maintainers' decisions are.</p><p><b>Limits:</b> 47 maintainer duplicates is a small sample (Meko caught 15, keyword search 10). Issue text is as it read on 2026-12-03. The test ran on Meko OSS because Meko Cloud Free allows 1,000 searches in total; live checks here use Meko Cloud, which ranks differently (same top issue in 10 of 40 shared searches), so the test numbers describe the OSS run. Learnings made no measurable difference in this window.</p>",
  "replay_measured_at": "2026-12-04T06:43:51.283Z",
  "replay_commit": "8709acb",
  "backfill": {
@@ -1341,6 +1341,6 @@
  "ledger_prereg": {
   "start": "2026-12-07T18:00:00Z"
  },
- "v2_measured_at": "2026-12-06T20:39:56.633Z",
- "v2_commit": "49704a8"
+ "v2_measured_at": "2026-12-06T20:46:11.099Z",
+ "v2_commit": "ffca3a9"
 }
