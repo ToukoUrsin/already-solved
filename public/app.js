@@ -40,7 +40,7 @@ function verdictLine(r) {
       if (r.possible) { const p = r.possible_hit || {}; const pst = p.status === 'fixed' ? ', fixed' + on(p.closed) : p.status === 'closed' ? ', closed without a fix' + on(p.closed) : p.filed ? ', open since ' + day(p.filed) : '';
         return ['Possibly the same problem as ' + link(r.possible) + pst + '.' + (r.possible_via ? ' <span class="hint">(the closest report, ' + link(r.possible_via) + ', was closed as a duplicate of it)</span>' : ''), 'The recall agent picked it; the second check read both reports in full and could not confirm they are the same, so nothing was linked. A maintainer should look at ' + link(r.possible) + ' first.']; }
       if (r.proposed) return ['No confident match. Closest: ' + link(r.proposed.n) + (conf ? ' at confidence ' + conf : '') + (num(r.threshold) ? '; the desk links at ' + r.threshold : '') + '.', 'A maintainer should decide: confirm it, reject it, or enter the right issue.'];
-      return [r.candidates?.length ? 'No earlier issue filed since April 2025 has the same symptom.' : 'Nothing like it in team memory (issues filed since April 2025).', 'Send it to a maintainer. If they know the original, a proposal here records it.'];
+      return [r.candidates?.length ? 'The recall agent read the closest earlier issues and judged none the same problem. Closest: ' + link(r.candidates[0].n) + '.' : 'Nothing like it in team memory (issues filed since April 2025).', 'Send it to a maintainer. If they know the original, a proposal here records it.'];
   }
 }
 
