@@ -314,6 +314,21 @@ function backfillSection(N) {
       $('#catchesBox').hidden = false;
     }
     const U = (B.unclosed || []).filter(u => u && u.n);
+    { // the wall: every repeat call of the replay, each a real issue pair, in filing order
+      const ml0 = B.systems?.meko_l || {}, rel = num(ml0.judged_related) ? ml0.judged_related : 0;
+      const tiles = [...C.map(c => ({ ...c, k: 'w-conf' })), ...U.map(u => ({ ...u, k: 'w-same' }))].sort((a, b) => a.n - b.n);
+      if (tiles.length) {
+        const short = t => esc(String(t || '').replace(/^(\[[^\]]*\]\s*)+/, '').replace(/`/g, '').slice(0, 70));
+        $('#wall').innerHTML = tiles.map((c, i) => '<a class="tile ' + c.k + '" style="--i:' + i + '" href="' + issueUrl(c.n) + '" target="_blank" rel="noopener" title="' + esc(c.title || '') + '"><span class="pair">#' + c.n + ' <span aria-hidden="true">→</span> #' + c.orig + '</span><span class="tt">' + short(c.title) + '</span></a>').join('') +
+          Array.from({ length: rel }, (_, j) => '<span class="tile w-rel" style="--i:' + (tiles.length + j) + '"><span class="pair">related</span><span class="tt">labeler: related, not the same</span></span>').join('');
+        $('#wallTitle').innerHTML = 'Every repeat call it made: <span class="num">' + int(tiles.length + rel) + '</span>';
+        $('#wallLegend').innerHTML = '<b class="c-fixed">Green ' + int(C.length) + '</b>: a maintainer later closed the report as that duplicate. <b class="c-accent">Blue ' + int(U.length) + '</b>: maintainers never marked it; a blind labeler judged the two the same problem. <b>Grey ' + int(rel) + '</b>: the labeler judged them related, not the same. Each call was made the moment the issue was filed, before any maintainer decision.';
+        $('#wallBox').hidden = false;
+        const wl = $('#wall');
+        if (reduced() || !('IntersectionObserver' in window)) wl.classList.add('go');
+        else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { wl.classList.add('go'); io.disconnect(); } }, { threshold: 0.25 }); io.observe(wl); }
+      }
+    }
     const W = (B.wrong || []).filter(w => w && w.n);
     if (W.length) {
       $('#wrongBox h3').textContent = 'Where it named the wrong original';

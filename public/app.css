@@ -315,3 +315,13 @@ footer{padding:28px 0 48px;color:var(--ink-3);font-size:13px}
 .grid2>*{min-width:0}
 .plain li,.plain .tt,.plain .small,.learnings li{overflow-wrap:anywhere}
 .today{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--rule-2);font-size:14px;overflow-wrap:anywhere}
+.wallbox{margin:28px 0 8px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px;margin-top:10px}
+.wall .tile{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border-radius:6px;border:1px solid var(--rule);border-left:4px solid var(--rule-2);background:var(--paper);text-decoration:none;min-width:0;opacity:1}
+.wall .tile .pair{color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:600;white-space:nowrap}
+.wall .tile .tt{font-size:11px;line-height:1.3;color:var(--ink-3);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.wall .tile.w-conf{border-left-color:var(--fixed);background:var(--fixed-bg)}
+.wall .tile.w-same{border-left-color:var(--accent);background:var(--accent-bg)}
+.wall .tile.w-rel{border-left-color:var(--rule-2);background:var(--stock-2)}
+.c-accent{color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.wall:not(.go) .tile{opacity:0;transform:translateY(6px)}.wall.go .tile{transition:opacity .35s var(--ease),transform .35s var(--ease);transition-delay:calc(var(--i)*28ms)}}
