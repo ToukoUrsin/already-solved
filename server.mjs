@@ -23,7 +23,7 @@ async function learning() {
   return learnCache.v;
 }
 const hits = new Map();
-function limited(ip) { const now = Date.now(); const a = (hits.get(ip) || []).filter(t => now - t < 3600e3); a.push(now); hits.set(ip, a); return a.length > 30; }
+function limited(ip) { const now = Date.now(); const a = (hits.get(ip) || []).filter(t => now - t < 3600e3); a.push(now); hits.set(ip, a); return a.length > 60; }
 
 http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');
@@ -52,7 +52,7 @@ http.createServer(async (req, res) => {
       const ip = req.headers['fly-client-ip'] || req.socket.remoteAddress;
       const key = JSON.stringify(input);
       if (!inflight.has(key)) {
-        if (limited(ip)) return send(res, 429, { error: 'Thirty triages an hour per visitor. Try again later.' });
+        if (limited(ip)) return send(res, 429, { error: 'Sixty checks an hour per visitor. Try again later.' });
         inflight.set(key, triage(input, { force: !!b.force }).finally(() => setTimeout(() => inflight.delete(key), 1000)));
       }
       return send(res, 200, await inflight.get(key));
