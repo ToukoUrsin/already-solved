@@ -15,7 +15,7 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SERIES = { meko: { name: 'Already Solved (Meko memory + recall agent)', short: 'Already Solved', color: '#2448B8' }, bm25: { name: 'Keyword search (BM25) + the same recall agent', short: 'BM25 + agent', color: '#8C8576' }, github: { name: 'GitHub issue search on the title', short: 'GitHub search', color: '#C9C0AC' } };
 let busy = false, current = null, EX = [], NUM = null;
 
-const BAND = { fixed: 'Already fixed', regressed: 'Fixed before, back again', known: 'Known problem, still open', closed: 'Seen before, closed unfixed', new: 'New problem: escalate', offtopic: 'Not a YugabyteDB report', rejected: 'Not the same: escalate', possible: 'Possibly a repeat: check' };
+const BAND = { fixed: 'Already fixed', regressed: 'Fixed before, back again', known: 'Known problem, still open', closed: 'Seen before, closed unfixed', new: 'New problem: escalate', offtopic: 'Not a YugabyteDB report', rejected: 'Not the same: escalate', possible: 'Possibly a repeat: check', decided: 'Already decided on GitHub' };
 const BANDCLASS = { fixed: 'fixed', regressed: 'new', known: 'known', closed: 'known', new: 'new', offtopic: 'idle', rejected: 'new', possible: 'known' };
 const link = n => '<a href="' + issueUrl(n) + '" target="_blank" rel="noopener">#' + n + '</a>';
 function statusChip(c) {
@@ -120,7 +120,7 @@ function light(el) {
   requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('go')));
 }
 function todayLine(r) { // what GitHub says about a checked issue now; the verdict is as of its filing day
-  const t = r.today, n = r.query?.n; if (!t || !n || r.example) return '';
+  const t = r.today, n = r.query?.n; if (!t || !n || r.example || t.decided) return '';
   let s;
   if (t.state === 'open') s = '#' + n + ' is still open.';
   else if (/duplicate/i.test(t.reason || '')) s = '#' + n + ' was closed as a duplicate' + (t.dup_of ? ' of ' + link(t.dup_of) : '') + on(t.closed) + (t.decider ? ' by ' + esc(t.decider) : '') + '.';
@@ -136,9 +136,17 @@ function renderIdle() {
 function renderTag(r) {
   current = r;
   r.candidates ||= []; r.trace ||= [];
-  const v = r.review === 'rejected' && r.verdict !== 'new' ? 'rejected' : r.verdict === 'new' && r.possible && !r.disputed ? 'possible' : r.verdict;
+  const decided = r.today?.decided && r.query?.n && !r.example && r.review !== 'rejected';
+  const v = decided ? 'decided' : r.review === 'rejected' && r.verdict !== 'new' ? 'rejected' : r.verdict === 'new' && r.possible && !r.disputed ? 'possible' : r.verdict;
   const shown = r.match || r.proposed?.n || (v === 'possible' ? r.possible : null);
   let [line, next] = verdictLine(r);
+  if (decided) { // maintainers already settled it: their decision leads, the desk's as-of-filing answer is shown beside it, misses included
+    const t = r.today, n = r.query.n, dupe = /duplicate/i.test(t.reason || '');
+    const named = t.dup_of && (r.match === t.dup_of || r.via === t.dup_of || r.possible === t.dup_of);
+    const asFiled = '<b>On the day #' + n + ' was filed' + (r.asOf ? ' (' + day(r.asOf) + ')' : '') + ', the desk answered:</b> ' + line + (t.dup_of ? (named ? ' <span class="c-fixed">It named the same issue.</span>' : ' <span class="c-new">It did not name #' + t.dup_of + ': a miss.</span>') : '');
+    line = dupe ? 'A maintainer closed #' + n + ' as a duplicate' + (t.dup_of ? ' of ' + link(t.dup_of) : '') + on(t.closed) + (t.decider ? ' (@' + esc(t.decider) + ')' : '') + '.' : '#' + n + ' itself was closed as completed' + on(t.closed) + '.';
+    next = asFiled;
+  }
   if (r.review === 'rejected' && shown) { line = 'Your proposal: this is not the same problem as ' + link(shown) + '.'; next = 'Escalated to a maintainer. Rechecking this report will not link it to ' + link(shown) + ' again, and similar reports will not be auto-linked there.'; }
   const m = shown ? (r.hit && r.match ? r.hit : r.candidates.find(c => c.n === shown) || r.proposed || (shown === r.possible ? r.possible_hit : null)) : null;
   const asOf = r.asOf ? (r.example ? 'as filed ' + day(r.asOf) : 'checked ' + day(r.asOf)) : '';
@@ -171,8 +179,8 @@ function renderTag(r) {
     r.band ? '<span>Meko match quality <b>' + esc(r.band) + '</b></span>' : '',
   ].join('');
   $('#out').innerHTML = '<article class="tag' + (r.match && !r.review ? ' proposal' : '') + (r.review === 'confirmed' ? ' torn' : '') + (r.review === 'rejected' ? ' rejected' : '') + '" id="tag">' +
-    '<div class="band ' + (BANDCLASS[v] || 'idle') + '"><span>' + (BAND[v] || 'Verdict') + '</span>' + (asOf ? '<span class="num">' + esc(asOf) + '</span>' : '') + '</div>' +
-    '<div class="tag-body">' + saved + '<div class="head"><p class="verdict-line">' + line + '</p>' + (m?.title && r.review !== 'rejected' ? '<p class="orig-title">' + esc(m.title) + '</p>' : '') +
+    '<div class="band ' + (v === 'decided' ? (/completed/i.test(r.today.reason || '') ? 'fixed' : 'known') : BANDCLASS[v] || 'idle') + '"><span>' + (BAND[v] || 'Verdict') + '</span>' + (asOf ? '<span class="num">' + esc(asOf) + '</span>' : '') + '</div>' +
+    '<div class="tag-body">' + saved + '<div class="head"><p class="verdict-line">' + line + '</p>' + (m?.title && r.review !== 'rejected' && !decided ? '<p class="orig-title">' + esc(m.title) + '</p>' : '') +
     (next ? '<p class="next">' + next + '</p>' : '') + todayLine(r) + '</div>' +
     pathHtml(r) +
     (r.why ? '<p class="why"><span class="hint">Recall agent:</span> ' + esc(r.why) + '</p>' : '') + (facts ? '<div class="facts">' + facts + '</div>' : '') + truth +
