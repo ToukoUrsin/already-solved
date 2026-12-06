@@ -1,0 +1,55 @@
+# The prediction ledger: every two hours, call every new yugabyte-db issue and commit the call before maintainers decide.
+name: watch
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Meko OSS (pinned)
+        run: |
+          curl -fsSL https://mekodata.ai/install.sh | sh -s -- --version 1.20261126.1 --no-service --non-interactive
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Base memory (tracker to 2026-12-03 + 382 dated maintainer decisions) and baseline corpus
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download watch-base -p meko-home.tgz -p corpus.json.gz -D /tmp
+          rm -rf ~/.meko && tar xzf /tmp/meko-home.tgz -C ~
+          meko start
+          for i in $(seq 1 90); do meko status 2>&1 | grep -qiE 'engine.*ready' && break; sleep 2; done
+          meko --version
+      - name: Fetch what changed on the tracker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SINCE=$(python3 -c "import json,datetime as d;s=json.load(open('ledger/state.json'))['last_fetch'] if __import__('os').path.exists('ledger/state.json') else '2026-12-03T00:00:00Z';print((d.datetime.fromisoformat(s.replace('Z','+00:00'))-d.timedelta(hours=6)).strftime('%Y-%m-%dT%H:%M:%SZ'))")
+          NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          mkdir -p ledger/state
+          python3 watch/fetch_updates.py yugabyte/yugabyte-db "$SINCE" /tmp/updates.jsonl
+          python3 watch/decisions.py /tmp/updates.jsonl ledger/state/issues.jsonl /tmp/updates.json
+          echo "{\"last_fetch\": \"$NOW\"}" > ledger/state.json
+      - name: Call new issues and score old calls
+        env:
+          LLM_API_KEY: ${{ secrets.RELAY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          CORPUS: /tmp/corpus.json.gz
+        run: MEKO_API_KEY=$(meko token) node watch/watch.mjs /tmp/updates.json
+      - name: Commit the ledger
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ledger
+          git diff --cached --quiet || { git commit -qm "ledger: $(date -u +%Y-%m-%dT%H:%MZ)"; git pull -q --rebase && git push -q; }
