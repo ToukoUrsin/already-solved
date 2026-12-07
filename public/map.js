@@ -4,7 +4,7 @@
   const cv = sec.querySelector('canvas'), ctx = cv.getContext('2d');
   const $ = id => document.getElementById(id);
   const qs = new URLSearchParams(location.search);
-  const DUR = (+qs.get('mapdur') || 14) * 1000, ONLY = +qs.get('only') || null, FOCUS = +qs.get('focus') || ONLY;
+  const DUR = (+qs.get('mapdur') || 14) * 1000, ONLY = +qs.get('only') || null, FOCUS = +qs.get('focus') || ONLY, HL = qs.get('hl');
   if (qs.has('film')) document.documentElement.classList.add('film');
   const C = { confirmed: '#5FD38D', same: '#7FB2FF', related: '#8C948A', missed: '#F0A36B', wrong: '#FF5A5A' };
   const fmt = n => n.toLocaleString('en-US');
@@ -46,11 +46,11 @@
       if (a.k === 'missed' && !showMissed) continue;
       if (a.k !== 'missed') { nl++; if (a.k === 'confirmed') nc++; }
       const q = arcPath(a); const fresh = Math.min(1, (curMin - a.t) / 1440 / 1.2);
-      const dim = (FOCUS || hover) && (FOCUS || hover.n) !== a.n;
+      const dim = HL ? a.k !== HL : (FOCUS || hover) && (FOCUS || hover.n) !== a.n;
       const draw01 = a.k === 'missed' ? 1 : Math.min(1, (curMin - a.t) / (1440 * 0.9) + .05);
       ctx.save(); ctx.beginPath();
       const steps = 40; for (let i = 0; i <= steps * draw01; i++) { const s = i / steps, xx = (1 - s) * (1 - s) * q.x1 + 2 * s * (1 - s) * q.cx + s * s * q.x2, yy = (1 - s) * (1 - s) * q.y + 2 * s * (1 - s) * q.cy + s * s * q.y; i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
-      if (a.k === 'missed') { ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(240,163,107,' + (dim ? .08 : .45) + ')'; ctx.lineWidth = 1; }
+      if (a.k === 'missed') { ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(240,163,107,' + (dim ? .08 : HL === 'missed' ? .95 : .45) + ')'; ctx.lineWidth = HL === 'missed' ? 1.8 : 1; }
       else if (a.k === 'confirmed') { ctx.strokeStyle = C.confirmed; ctx.globalAlpha = dim ? .15 : 1; ctx.lineWidth = W < 700 ? 1.8 : 2.6; ctx.shadowColor = C.confirmed; ctx.shadowBlur = dim ? 0 : 10 + (1 - fresh) * 14; }
       else { ctx.strokeStyle = C[a.k]; ctx.globalAlpha = dim ? .06 : (a.k === 'same' ? .55 + (1 - fresh) * .4 : .4); ctx.lineWidth = a.k === 'same' ? 1.3 : 1; }
       ctx.stroke(); ctx.restore();
@@ -83,7 +83,8 @@
     for (const k of ['confirmed', 'same', 'related', 'missed']) { const e = $('mapN_' + k); if (e) e.textContent = m.counts[k]; }
     $('mapKw').textContent = m.counts.keyword_confirmed; $('mapWrong').textContent = m.counts.wrong;
     size(); addEventListener('resize', () => { size(); redraw(); });
-    if (qs.has('film') || reduce) start(); else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { start(); o.disconnect(); } }, { threshold: .3 }).observe(sec);
+    window.__mapStart = start; if (HL) sec.classList.add('hl-' + HL);
+    if (qs.has('hold')) {} else if (qs.has('film') || reduce) start(); else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { start(); o.disconnect(); } }, { threshold: .3 }).observe(sec);
   });
   $('mapReplay').onclick = () => { done = false; started = false; hover = null; start(); };
   cv.addEventListener('pointermove', e => { if (!M || !done) return; const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; const g = geo();
