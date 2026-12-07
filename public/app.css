@@ -385,3 +385,6 @@ html.film .map-legend i{width:28px;height:4px}
 html.film .map-end{left:110px;right:110px;bottom:64px;font-size:24px}
 #map.only .map-legend,#map.only .map-end{visibility:hidden}
 #map.only .map-stats div:not(:first-child){visibility:hidden}
+
+.remember{margin:.6em 0 0;padding:.55em .8em;border-left:4px solid #2E7A4E;background:rgba(46,122,78,.08);border-radius:6px}
+.remember .hint{display:block;margin-top:.2em}

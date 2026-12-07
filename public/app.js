@@ -15,6 +15,7 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SERIES = { meko: { name: 'Already Solved (Meko memory + recall agent)', short: 'Already Solved', color: '#2448B8' }, bm25: { name: 'Keyword search (BM25) + the same recall agent', short: 'BM25 + agent', color: '#8C8576' }, github: { name: 'GitHub issue search on the title', short: 'GitHub search', color: '#C9C0AC' } };
 let busy = false, current = null, EX = [], NUM = null;
 
+const VID = (() => { try { let v = localStorage.getItem('vid'); if (!v) { v = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('vid', v); } return v; } catch { return null; } })(); // your own confirmations are remembered for you
 const BAND = { fixed: 'Already fixed', regressed: 'Fixed before, back again', known: 'Known problem, still open', closed: 'Seen before, closed unfixed', new: 'New problem: escalate', offtopic: 'Not a YugabyteDB report', rejected: 'Not the same: escalate', possible: 'Possibly a repeat: check', decided: 'Already decided on GitHub' };
 const BANDCLASS = { fixed: 'fixed', regressed: 'new', known: 'known', closed: 'known', new: 'new', offtopic: 'idle', rejected: 'new', possible: 'known' };
 const link = n => '<a href="' + issueUrl(n) + '" target="_blank" rel="noopener">#' + n + '</a>';
@@ -81,8 +82,11 @@ function pathHtml(r) {
   const mem = (mstats.length ? '<p class="small">' + mstats.join(' · ') + '</p>' : '') + (cands ? '<ol class="mini">' + cands + '</ol>' : '<p class="dim">Nothing retrieved.</p>');
   // 3 learning
   const L = (r.learning || []).filter(l => l && l.dup && l.orig);
-  const learnBody = L.length ? L.slice(0, 2).map(l => '<p>Maintainer ' + (l.decider ? '<b>@' + esc(l.decider) + '</b> ' : '') + 'closed ' + link(l.dup) + ' as a duplicate of ' + link(l.orig) + on(l.decided_at) + '.</p>').join('') + '<p class="small">Promoted to Meko collective memory by the curator agent.</p>'
-    : '<p class="dim">No maintainer Learning on this match. The recall agent decided from the issues alone.</p>';
+  const RM = r.remembered, hm = s => s ? ' at ' + String(s).slice(11, 16) + ' UTC' : '';
+  const learnBody = RM ? (RM.kind === 'yours' ? '<p>Your confirmation' + hm(RM.at) + ': a report like this is ' + link(RM.n) + '.</p>' : '<p>Maintainer ' + (RM.decider ? '<b>@' + esc(RM.decider) + '</b> ' : '') + 'closed ' + link(RM.dup) + ' as a duplicate of ' + link(RM.n) + on(RM.at) + '.</p>') +
+      '<p class="small">' + (RM.held ? 'Recalled by Meko and checked first. It holds, so nothing else was read.' : 'Recalled by Meko and checked first. Not this report, so the full list was read.') + '</p>'
+    : L.length ? L.slice(0, 2).map(l => '<p>Maintainer ' + (l.decider ? '<b>@' + esc(l.decider) + '</b> ' : '') + 'closed ' + link(l.dup) + ' as a duplicate of ' + link(l.orig) + on(l.decided_at) + '.</p>').join('') + '<p class="small">Promoted to Meko collective memory by the curator agent.</p>'
+    : '<p class="dim">No maintainer Learning on the issue it named. The recall agent decided from the issues alone.</p>';
   // 4 original
   const h = r.match ? (r.hit || (r.candidates || []).find(c => c.n === r.match) || { n: r.match }) : null;
   const conf = recall && num(recall.confidence) ? 'confidence ' + recall.confidence.toFixed(2) : num(r.confidence) ? 'confidence ' + r.confidence.toFixed(2) : '';
@@ -109,7 +113,7 @@ function pathHtml(r) {
   return '<ol class="path">' +
     node(0, 'report', 'Report', true, agentLine('Intake', intake), rep) +
     node(1, 'meko', 'Meko memory', true, agentLine('Meko', meko, meko?.tool), mem) +
-    node(2, 'learning', 'Learning', L.length > 0, '<p class="agent"><span class="who">Curator</span></p>', learnBody) +
+    node(2, 'learning', RM ? 'Remembered decision' : 'Learning', !!(RM && RM.held) || L.length > 0, '<p class="agent"><span class="who">' + (RM ? 'Meko memory' : 'Curator') + '</span></p>', learnBody) +
     node(3, 'orig', 'Original issue', !!h || !!(r.possible && !r.disputed), origAgents, orig) +
     node(4, 'docs', 'Docs passage', !!(d && d.title), '<p class="agent"><span class="who">Meko</span><span class="meta">knowledge base</span></p>', docBody) + '</ol>' +
     (tot.length || conv ? '<p class="totals">' + (tot.length ? '<span>Total: ' + tot.join(' · ') + '</span>' : '') + conv + '</p>' : '');
@@ -118,6 +122,11 @@ function light(el) {
   const p = el && el.querySelector('.path:not(.idle)'); if (!p) return;
   if (reduced()) { p.classList.add('go'); return; }
   requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('go')));
+}
+function rememberLine(r) { // Never solve it twice: a decision already made, recalled by Meko, checked first
+  const R = r.remembered; if (!R || !R.held || r.example) return '';
+  const who = R.kind === 'yours' ? 'your confirmation' + (R.at ? ' from ' + String(R.at).slice(11, 16) + ' UTC' : '') + ' that a report like this is ' + link(R.n) : (R.decider ? '@' + esc(R.decider) + '\'s' : 'a maintainer\'s') + ' decision that ' + link(R.dup) + ' is a duplicate of ' + link(R.n);
+  return '<p class="remember"><b>Remembered.</b> Meko recalled ' + who + '. The agent checked only that: <span class="num">1</span> issue read, <span class="num">' + (r.tokens_total || r.tokens || 0).toLocaleString('en-US') + '</span> LLM tokens, no second pass.' + (R.kind === 'yours' ? ' <span class="hint">Your confirmations are remembered for you only; for other visitors they stay a note.</span>' : '') + '</p>';
 }
 function todayLine(r) { // what GitHub says about a checked issue now; the verdict is as of its filing day
   const t = r.today, n = r.query?.n; if (!t || !n || r.example || t.decided) return '';
@@ -165,7 +174,7 @@ function renderTag(r) {
     const target = r.match || r.proposed?.n;
     actions = '<div class="review"><h3>Your review <span class="hint">written to Meko memory, undoable</span></h3><div class="actions">' + (target ? '<button id="confirm">Propose: same as #' + target + '</button><button class="ghost" id="reject">Propose: not the same</button>' : '') +
       '<form class="linkform" id="linkform"><label for="orig" class="hint">' + (target ? 'Or propose the right original' : 'Know the original? Propose it') + '</label><span class="row"><input id="orig" type="text" inputmode="numeric" placeholder="Issue number" autocomplete="off"' + (!target && r.possible ? ' value="' + r.possible + '"' : '') + '><button class="ghost" type="submit">Save proposal</button></span></form>' +
-      '<p class="hint demo">Your review goes into Meko memory (memory_add), logged and undoable, and the recall agent reads it as a visitor\'s note on the next similar report. It cannot overrule a maintainer: only real maintainers\' decisions on GitHub are promoted to Meko as Learnings.</p></div></div>';
+      '<p class="hint demo">Your review goes into Meko memory (memory_add), logged and undoable. Your next report of the same problem is checked against it first; for other visitors it is only a note. It never overrules a maintainer: only real maintainers\' decisions on GitHub are promoted to Meko collective memory as Learnings.</p></div></div>';
   }
   const cands = r.candidates.length ? '<div class="cands"><h3>Earlier issues Meko recalled</h3>' + r.candidates.map(c =>
     '<div class="cand' + (c.n === shown || c.n === r.via ? ' pick' : '') + '"><a class="num" href="' + issueUrl(c.n) + '" target="_blank" rel="noopener">#' + c.n + '</a><span class="t" title="' + esc(c.title || c.text) + '">' + esc(c.title || c.text) + '</span><span class="chips">' + (num(c.score) && c.score > 0 ? '<span class="num sc">' + c.score.toFixed(2) + '</span>' : '') + (c.confirmed ? '<span class="conf" title="A real maintainer decision about this issue, promoted to Meko as a Learning">Learning</span>' : '') + statusChip(c) + '</span></div>').join('') + '</div>' : '';
@@ -175,12 +184,12 @@ function renderTag(r) {
   const historyHtml = r.reviews?.length ? '<div class="history"><h3>Review log</h3><ul>' + r.reviews.map(x => '<li><span class="num">' + esc(String(x.at).slice(0, 16).replace('T', ' ')) + '</span> ' + esc(x.reviewer || 'visitor') + ': ' + esc(x.action) + (x.issue ? ' #' + x.issue : '') + '</li>').join('') + '</ul></div>' : '';
   const more = cands || docs || trace || historyHtml ? '<details class="more"><summary>Candidates and every step</summary>' + cands + docs + trace + historyHtml + '</details>' : '';
   const facts = [
-    num(r.confidence) ? '<span>Recall agent confidence <b class="num">' + r.confidence.toFixed(2) + '</b>' + (num(r.threshold) ? ' <span class="hint">(links at ' + r.threshold + ')</span>' : '') + '</span>' : '',
+    num(r.confidence) ? '<span>Recall agent confidence <b class="num">' + r.confidence.toFixed(2) + '</b>' + (num(r.threshold) ? ' <span class="hint">(links at ' + r.threshold + ')</span>' : '') + (!r.match && r.possible && num(r.threshold) && r.confidence >= r.threshold ? ' <span class="hint">· the second check overruled it: related, not the same</span>' : '') + '</span>' : '',
     r.band ? '<span>Meko match quality <b>' + esc(r.band) + '</b></span>' : '',
   ].join('');
   $('#out').innerHTML = '<article class="tag' + (r.match && !r.review ? ' proposal' : '') + (r.review === 'confirmed' ? ' torn' : '') + (r.review === 'rejected' ? ' rejected' : '') + '" id="tag">' +
     '<div class="band ' + (v === 'decided' ? (/completed/i.test(r.today.reason || '') ? 'fixed' : 'known') : BANDCLASS[v] || 'idle') + '"><span>' + (BAND[v] || 'Verdict') + '</span>' + (asOf ? '<span class="num">' + esc(asOf) + '</span>' : '') + '</div>' +
-    '<div class="tag-body">' + saved + '<div class="head"><p class="verdict-line">' + line + '</p>' + (m?.title && r.review !== 'rejected' && !decided ? '<p class="orig-title">' + esc(m.title) + '</p>' : '') +
+    '<div class="tag-body">' + saved + '<div class="head"><p class="verdict-line">' + line + '</p>' + rememberLine(r) + (m?.title && r.review !== 'rejected' && !decided ? '<p class="orig-title">' + esc(m.title) + '</p>' : '') +
     (next ? '<p class="next">' + next + '</p>' : '') + todayLine(r) + '</div>' +
     pathHtml(r) +
     (r.why ? '<p class="why"><span class="hint">Recall agent:</span> ' + esc(r.why) + '</p>' : '') + (facts ? '<div class="facts">' + facts + '</div>' : '') + truth +
@@ -196,7 +205,7 @@ function renderTag(r) {
   if (live && history.replaceState) history.replaceState(null, '', '?t=' + r.ticket);
 }
 function stampText(r) {
-  if (r.review === 'confirmed') return '<b>Saved to Meko memory.</b> The curator stored your proposal' + (r.memory_id ? ' as <span class="mono">' + esc(String(r.memory_id).slice(0, 8)) + '</span>' : '') + '. The recall agent sees it as a visitor\'s note on similar reports, never as a maintainer decision. <button class="link" id="undo" type="button">Undo</button>';
+  if (r.review === 'confirmed') return '<b>Saved to Meko memory.</b> The curator stored your proposal' + (r.memory_id ? ' as <span class="mono">' + esc(String(r.memory_id).slice(0, 8)) + '</span>' : '') + '. <b>Now paste the same problem in other words:</b> Meko recalls your confirmation and the desk checks only #' + (r.match_number || r.match || r.proposed?.n || '') + ' first. For other visitors it stays a note, never a maintainer decision. <button class="link" id="undo" type="button">Undo</button>';
   if (r.review === 'rejected') return '<b>Rejection saved to Meko memory.</b> ' + (r.memory_id ? 'The curator stored “not the same problem” in Meko as <span class="mono">' + esc(String(r.memory_id).slice(0, 8)) + '</span>. Rechecking this report will not link it there, and the recall agent reads the rejection as a visitor\'s note on similar reports. <button class="link" id="undo" type="button">Undo</button>' : 'Nothing was proposed, so nothing was stored.');
   return '';
 }
@@ -210,7 +219,7 @@ async function doReview(action, issue) {
   } catch (e) { $('#err').textContent = e.message; document.querySelectorAll('#tag button').forEach(b => b.disabled = false); }
 }
 async function post(url, data) {
-  const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+  const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(VID ? { ...data, visitor: VID } : data) });
   let j; try { j = await res.json(); } catch { throw new Error('The server did not answer. Try again in a moment.'); }
   if (!res.ok) throw new Error(j.error || 'Request failed.');
   return j;

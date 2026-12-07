@@ -52,10 +52,11 @@ http.createServer(async (req, res) => {
         input = { title, body: text, source: 'paste' };
       }
       const ip = req.headers['fly-client-ip'] || req.socket.remoteAddress;
-      const key = JSON.stringify(input);
+      const vid = /^[a-z0-9-]{8,40}$/i.test(String(b.visitor || '')) ? String(b.visitor) : null; // a random id the page keeps, so your own confirmations are remembered for you
+      const key = JSON.stringify(input) + '|' + (vid || '');
       if (!inflight.has(key)) {
         if (limited(ip)) return send(res, 429, { error: 'Sixty checks an hour per visitor. Try again later.' });
-        inflight.set(key, triage(input, { force: !!b.force }).finally(() => setTimeout(() => inflight.delete(key), 1000)));
+        inflight.set(key, triage(input, { force: !!b.force, visitor: vid }).finally(() => setTimeout(() => inflight.delete(key), 1000)));
       }
       return send(res, 200, await inflight.get(key));
     }
@@ -64,7 +65,7 @@ http.createServer(async (req, res) => {
       if (!['confirm', 'reject', 'link', 'undo'].includes(b.action)) return send(res, 400, { error: 'action must be confirm, reject, link or undo' });
       const ip = req.headers['fly-client-ip'] || req.socket.remoteAddress;
       if (limited('r' + ip)) return send(res, 429, { error: 'Too many reviews from you this hour.' });
-      return send(res, 200, await review(+b.ticket, b.action, { issue: b.issue }));
+      return send(res, 200, await review(+b.ticket, b.action, { issue: b.issue, visitor: /^[a-z0-9-]{8,40}$/i.test(String(b.visitor || '')) ? String(b.visitor) : null }));
     }
     const tm = u.pathname.match(/^\/api\/ticket\/(\d+)$/);
     if (tm) return send(res, 200, await getTicket(+tm[1]));
