@@ -81,6 +81,7 @@ browser ──> server.mjs (Fly.io)
              ├─ Meko memory_search + knowledgebase_search: 8,957 issues in memory, YugabyteDB docs,
              │                       maintainer decisions as Learnings (context_search on Meko OSS for the test and the ledger)
              ├─ drop anything filed, or decided, after the report (no peeking)
+             ├─ desk only (not in the replay): issues the report cites, and an earlier issue with the same title, are read as candidates too
              ├─ Status ledger ── Meko AMP Postgres (30,674 issues: closed when, by which PR or commit,
              │                   closed as a duplicate of what) → follow the duplicate chain to the issue still tracked
              ├─ Recall agent (the only LLM step)

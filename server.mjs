@@ -40,6 +40,8 @@ http.createServer(async (req, res) => {
       const ref = String(b.ref || '').trim();
       const gh = ref.match(/github\.com\/([^/\s]+)\/([^/\s#?]+)\/(?:issues|pull)\/(\d+)/i);
       if (gh && (gh[1].toLowerCase() + '/' + gh[2].toLowerCase()) !== 'yugabyte/yugabyte-db') return send(res, 400, { error: 'That link is to ' + gh[1] + '/' + gh[2] + '. This desk only knows the yugabyte/yugabyte-db tracker.' });
+      const pr = ref.match(/github\.com\/yugabyte\/yugabyte-db\/pull\/(\d+)/i);
+      if (pr) return send(res, 400, { error: 'That is a pull request link (#' + pr[1] + '), not an issue. Give the issue it fixes, or paste the report below.' });
       // #123, 123, issue 123, issue #123, GH-123, yugabyte/yugabyte-db#123, issue links (any suffix), pull request links
       const num = gh ? [null, gh[3]] : ref.replace(/^(yugabyte\/)?yugabyte-db\s*/i, '').match(/^(?:issues?|gh|no\.?|number)?\s*[-#:]?\s*#?\s*(\d{1,9})\.?$/i);
       if (num) { input = { ...(await fetchIssue(+num[1])), source: 'github' }; if (input.filed < '2025-04-01') return send(res, 400, { error: '#' + input.n + ' was filed on ' + input.filed.slice(0, 10) + ', before team memory starts (issues filed since 2025-04-01), so there is nothing earlier to compare it with. Try a newer issue.' }); }
