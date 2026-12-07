@@ -1,0 +1,28 @@
+Connecting to fdaa:df:14d6:a7b:44b:aea8:1bb3:2...
+28563 full fixed true 692 1 28532 true
+28568 full known true 752 1 28297 true
+28820 full known true 715 1 28297 true
+28930 full fixed true 718 1 28877 true
+29006 full known true 589 1 29005 true
+29953 full known true 3171 6 29869 false
+30036 full known true 609 1 29960 true
+30168 full fixed true 451 1 30077 true
+30704 full known true 680 1 27235 true
+31683 full known true 640 1 29461 true
+31747 full fixed true 706 1 31219 true
+32371 full regressed true 769 1 32302 true
+32449 full known true 784 1 32375 true
+33031 full known true 601 1 33030 true
+33243 full known true 688 1 32600 true
+33468 full fixed true 753 1 33458 true
+33925 full known true 826 1 33665 true
+33929 full regressed true 756 1 33746 true
+33994 full known true 514 1 33728 true
+34071 full known true 695 1 28048 true
+34438 full known true 700 1 31827 true
+35011 full known true 712 1 34298 true
+35783 full known true 818 1 33068 true
+35803 full known true 3896 6 35001 false
+36188 full known true 671 1 35620 true
+36590 full known true 706 1 35942 true
+Error: ssh shell: wait: remote command exited without exit status or exit signal

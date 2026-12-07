@@ -22,7 +22,19 @@ Paired on the same issues: Meko caught 5 maintainer duplicates keyword search mi
 
 Plainly: the desk is careful rather than complete. It caught about a third of the maintainer duplicates and named no wrong original, and 86% of its repeat calls (95% CI 76%–92%) are the same problem either by a maintainer's decision or by the blind labeler. Turning maintainer decisions into Learnings made no measurable difference in this window (Learnings on and off gave the same 15 catches).
 
-**Never solve it twice, on this desk.** In that window maintainers rarely decided the same problem twice, so we also reused the 34 reworded repeat reports of our first repeat test (`scripts/repeat_v2.mjs`, method fixed before the run in `results/repeat-v2/METHOD.md`, rows in `results/repeat-v2/runs.jsonl`). Each was checked twice, with the same as-of time: once with its own maintainer decision hidden, once with that decision in Meko as a Learning. With the decision in memory the desk named the right original in 21 of 34 instead of 16 (linked 10 instead of 9, "possibly" 11 instead of 7), and the one wrong link went away (1 → 0). One verdict flipped from "new" to the right original (#31683 → #29461). It was not cheaper: this desk reads five candidates for every report (median 5 both times, 1,788 vs 1,778 tokens) so that live answers and the replay follow one path; the first version's one-candidate shortcut on repeats is not in this version.
+**Never solve it twice, on this desk.** When a maintainer marks a report as a duplicate, the curator stores that decision in Meko as a Learning with the decided report's own words. When the same problem comes back in other words, Meko recalls the decision and the agent checks the report against that decision only (`verifyRepeat`); if it holds, nothing else is read and no second check runs; if not, the full path runs. We reused the 34 reworded repeat reports of the earlier repeat tests (a maintainer really closed each original report as a duplicate) and checked each three ways, same as-of time, one run each, method fixed before each run (`results/repeat-v3/METHOD.md`, rows in `runs.jsonl`, `base.jsonl`, `full.jsonl`):
+
+| | Nothing about the case in memory | Decided report in Meko, no Learning (strongest fair baseline) | Plus the decision as a Learning (the live desk) |
+|---|---|---|---|
+| Linked to the right issue | 10 of 34 | 34 of 34 | 33 of 34 |
+| Right original named (linked or "possibly") | 16 | 34 | 34 |
+| Linked to a wrong issue | 0 | 0 | 0 |
+| Issues the agent read (median) | 5 | 5 | 1 |
+| LLM tokens, every step (median) | 2,622 | 2,868 | 714 |
+| Second check run | 21 | 32 | 7 |
+| Seconds (median) | 5.5 | 5.7 | 3.9 |
+
+Plain memory was already right on all 34; the Learning did not add accuracy (one case, #38659, went from a link to "possibly" with the same issue). Its gain is cost: about a quarter of the tokens, one issue read, and the second check skipped when the decision holds. With the decided report hidden too, the Learning alone took the desk from 10 to 29 right links. The first live-condition run was cut at case 26 when the staging machine stopped (log kept in `full.attempt1.log`); the reported run is the complete rerun. Earlier versions of this test (`results/repeat-v2/`) used the full path for every report and found no cost gain.
 
 **The live desk, on Meko Cloud, on the same 47.** The full replay used Meko OSS because Meko Cloud Free allows 1,000 searches in total. The desk on the site uses Meko Cloud, so it was run on the 47 maintainer duplicates as of each one's filing time (`scripts/cloud_test.mjs`, `results/cloud-test.jsonl`): 15 caught, 0 wrong originals, 9 more answered "possibly" with the right issue and 2 "possibly" with a wrong one, 21 missed; the right issue was in its top five 37 times. Keyword search caught 10 of the same 47. Only the Cloud desk caught #35307, #35582, #36590, #36613, #36839, #39237; only keyword search caught #35011. Median 1,770 LLM tokens per check.
 
@@ -85,8 +97,9 @@ browser ──> server.mjs (Fly.io)
              ├─ Status ledger ── Meko AMP Postgres (30,674 issues: closed when, by which PR or commit,
              │                   closed as a duplicate of what) → follow the duplicate chain to the issue still tracked
              ├─ Recall agent (the only LLM step)
-             │    stored maintainer decision on top? → check the report against that decision only
-             │    otherwise                         → read the top 5, propose one only if "same" at 0.9
+             │    a decision Meko recalls (a maintainer's Learning, or your own confirmation)?
+             │         → check the report against that decision only; if it holds: 1 issue read, no second check
+             │    otherwise → read the top 5, propose one only if "same" at 0.9
              ├─ Second check (same LLM): read both full reports; the link stands only if it says "duplicate",
              │                           else "possibly #N" and the report goes to a maintainer
              ├─ verdict: already fixed / regression (fixed, back on a newer build) / known open / closed unfixed / possibly a repeat / new / not YugabyteDB

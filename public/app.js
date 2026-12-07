@@ -417,6 +417,7 @@ function earlier(N) {
       '<p class="hint" style="margin-top:8px">' + esc(R.what || '') + ' Same desk code, same threshold.' + (num(w.fast) ? ' Repeat runs took the fast path (one candidate) in ' + w.fast + ' of ' + R.n + ' cases.' : '') + (R.examples?.length ? ' Open one: ' + R.examples.map(e => '<a href="/?t=' + e.cold_ticket + '">first time</a> / <a href="/?t=' + e.warm_ticket + '">repeat</a> (#' + e.n + ')').join(', ') + '.' : '') + '</p>'; }
 }
 function twiceSection(N) {
+  if (N.repeat_v3?.cold && N.repeat_v3?.warm) return twiceSection3(N);
   const R = N.repeat_v2; if (!R?.cold || !R?.warm) return;
   const c = R.cold, w = R.warm, row = (l, a, b, hi) => '<tr' + (hi ? ' class="us"' : '') + '><th scope="row">' + l + '</th><td class="num">' + a + '</td><td class="num">' + b + '</td></tr>';
   $('#twiceLede').innerHTML = 'Once a maintainer decides that one report repeats another, the curator stores that decision in Meko as a Learning. Does the next report of the same problem get the right answer? We took the ' + int(R.n) + ' reworded repeat reports from our first repeat test and checked each twice on this desk: once with its maintainer decision hidden, once with it in memory.';
@@ -428,6 +429,23 @@ function twiceSection(N) {
   const call = x => x.match ? 'linked #' + x.match : x.possible ? '“possibly” #' + x.possible : 'new, no pick';
   $('#twiceList').innerHTML = (R.changed || []).map(x => '<li><span class="pair">' + link(x.n) + ' <span class="arr" aria-hidden="true">→</span> ' + link(x.orig) + '</span><span class="tt">hidden: <a href="/?t=' + esc(x.cold.ticket) + '">' + call(x.cold) + '</a> · in Meko: <a href="/?t=' + esc(x.warm.ticket) + '">' + call(x.warm) + '</a></span><span class="small ' + (x.better ? 'c-fixed' : x.worse ? 'c-new' : '') + '">' + (x.better ? (x.cold.match && !x.warm.match ? 'better: wrong link withdrawn' : 'better: right original named') : x.worse ? 'worse' : 'neither right') + '</span></li>').join('');
   $('#twiceNote').innerHTML = esc(R.what || '') + ' Not cheaper: this desk reads five candidates for every report so that live answers and the replay follow one path. The first version took a one-candidate shortcut on repeats (results below, under the earlier test).';
+  $('#twiceBox').hidden = false;
+}
+function twiceSection3(N) { // never solve it twice, v3: a remembered decision is checked first
+  const R = N.repeat_v3, c = R.cold, p = R.plain, f = R.full;
+  if (!p || !f) return;
+  const cols = [['Nothing about the case in memory', c], ['Decided report in Meko memory, no Learning', p], ['Plus the decision as a Learning (the live desk)', f]];
+  const row = (l, g, hi) => '<tr' + (hi ? ' class="us"' : '') + '><th scope="row">' + l + '</th>' + cols.map(([, x]) => '<td class="num">' + g(x) + '</td>').join('') + '</tr>';
+  $('#twiceLede').innerHTML = 'Once a maintainer decides that one report repeats another, the curator stores that decision in Meko as a Learning, with the decided report\'s own words. When the same problem comes back in other words, Meko recalls the decision and the agent checks only that; if it holds, nothing else is read and no second check runs. We took the ' + int(R.n) + ' reworded repeat reports from our earlier repeat tests and checked each three times. The middle column is the strongest fair baseline: the decided report is already in Meko memory and the ledger knows how it was closed, just no Learning.';
+  $('#twiceTable').innerHTML = '<thead><tr><th scope="col"></th>' + cols.map(([h]) => '<th scope="col">' + h + '</th>').join('') + '</tr></thead><tbody>' +
+    row('Linked to the right issue', x => int(x.linked_right) + ' of ' + int(R.n), true) +
+    row('Right original named (linked or “possibly”)', x => int(x.right_named)) + row('Linked to a wrong issue', x => int(x.linked_wrong)) +
+    row('Its own decision recalled and held', x => x === f ? int(x.held) : '–') +
+    row('Issues the agent read (median)', x => x.median_read) + row('LLM tokens, every step (median)', x => int(Math.round(x.median_tokens)), true) +
+    row('Second check run', x => int(x.second_checks)) + row('Seconds (median)', x => x.median_seconds) + '</tbody>';
+  const call = x => x.match ? 'linked #' + x.match : x.possible ? '“possibly” #' + x.possible : 'new, no pick';
+  $('#twiceList').innerHTML = (R.plain_vs_full || []).map(x => '<li><span class="pair">' + link(x.n) + ' <span class="arr" aria-hidden="true">→</span> ' + link(x.orig) + '</span><span class="tt">no Learning: <a href="/?t=' + esc(x.plain.ticket) + '">' + call(x.plain) + '</a> · with it: <a href="/?t=' + esc(x.full.ticket) + '">' + call(x.full) + '</a></span><span class="small ' + (x.better ? 'c-fixed' : x.worse ? 'c-new' : '') + '">' + (x.better ? 'better' : x.worse ? 'worse' : 'same outcome') + '</span></li>').join('') || '<li class="hint">None: every call was the same.</li>';
+  $('#twiceNote').innerHTML = 'Plain memory was as right or righter (' + int(p.linked_right) + ' vs ' + int(f.linked_right) + ' linked); the Learning\'s gain is cost: ' + int(Math.round(p.median_tokens)) + ' → ' + int(Math.round(f.median_tokens)) + ' median LLM tokens, ' + p.median_read + ' → ' + f.median_read + ' issue read, second check ' + int(p.second_checks) + ' → ' + int(f.second_checks) + ' times. With the decided report hidden as well, the Learning alone still linked ' + int(R.warm.linked_right) + ' (' + int(c.linked_right) + ' without it). ' + esc(R.what || '') + ' Try it on the desk: confirm a link, then paste the same problem in other words.';
   $('#twiceBox').hidden = false;
 }
 loadNumbers().then(N => {
