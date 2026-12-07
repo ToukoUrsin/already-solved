@@ -1532,9 +1532,477 @@
   ],
   "what": "The 34 reworded repeat reports of the first version's repeat test, unchanged. Cold: the report itself hidden and the Learning recording its maintainer decision ignored. Warm: the same check with that Learning in Meko. Same as-of time (one minute after the maintainer decision), same code, no re-runs."
  },
+ "repeat_v3": {
+  "n": 34,
+  "cold": {
+   "linked_right": 10,
+   "linked_wrong": 0,
+   "possible_right": 6,
+   "right_named": 16,
+   "unlinked": 24,
+   "median_tokens": 2622,
+   "median_read": 5,
+   "median_seconds": 5.5,
+   "second_checks": 21,
+   "recalled": 5,
+   "recalled_own": 0,
+   "held": 1,
+   "held_right": 1
+  },
+  "warm": {
+   "linked_right": 29,
+   "linked_wrong": 0,
+   "possible_right": 3,
+   "right_named": 32,
+   "unlinked": 5,
+   "median_tokens": 708.5,
+   "median_read": 1,
+   "median_seconds": 4.7,
+   "second_checks": 5,
+   "recalled": 29,
+   "recalled_own": 27,
+   "held": 27,
+   "held_right": 27
+  },
+  "plain": {
+   "linked_right": 34,
+   "linked_wrong": 0,
+   "possible_right": 0,
+   "right_named": 34,
+   "unlinked": 0,
+   "median_tokens": 2868,
+   "median_read": 5,
+   "median_seconds": 5.7,
+   "second_checks": 32,
+   "recalled": 6,
+   "recalled_own": 0,
+   "held": 2,
+   "held_right": 2,
+   "n": 34
+  },
+  "full": {
+   "linked_right": 33,
+   "linked_wrong": 0,
+   "possible_right": 1,
+   "right_named": 34,
+   "unlinked": 1,
+   "median_tokens": 713.5,
+   "median_read": 1,
+   "median_seconds": 3.9,
+   "second_checks": 7,
+   "recalled": 29,
+   "recalled_own": 27,
+   "held": 27,
+   "held_right": 27,
+   "n": 34
+  },
+  "plain_vs_full": [
+   {
+    "n": 38659,
+    "orig": 37987,
+    "plain": {
+     "verdict": "known",
+     "match": 37987,
+     "possible": null,
+     "ticket": "676"
+    },
+    "full": {
+     "verdict": "new",
+     "match": null,
+     "possible": 37987,
+     "ticket": "759"
+    },
+    "better": false,
+    "worse": true
+   }
+  ],
+  "changed": [
+   {
+    "n": 28563,
+    "orig": 28532,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "600"
+    },
+    "warm": {
+     "verdict": "fixed",
+     "match": 28532,
+     "possible": null,
+     "ticket": "601",
+     "held": true
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 28930,
+    "orig": 28877,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": 28730,
+     "ticket": "606"
+    },
+    "warm": {
+     "verdict": "fixed",
+     "match": 28877,
+     "possible": null,
+     "ticket": "607",
+     "held": true
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 29953,
+    "orig": 29869,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "610"
+    },
+    "warm": {
+     "verdict": "new",
+     "match": null,
+     "possible": 29869,
+     "ticket": "611",
+     "held": false
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 30036,
+    "orig": 29960,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "612"
+    },
+    "warm": {
+     "verdict": "known",
+     "match": 29960,
+     "possible": null,
+     "ticket": "613",
+     "held": true
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 30168,
+    "orig": 30077,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "614"
+    },
+    "warm": {
+     "verdict": "fixed",
+     "match": 30077,
+     "possible": null,
+     "ticket": "615",
+     "held": true
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 30704,
+    "orig": 27235,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": 30367,
+     "ticket": "616"
+    },
+    "warm": {
+     "verdict": "known",
+     "match": 27235,
+     "possible": null,
+     "ticket": "617",
+     "held": true
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 31683,
+    "orig": 29461,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "618"
+    },
+    "warm": {
+     "verdict": "known",
+     "match": 29461,
+     "possible": null,
+     "ticket": "619",
+     "held": true
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 31747,
+    "orig": 31219,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "620"
+    },
+    "warm": {
+     "verdict": "fixed",
+     "match": 31219,
+     "possible": null,
+     "ticket": "622",
+     "held": true
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 32371,
+    "orig": 32302,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "623"
+    },
+    "warm": {
+     "verdict": "regressed",
+     "match": 32302,
+     "possible": null,
+     "ticket": "624",
+     "held": true
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 32449,
+    "orig": 32375,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": 32375,
+     "ticket": "625"
+    },
+    "warm": {
+     "verdict": "known",
+     "match": 32375,
+     "possible": null,
+     "ticket": "627",
+     "held": true
+    },
+    "better": false,
+    "worse": false
+   },
+   {
+    "n": 33031,
+    "orig": 33030,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "628"
+    },
+    "warm": {
+     "verdict": "known",
+     "match": 33030,
+     "possible": null,
+     "ticket": "629",
+     "held": true
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 33243,
+    "orig": 32600,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": 32600,
+     "ticket": "630"
+    },
+    "warm": {
+     "verdict": "known",
+     "match": 32600,
+     "possible": null,
+     "ticket": "631",
+     "held": true
+    },
+    "better": false,
+    "worse": false
+   },
+   {
+    "n": 33468,
+    "orig": 33458,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": 33458,
+     "ticket": "632"
+    },
+    "warm": {
+     "verdict": "fixed",
+     "match": 33458,
+     "possible": null,
+     "ticket": "633",
+     "held": true
+    },
+    "better": false,
+    "worse": false
+   },
+   {
+    "n": 33925,
+    "orig": 33665,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": 33926,
+     "ticket": "634"
+    },
+    "warm": {
+     "verdict": "known",
+     "match": 33665,
+     "possible": null,
+     "ticket": "635",
+     "held": true
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 33929,
+    "orig": 33746,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "636"
+    },
+    "warm": {
+     "verdict": "regressed",
+     "match": 33746,
+     "possible": null,
+     "ticket": "642",
+     "held": true
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 34438,
+    "orig": 31827,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": 33920,
+     "ticket": "657"
+    },
+    "warm": {
+     "verdict": "known",
+     "match": 31827,
+     "possible": null,
+     "ticket": "662",
+     "held": true
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 35011,
+    "orig": 34298,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": 34298,
+     "ticket": "664"
+    },
+    "warm": {
+     "verdict": "known",
+     "match": 34298,
+     "possible": null,
+     "ticket": "669",
+     "held": true
+    },
+    "better": false,
+    "worse": false
+   },
+   {
+    "n": 35803,
+    "orig": 35001,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": null,
+     "ticket": "679"
+    },
+    "warm": {
+     "verdict": "known",
+     "match": 35001,
+     "possible": null,
+     "ticket": "683",
+     "held": true
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 36188,
+    "orig": 35620,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": 34329,
+     "ticket": "684"
+    },
+    "warm": {
+     "verdict": "known",
+     "match": 35620,
+     "possible": null,
+     "ticket": "685",
+     "held": true
+    },
+    "better": true,
+    "worse": false
+   },
+   {
+    "n": 38961,
+    "orig": 34197,
+    "cold": {
+     "verdict": "new",
+     "match": null,
+     "possible": 38904,
+     "ticket": "696"
+    },
+    "warm": {
+     "verdict": "known",
+     "match": 34197,
+     "possible": null,
+     "ticket": "697",
+     "held": true
+    },
+    "better": true,
+    "worse": false
+   }
+  ],
+  "what": "The 34 reworded repeat reports of the earlier repeat tests, unchanged. Decision hidden: the report itself hidden and every Learning about it ignored. Decision in Meko: the curator stored the maintainer's real decision with the decided report's own words, then the same check ran again. Same as-of time (one minute after the maintainer decision), same code, one run. Plain memory: the decided report in Meko as an ordinary issue and the ledger knowing how it was closed, Learnings ignored (the strongest fair baseline). Live desk: the same plus the decision as a Learning."
+ },
  "ledger_prereg": {
   "start": "2026-12-07T18:00:00Z"
  },
- "v2_measured_at": "2026-12-07T00:33:44.472Z",
- "v2_commit": "36ec59c"
+ "v2_measured_at": "2026-12-07T02:38:09.578Z",
+ "v2_commit": "f595b7c"
 }
