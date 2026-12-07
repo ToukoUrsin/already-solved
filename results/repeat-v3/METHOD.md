@@ -14,3 +14,9 @@
 - Why: "decision hidden" also hides the decided report C itself, so it is the desk with no memory of the case at all. The strongest fair baseline is the desk with plain memory: C in Meko as an ordinary earlier issue and the status ledger knowing C was closed as a duplicate of A, but no remembered decision (every Learning about C ignored).
 - Script: `scripts/repeat_v3_base.mjs`, same 34 rewordings, same as-of times, same code, one run, no case dropped.
 - Reported next to the two v3 arms with the same measures.
+
+## Live-condition arm (added 2026-12-07 02:33 UTC, after the v3 and baseline runs, before this arm ran)
+
+- Why: the v3 "decision in Meko" arm keeps C hidden, so it cannot be compared with the baseline, which sees C. On the live desk both exist: the decided report as an ordinary issue and the decision as a Learning.
+- Script: `scripts/repeat_v3_full.mjs`: C visible, ledger, and the Learnings written by the v3 run (some cases hold two copies of their Learning, from the interrupted first attempt). Same 34 rewordings, same as-of times, same code, one run, no case dropped.
+- The question it answers: with the decision stored as a Learning, is the desk as right as with plain memory, and how much cheaper?
