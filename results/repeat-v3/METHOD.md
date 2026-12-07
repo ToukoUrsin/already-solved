@@ -8,3 +8,9 @@
 - Warm: C' checked again, C still hidden.
 - Same as-of time for both runs: one minute after the maintainer's decision.
 - Reported: linked to the right issue, linked to a wrong issue, "possibly" with the right issue, escalated; every LLM token of the check, issues the agent read, and wall time (medians); how often the remembered decision was recalled and held. One run, no re-runs, no case dropped after the run.
+
+## Baseline arm (added 2026-12-07 02:22 UTC, while the v3 run was going, before this arm ran)
+
+- Why: "decision hidden" also hides the decided report C itself, so it is the desk with no memory of the case at all. The strongest fair baseline is the desk with plain memory: C in Meko as an ordinary earlier issue and the status ledger knowing C was closed as a duplicate of A, but no remembered decision (every Learning about C ignored).
+- Script: `scripts/repeat_v3_base.mjs`, same 34 rewordings, same as-of times, same code, one run, no case dropped.
+- Reported next to the two v3 arms with the same measures.
