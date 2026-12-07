@@ -388,3 +388,7 @@ html.film .map-end{left:110px;right:110px;bottom:64px;font-size:24px}
 
 .remember{margin:.6em 0 0;padding:.55em .8em;border-left:4px solid #2E7A4E;background:rgba(46,122,78,.08);border-radius:6px}
 .remember .hint{display:block;margin-top:.2em}
+
+.cta-m{display:none}
+@media (max-width:860px){.cta-m{display:inline-flex;align-items:center;margin-left:auto;padding:8px 12px;border-radius:8px;background:#1B1A17;color:#FFFDF8;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}}
+html.film .cta-m{display:none}
