@@ -362,14 +362,14 @@ const REPO_RAW = 'https://raw.githubusercontent.com/ToukoUrsin/already-solved/ma
 function ledgerBox(N) {
   const start = N.ledger_prereg?.start; if (!start) return;
   const box = $('#ledgerBox'); if (!box) return;
-  const base = 'Pre-registered: every yugabyte-db issue filed from <b class="num">' + esc(start.slice(0, 16).replace('T', ' ')) + ' UTC</b> gets one call from a frozen copy of this method, committed to GitHub before maintainers decide, with keyword search run beside it. <a href="https://github.com/ToukoUrsin/already-solved/blob/main/PREREG.md" target="_blank" rel="noopener">The plan</a> · <a href="https://github.com/ToukoUrsin/already-solved/blob/main/ledger/README.md" target="_blank" rel="noopener">the ledger</a>.';
+  const base = 'Pre-registered plan: every yugabyte-db issue filed from <b class="num">' + esc(start.slice(0, 16).replace('T', ' ')) + ' UTC</b> is to get one call from a frozen copy of this method, committed to GitHub before maintainers decide, with keyword search run beside it. <a href="https://github.com/ToukoUrsin/already-solved/blob/main/PREREG.md" target="_blank" rel="noopener">The plan</a> · <a href="https://github.com/ToukoUrsin/already-solved/blob/main/ledger/README.md" target="_blank" rel="noopener">the ledger</a>.';
   $('#ledgerText').innerHTML = base;
   box.hidden = false;
   if (Date.now() < Date.parse(start)) return; // nothing to read before the first covered issue
   fetch(REPO_RAW + 'ledger/score.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(s => {
     if (!num(s.issues) || !s.issues) return;
     $('#ledgerStats').innerHTML = 'As of ' + esc(String(s.updated_at || '').slice(0, 16).replace('T', ' ')) + ' UTC: <span class="num">' + int(s.issues) + '</span> issues called, <span class="num">' + int(s.repeats_called) + '</span> repeats; maintainers have marked <span class="num">' + int(s.maintainer_duplicates) + '</span> duplicates so far: desk right <span class="num">' + int(s.right) + '</span>, wrong <span class="num">' + int(s.wrong) + '</span>, missed <span class="num">' + int(s.missed) + '</span>' + (s.bm25 ? '; keyword search right <span class="num">' + int(s.bm25.right) + '</span>, wrong <span class="num">' + int(s.bm25.wrong) + '</span>' : '') + (num(s.right_ahead_of_maintainer) && s.right_ahead_of_maintainer ? '; <span class="num">' + s.right_ahead_of_maintainer + '</span> right calls came before the maintainer' + (num(s.lead_h_median) ? ', a median of ' + hrs(s.lead_h_median) + ' earlier' : '') : '') + '.';
-  }).catch(() => {});
+  }).catch(() => { $('#ledgerStats').textContent = 'Not running yet: its runner (GitHub Actions on this repo) is not available, so no calls have been committed. Calls are never backfilled after maintainers decide, so issues filed before it runs stay uncalled.'; });
 }
 
 function bars(N) {

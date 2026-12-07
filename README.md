@@ -30,7 +30,7 @@ Plainly: the desk is careful rather than complete. It caught about a third of th
 
 **Blind labels.** Maintainers do not mark every repeat. Repeat calls they never marked were labeled by a separate model (claude-opus-5-5) that sees only the two issue texts, not which system made the call (`scripts/label_pairs.mjs`, `results/backfill/labels.jsonl`). On the 16 calls a maintainer did confirm, it said "same" 15 times. The labels are a model's opinion and are always shown apart from maintainer decisions.
 
-**From here on: the prediction ledger.** [PREREG.md](PREREG.md) freezes the method (with SHA-256s) and calls every yugabyte-db issue filed from 2026-12-07T18:00:00Z on, once, into `ledger/predictions.jsonl` on the `main` branch, before maintainers decide. Calls are never edited.
+**Pre-registered, not running yet: the prediction ledger.** [PREREG.md](PREREG.md) freezes the method (with SHA-256s) to call every yugabyte-db issue filed from 2026-12-07T18:00:00Z on, once, into `ledger/predictions.jsonl` on the `main` branch, before maintainers decide. Its runner (GitHub Actions on this repo) is not available yet, so the ledger holds no calls; issues filed before it runs are never backfilled. Calls are never edited.
 
 Every number comes from [`public/numbers.json`](public/numbers.json) (`node scripts/numbers_v2.mjs`), which records the commit and time it was measured on. The first version's replay and repeat test are kept under "Earlier test" on the site (`results/replay-numbers.json`).
 
