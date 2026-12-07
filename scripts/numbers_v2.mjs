@@ -14,8 +14,9 @@ const rows = fs.readFileSync(B + 'meko_l.jsonl', 'utf8').trim().split('\n').map(
 const truth = new Map(J(B + 'truth-window.json').issues.map(t => [t.n, t]));
 const titles = new Map(J(B + 'queries-window.json').map(q => [q.n, q.title]));
 const labels = new Map(fs.readFileSync(B + 'labels.jsonl', 'utf8').trim().split('\n').map(l => JSON.parse(l)).map(l => [l.n + '>' + l.o, l]));
+const origFiled = new Map((has(B + 'originals.json') ? J(B + 'originals.json') : []).map(o => [o.n, o.filed]));
 const h = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 36e5 * 10) / 10;
-N.backfill.catches = rows.filter(r => r.correct).map(r => { const t = truth.get(r.n); return { n: r.n, title: titles.get(r.n), filed: r.filed, orig: r.linked, orig_title: truth.get(r.linked)?.title || null, decided_at: t?.decided_at, decider: t?.decider, lead_hours: t?.decided_at ? h(r.filed, t.decided_at) : null, conf: r.conf, why: r.why }; }).sort((a, b) => (b.lead_hours ?? 0) - (a.lead_hours ?? 0));
+N.backfill.catches = rows.filter(r => r.correct).map(r => { const t = truth.get(r.n); return { n: r.n, title: titles.get(r.n), filed: r.filed, orig: r.linked, orig_title: truth.get(r.linked)?.title || null, orig_filed: origFiled.get(r.linked) || truth.get(r.linked)?.filed || null, decided_at: t?.decided_at, decider: t?.decider, lead_hours: t?.decided_at ? h(r.filed, t.decided_at) : null, conf: r.conf, why: r.why }; }).sort((a, b) => (b.lead_hours ?? 0) - (a.lead_hours ?? 0));
 N.backfill.unclosed = rows.filter(r => r.linked != null && !r.positive && labels.get(r.n + '>' + r.linked)?.label === 'same').map(r => ({ n: r.n, title: titles.get(r.n), orig: r.linked, orig_title: truth.get(r.linked)?.title || null, why: labels.get(r.n + '>' + r.linked).why }));
 N.backfill.wrong = rows.filter(r => r.linked != null && r.positive && !r.correct).map(r => ({ n: r.n, title: titles.get(r.n), linked: r.linked, accept: r.accept }));
 // dev window: the recall prompt and the second check were chosen here, never on the test window
