@@ -13,7 +13,7 @@
   let M = null, W = 0, H = 0, dpr = 1, t0 = null, hover = null, done = false, started = false;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W0, W1, M0, P0, P1, maxdx = 1;
-  const geo = () => { const pad = W < 700 ? 14 : 40; const split = W < 700 ? 0.42 : 0.55; return { x0: pad, xm: W * split, xw: W * split + (W < 700 ? 8 : 18), x1: W - pad, base: H * (W < 700 ? 0.66 : 0.64), band: H * 0.12, top: H * (W < 700 ? 0.27 : document.documentElement.classList.contains('film') ? 0.22 : 0.30) }; };
+  const geo = () => { const pad = W < 700 ? 14 : document.documentElement.classList.contains('film') ? 110 : 40; const split = W < 700 ? 0.42 : 0.55; return { x0: pad, xm: W * split, xw: W * split + (W < 700 ? 8 : 18), x1: W - pad, base: H * (W < 700 ? 0.66 : 0.64), band: H * 0.12, top: H * (W < 700 ? 0.27 : document.documentElement.classList.contains('film') ? 0.22 : 0.30) }; };
   const X = ms => { const g = geo(); if (ms >= W0) return g.xw + (ms - W0) / (W1 - W0) * (g.x1 - g.xw); if (ms < M0) return g.x0 - 4; return g.x0 + (ms - M0) / (W0 - M0) * (g.xm - g.x0); };
   const hash = n => { let x = n * 2654435761 % 4294967296; x ^= x >>> 13; return (x % 1000) / 1000; };
   function size() { const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }

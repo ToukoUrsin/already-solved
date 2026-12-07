@@ -370,5 +370,18 @@ html.film #map{height:100vh;max-height:none}
 
 .deskh{font-size:clamp(30px,4.4vw,52px);text-wrap:balance;max-width:20ch}
 html.film .map-tip{width:620px;font-size:24px;padding:18px 22px;border-radius:14px}
+/* film capture (1920x1080): everything inside the 90% safe box, type readable on a phone */
+html.film .map-head{left:110px;top:70px;width:980px}
+html.film .map-kicker{font-size:24px}
+html.film .map-h{font-size:50px}
+html.film .map-stats{right:110px;top:70px;gap:18px 44px}
+html.film .map-stats .v{font-size:60px}
+html.film .map-stats .k{font-size:22px;max-width:300px}
+html.film .map-axis{left:110px;right:110px;bottom:170px;font-size:22px}
+html.film .map-axis{display:none}
+html.film .map-end .mend-x{display:none}
+html.film .map-legend{left:110px;right:110px;bottom:112px;font-size:24px;gap:8px 30px}
+html.film .map-legend i{width:28px;height:4px}
+html.film .map-end{left:110px;right:110px;bottom:64px;font-size:24px}
 #map.only .map-legend,#map.only .map-end{visibility:hidden}
 #map.only .map-stats div:not(:first-child){visibility:hidden}

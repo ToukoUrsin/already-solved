@@ -269,7 +269,7 @@ function scoreboard(B, C) {
   const wl = windowLabel(B.window), P = num(B.positives) ? B.positives : null;
   $('#scoreTitle').innerHTML = 'Every issue filed on yugabyte-db' + (wl ? ' in ' + wl : '') + (num(B.issues) ? ' <span class="num">(' + int(B.issues) + ')</span>' : '') + ', called the moment it was filed';
   const cell = (label, v, cls = '') => '<td class="' + cls + '" data-l="' + label + '">' + (v === '' || v == null ? '<span class="na">–</span>' : v) + '</td>';
-  $('#board').innerHTML = '<thead><tr><th scope="col">System</th><th scope="col">Called “repeat”</th><th scope="col">Maintainers agreed</th><th scope="col">Wrong original</th><th scope="col">Judged repeats <span class="hint">never closed</span></th><th scope="col">Duplicates caught' + (P ? ' <span class="hint">of ' + P + '</span>' : '') + '</th></tr></thead><tbody>' +
+  $('#board').innerHTML = '<thead><tr><th scope="col">System</th><th scope="col">Called “repeat”</th><th scope="col">Maintainers agreed</th><th scope="col">Wrong original</th><th scope="col">Judged repeats <span class="hint">not marked by a maintainer</span></th><th scope="col">Duplicates caught' + (P ? ' <span class="hint">of ' + P + '</span>' : '') + '</th></tr></thead><tbody>' +
     rows.map(([k, s], i) => '<tr class="' + (i === 0 ? 'us' : '') + '"><th scope="row">' + esc(k === 'meko_l' ? 'Already Solved (Meko)' : 'Keyword search + same agent') + '</th>' +
       cell('Called', int(s.links), 'num') + cell('Agreed', int(s.correct), 'num') + cell('Wrong', int(s.wrong_on_dup), 'num') + cell('Judged repeats', int(s.judged_same), 'num') +
       cell('Caught' + (P ? ' of ' + P : ''), '<span class="num">' + int(s.correct) + '</span> <span class="hint">(' + pct(s.recall) + ')</span>' + (ci(s.recall_ci95) ? ' <span class="ci">95% CI ' + ci(s.recall_ci95) + '</span>' : ''), 'caught') + '</tr>').join('') + '</tbody>';
@@ -336,7 +336,7 @@ function backfillSection(N) {
       $('#wrong').innerHTML = W.map(w => '<li><span class="pair">' + link(w.n) + ' <span class="arr" aria-hidden="true">→</span> <s>' + link(w.linked) + '</s></span><span class="tt">' + esc(w.title || '') + '</span><span class="small">' + (w.accept?.length ? 'maintainers named ' + w.accept.map(link).join(', ') : '') + '</span></li>').join('');
       $('#wrongBox').hidden = false;
     } else if (U.length) {
-      $('#wrongBox h3').textContent = 'Repeats maintainers never closed';
+      $('#wrongBox h3').textContent = 'Repeats maintainers never marked';
       $('#wrong').innerHTML = '<li class="hint">No repeat call named the wrong original on an issue maintainers marked. ' + int(U.length) + ' calls were on issues still open as separate reports, judged the same problem:</li>' +
         U.slice(0, 8).map(u => '<li><span class="pair">' + link(u.n) + ' <span class="arr" aria-hidden="true">→</span> ' + link(u.orig) + '</span><span class="tt">' + esc(u.title || '') + '</span><span class="small">' + esc(u.why || '') + '</span></li>').join('');
       $('#wrongBox').hidden = false;

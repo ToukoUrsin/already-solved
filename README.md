@@ -14,7 +14,7 @@ Paste a new yugabyte-db GitHub issue; a desk built on Meko memory says whether t
 | Repeat calls made | 83 | 53 |
 | …that a maintainer later closed as that duplicate | 15 | 10 |
 | …that named the wrong original | 0 | 0 |
-| …that maintainers never closed, judged the same problem by a blind labeler | 56 | 36 |
+| …that no maintainer marked, judged the same problem by a blind labeler | 56 | 36 |
 | Maintainer duplicates caught (of 47) | 15 (32%, 95% CI 20%–46%) | 10 (21%, 95% CI 12%–35%) |
 | Median hours the call came before the maintainer's decision | 10.7 | 1 |
 
