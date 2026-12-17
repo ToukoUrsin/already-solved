@@ -3,6 +3,10 @@ primary_region = "iad"
 
 [build]
 
+[env]
+  # this demo's model budget is used up and will not be raised: no live model calls, the page says so, examples replay recorded runs
+  LLM_PAUSED = "budget"
+
 [http_service]
   internal_port = 8080
   force_https = true

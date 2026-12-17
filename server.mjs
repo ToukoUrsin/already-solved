@@ -35,7 +35,7 @@ http.createServer(async (req, res) => {
       const ex = b.example && examples.find(e => e.id === b.example);
       if (ex) {
         // recorded run of a real historical issue, replayed exactly as the desk answered it
-        return send(res, 200, { ...ex.result, ticket: ex.ticket ?? null, cached: true, example: true });
+        return send(res, 200, { ...ex.result, ticket: ex.ticket ?? null, cached: true, example: true, recorded: true, recorded_at: ex.result.saved_at || null });
       }
       const ref = String(b.ref || '').trim();
       const num = ref.match(/^#?(\d{1,6})$/) || ref.match(/github\.com\/yugabyte\/yugabyte-db\/issues\/(\d+)/);
@@ -70,6 +70,8 @@ http.createServer(async (req, res) => {
     }
     if (u.pathname === '/api/learning') return send(res, 200, await learning());
     if (u.pathname === '/healthz') return send(res, 200, { ok: true });
+    // is live checking possible? (no model call: the LLM_PAUSED switch, or a budget error seen in the last 30 minutes)
+    if (u.pathname === '/api/status') { const { modelPaused, PAUSED_LINE } = await import('./lib/llm.mjs'); const p = modelPaused(); return send(res, 200, { live: !p, paused: p, line: p ? PAUSED_LINE + ' The examples below are recorded runs.' : null }); }
     if (u.pathname === '/video' || u.pathname === '/video.mp4') {
       const f = path.join(PUB, 'film.mp4'), size = fs.statSync(f).size;
       const m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
@@ -89,6 +91,7 @@ http.createServer(async (req, res) => {
     fs.createReadStream(p).pipe(res);
   } catch (e) {
     if (e.user) return send(res, e.quota ? 503 : 400, { error: e.message });
+    if (e.paused) return send(res, 503, { error: e.message + ' The examples below are recorded runs.', paused: true });
     console.error(e);
     send(res, 502, { error: 'Something upstream failed (' + String(e.message).slice(0, 120) + '). Try again in a minute.' });
   }
