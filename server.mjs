@@ -39,6 +39,9 @@ http.createServer(async (req, res) => {
       }
       const ref = String(b.ref || '').trim();
       const num = ref.match(/^#?(\d{1,6})$/) || ref.match(/github\.com\/yugabyte\/yugabyte-db\/issues\/(\d+)/);
+      // while live checking is paused, an issue that is one of the examples answers with that example's recorded run
+      const exN = num && (await import('./lib/llm.mjs')).modelPaused() ? examples.find(e => e.result?.query?.n === +num[1]) : null;
+      if (exN) return send(res, 200, { ...exN.result, ticket: exN.ticket ?? null, cached: true, example: true, recorded: true, recorded_at: exN.result.saved_at || null });
       if (num) { input = { ...(await fetchIssue(+num[1])), source: 'github' }; if (input.filed < '2025-04-01') return send(res, 400, { error: '#' + input.n + ' was filed on ' + input.filed.slice(0, 10) + ', before team memory starts (issues filed since 2025-04-01), so there is nothing earlier to compare it with. Try a newer issue.' }); }
       else if (ref) return send(res, 400, { error: 'That is not a yugabyte-db issue number or link. Paste the title and description below instead.' });
       else {

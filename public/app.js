@@ -39,7 +39,7 @@ function renderTag(r) {
   let [line, next] = verdictLine(r);
   if (r.review === 'rejected' && shown) { line = 'A maintainer said this is not the same problem as ' + link(shown) + '.'; next = 'Escalated to a maintainer. Rechecking this report will not link it to ' + link(shown) + ' again, and similar reports will not be auto-linked there.'; }
   const m = shown ? (r.hit && r.match ? r.hit : r.candidates.find(c => c.n === shown) || r.proposed) : null;
-  const asOf = r.recorded && recordedOn(r) ? 'Recorded run, ' + day(recordedOn(r)) : r.example ? 'as filed ' + day(r.asOf) : 'checked ' + day(r.asOf);
+  const asOf = r.recorded && recordedOn(r) ? 'Recorded run, ' + day(recordedOn(r)) : r.example || r.query?.n ? 'as filed ' + day(r.asOf) : 'checked ' + day(r.asOf);
   const q = r.query || {};
   const facts = [
     q.n ? '<span>Report <b>' + link(q.n) + '</b></span>' : '',
