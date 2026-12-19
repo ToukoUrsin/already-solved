@@ -4,8 +4,8 @@ primary_region = "iad"
 [build]
 
 [env]
-  # this demo's model budget is used up and will not be raised: no live model calls, the page says so, examples replay recorded runs
-  LLM_PAUSED = "budget"
+  # live checks are on; when the relay says the entry's budget is used up (402 / 429 spend), lib/llm.mjs pauses for 30 min:
+  # the page then says so and examples replay recorded runs. LLM_PAUSED=budget forces the paused state.
 
 [http_service]
   internal_port = 8080
